@@ -439,6 +439,11 @@
   .hbase b{font-size:13px;color:var(--ink);font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
   @media(max-width:380px){.hbase{margin-right:6px}.brand{font-size:15px}}
   @media(max-width:350px){.brand{font-size:14px;white-space:nowrap}.hbtn{white-space:nowrap;padding:6px 9px;font-size:12px;min-height:34px}.hbase{margin-right:4px}.hbase small{font-size:9px}.hbase b{font-size:12px}}
+  /* 선택 상자: 눌러서 고를 수 있다는 느낌 (파란 글씨 + 화살표) */
+  select.in{-webkit-appearance:none;appearance:none;background-color:var(--accent-bg);color:var(--accent-d);font-weight:700;border-color:transparent;cursor:pointer;padding-right:46px;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%231b64da' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");
+    background-repeat:no-repeat;background-position:right 14px center;background-size:22px}
+  select.in:focus{background-color:#fff;border-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -539,7 +544,7 @@
           <div class="irpBox" id="irpBox">
             <label class="l" for="irpAmt">IRP 입금액 (과세이연, 선택)</label>
             <div class="field"><input class="in" id="irpAmt" inputmode="numeric" placeholder="없으면 비워두세요"><span>원</span></div>
-            <p class="hint"><span class="ph">IRP로 입금한 금액만큼</span> <span class="ph">퇴직소득세를 과세이연합니다.</span> <span class="ph">지금은 세금을 떼지 않고,</span> <span class="ph">연금으로 받을 때 냅니다.</span> <span class="ph">(영수증 [24]~[26])</span> <a href="#" id="irpAll">최종분 전액 입금</a></p>
+            <p class="hint"><span class="ph">IRP로 입금한 금액만큼</span> <span class="ph">퇴직소득세를 과세이연합니다.</span> <span class="ph">지금은 세금을 떼지 않고,</span> <span class="ph">연금으로 받을 때 냅니다.</span> <span class="ph">(영수증 [24]~[26])</span></p>
           </div>
           <div class="err" id="err"></div>
         </div>
@@ -806,13 +811,13 @@
             <div class="handoff hide" id="P4_hand"></div>
             <label class="l" for="P4_A">사적연금 수령액 (세액공제분 + 운용수익)</label>
             <div class="field"><input class="in" id="P4_A" inputmode="numeric" value="" placeholder="예: 18,000,000"><span>원</span></div>
-            <p class="hint"><b id="P4_AKo"></b> 퇴직금 재원 연금(이연퇴직소득)·세액공제 안 받은 원금·부득이한 사유 인출은 제외합니다.</p>
+            <p class="hint"><b id="P4_AKo"></b><br><span class="ph">퇴직금 재원 연금(이연퇴직소득),</span><br><span class="ph">세액공제 안 받은 원금,</span><br><span class="ph">부득이한 사유 인출은 제외합니다.</span></p>
 
             <div class="two">
               <div><label class="l" for="P4_age">수령 시 나이</label><div class="field"><input class="in" id="P4_age" inputmode="numeric" value="" placeholder="예: 65"><span>세</span></div></div>
               <div><label class="l" for="P4_pub">공적연금 (과세분)</label><div class="field"><input class="in" id="P4_pub" inputmode="numeric" value="" placeholder="0"><span>원</span></div></div>
             </div>
-            <p class="hint"><span class="ph">공적연금(국민연금 등)은</span> <span class="ph">2002년 이후 납입분 해당액만</span> <span class="ph">과세됩니다.</span> <span class="ph">모르면 0으로 두세요.</span></p>
+            <p class="hint"><span class="ph">공적연금(국민연금 등)은</span> <span class="ph">2002년 이후 납입분 해당액만 과세됩니다.</span> <span class="ph">모르면 0으로 두세요.</span></p>
             <label class="chk"><input type="checkbox" id="P4_life"> 종신형 연금 (사망 시까지 수령, 중도해지 불가)</label>
             <p class="hint">종신형은 나이와 관계없이 3.3%가 적용됩니다.</p>
 
@@ -825,11 +830,11 @@
         <section class="card noprint">
           <h2>적용 기준</h2>
           <div class="body"><ul class="assume">
-            <li>1,500만원 판단 대상: 세액공제 받은 납입액 + 운용수익의 연금수령액 (이연퇴직소득·공적연금 제외)</li>
-            <li>1,500만원 이하: 원천징수 5.5%(70세 미만)·4.4%(80세 미만)·3.3%(80세 이상, 종신형)로 종결, 종합과세 선택 가능</li>
-            <li>1,500만원 초과: 전액을 종합과세 또는 16.5% 분리과세 중 선택 (§64의4)</li>
-            <li>연금소득공제: 350만 전액 / 700만 350+40% / 1,400만 490+20% / 초과 630+10%, 한도 900만 (§47의2)</li>
-            <li>종합과세 세액은 다른 소득에 연금을 더했을 때 늘어나는 산출세액(세액공제 미반영) + 지방세 10%</li>
+            <li>1,500만원 판단 대상: 세액공제 받은 납입액과 운용수익에서 나온 연금수령액입니다. (이연퇴직소득·공적연금은 제외)</li>
+            <li>1,500만원 이하: 원천징수로 끝납니다. (70세 미만 5.5%, 80세 미만 4.4%, 80세 이상·종신형 3.3%) 원하면 종합과세를 선택할 수도 있습니다.</li>
+            <li>1,500만원 초과: 전액을 종합과세하거나 16.5% 분리과세 중 선택합니다. (§64의4)</li>
+            <li>연금소득공제: 총연금액 350만원 이하는 전액, 350만~700만원은 350만원 + 초과분의 40%, 700만~1,400만원은 490만원 + 초과분의 20%, 1,400만원 초과는 630만원 + 초과분의 10%이며 한도는 900만원입니다. (§47의2)</li>
+            <li>종합과세 세액은 다른 소득에 연금을 더했을 때 늘어나는 산출세액(세액공제 미반영)에 지방소득세 10%를 더한 금액입니다.</li>
           </ul></div>
         </section>
       </div>
@@ -963,14 +968,14 @@
             <input type="text" data-dt="1" inputmode="numeric" placeholder="YYYY-MM-DD" maxlength="10" autocomplete="off" class="in date" id="S_firstJob" value="">
             <label class="l" for="S_mid" style="margin-top:12px">중간정산일자 (선택)</label>
             <input type="text" data-dt="1" inputmode="numeric" placeholder="YYYY-MM-DD" maxlength="10" autocomplete="off" class="in date" id="S_mid">
-            <p class="hint">있으면 퇴직소득세 근속을 이 날 다음부터 계산합니다.</p>
+            <p class="hint"><span class="ph">중간정산을 받은 적이 있으면 입력하세요.</span> <span class="ph">퇴직소득세 근속기간은</span> <span class="ph">중간정산일 다음 날을 기산일로</span> <span class="ph">다시 계산합니다.</span></p>
             <div class="two">
               <div><label class="l" for="S_retAge">은퇴나이</label><div class="field"><input class="in" id="S_retAge" inputmode="numeric" value="60"><span>세</span></div></div>
               <div><label class="l" for="S_startAge">연금개시나이</label><div class="field"><input class="in" id="S_startAge" inputmode="numeric" value="65"><span>세</span></div></div>
             </div>
             <label class="l" for="S_income" style="margin-top:12px">현재 세전소득 <b style="color:#b91c1c">(월급 기준, 연봉 아님)</b></label>
             <div class="field"><input class="in" id="S_income" inputmode="numeric" value="" placeholder="월 금액 예: 5,000,000"><span>원/월</span></div>
-            <label class="l" for="S_option" style="margin-top:12px">연금수령 방법 (국민연금 외)</label>
+            <label class="l" for="S_option" style="margin-top:12px">연금수령 방법 (국민연금 외) <small style="color:#1b64da!important;font-weight:700;margin-left:4px">눌러서 선택</small></label>
             <select class="in" id="S_option"></select>
             <label class="l" for="S_goal" style="margin-top:12px">희망 연금수령액 (월)</label>
             <div class="field"><input class="in" id="S_goal" inputmode="numeric" value="" placeholder="예: 3,000,000"><span>원</span></div>
@@ -1880,7 +1885,7 @@ function pensionTaxOptions({ A, pub, age, life, other }){
 let P4_summary = "";
 function pentaxRender(){
   const A = num("P4_A"), pub = num("P4_pub") || 0, age = num("P4_age"), other = num("P4_other") || 0, life = $("P4_life").checked;
-  $("P4_AKo").textContent = A ? "= " + ko(A) + " (월 " + ko(A / 12) + ")\u00A0·" : "";
+  $("P4_AKo").textContent = A ? "= " + ko(A) + " (월 " + ko(A / 12) + ")" : "";
   const fail = m => { $("P4_resultTop").classList.add("isEmpty"); $("P4_err").textContent = m; $("P4_best").textContent = "—"; $("P4_bestLine").textContent = m; setSticky("유리한 과세 방식", stickyMsg()); };
   $("P4_err").textContent = "";
   if (A == null || A < 0) return fail("사적연금 수령액을 입력하세요.");
@@ -1938,7 +1943,7 @@ let P5_type = "wage", P5_summary = "";
 function irpRender(){
   const I = { type: P5_type, inc: num("P5_inc"), sav: num("P5_sav") || 0, irp: num("P5_irp") || 0, isa: num("P5_isa") || 0, det: num("P5_det") };
   $("P5_incL").textContent = P5_type === "wage" ? "총급여" : "종합소득금액";
-  $("P5_incH").innerHTML = P5_type === "wage" ? "연봉에서 비과세(식대 등)를 뺀 금액입니다. <b>5,500만원 이하면 16.5%</b>를 적용합니다." : "종합소득세 신고서의 종합소득금액입니다. <b>4,500만원 이하면 16.5%</b>를 적용합니다.";
+  $("P5_incH").innerHTML = P5_type === "wage" ? "<span class='ph'>연봉에서 비과세(식대 등)를 뺀 금액입니다.</span> <span class='ph'><b>5,500만원 이하면 16.5%,</b></span> <span class='ph'><b>초과면 13.2%</b>를 적용합니다.</span>" : "<span class='ph'>종합소득세 신고서의 종합소득금액입니다.</span> <span class='ph'><b>4,500만원 이하면 16.5%,</b></span> <span class='ph'><b>초과면 13.2%</b>를 적용합니다.</span>";
   const fail = m => { $("P5_resultTop").classList.add("isEmpty"); $("P5_err").textContent = m; $("P5_credit").textContent = "—"; $("P5_line").textContent = m; setSticky("예상 환급액", stickyMsg()); };
   $("P5_err").textContent = "";
   if (I.inc == null || I.inc < 0) return fail(P5_type === "wage" ? "총급여를 입력하세요." : "종합소득금액을 입력하세요.");
@@ -2439,8 +2444,18 @@ if (location.hash === "#test") runTests();   // 모든 검증 항목 등록 후 
       node.parentNode.replaceChild(frag, node);
     });
   }
+  function breakSentences(el){   // 문장 끝마다 줄을 바꿔 한 문장이 한 줄(또는 연속된 줄)에 오게 한다
+    var phs = el.querySelectorAll(".ph");
+    for (var i = 0; i < phs.length - 1; i++){
+      var a = phs[i], b = phs[i + 1];
+      if (a.dataset.br || !/[.!?](\)|」)?$/.test(a.textContent.trim())) continue;
+      var nx = a.nextSibling, ok = false;
+      while (nx){ if (nx === b){ ok = true; break; } if (nx.nodeType === 1 || (nx.nodeType === 3 && nx.nodeValue.trim())) break; nx = nx.nextSibling; }
+      if (ok){ a.dataset.br = "1"; a.parentNode.insertBefore(document.createElement("br"), a.nextSibling); }
+    }
+  }
   var pending = false;
-  function run(){ pending = false; document.querySelectorAll(SEL).forEach(process); }
+  function run(){ pending = false; document.querySelectorAll(SEL).forEach(function(el){ process(el); breakSentences(el); }); }
   function schedule(){ if (!pending){ pending = true; requestAnimationFrame(run); } }
   new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, characterData: true });
   schedule();
