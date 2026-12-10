@@ -306,6 +306,15 @@
     h1{font-size:26px;margin-top:28px}
     .hero .big{font-size:38px}
   }
+  /* ── 줄바꿈 보정: 한글은 단어(띄어쓰기) 단위로만 끊고, 너무 긴 한 덩어리만 예외로 끊는다 ── */
+  body{word-break:keep-all;overflow-wrap:break-word}
+  .tiles{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+  .tile .t,.tile .v,.tile .s{word-break:keep-all;overflow-wrap:break-word}
+  .row{flex-wrap:wrap;row-gap:0}
+  .row span:first-child{flex:1 1 9em;min-width:0;word-break:keep-all;overflow-wrap:break-word}
+  .row span:last-child{margin-left:auto;text-align:right}
+  .cmp2 small,.cmp2 b,.hero .r,.hint,.lead,.note{word-break:keep-all;overflow-wrap:break-word}
+  table.t td,table.t th{word-break:keep-all;overflow-wrap:break-word}
 </style>
 </head>
 <body>
