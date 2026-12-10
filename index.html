@@ -457,6 +457,15 @@
     .hbase{margin-right:2px}.hbase small{font-size:9px}.hbase b{font-size:12px}
   }
   @media(max-width:340px){.brand{font-size:12.5px}.hbase small{display:none}.hbtn{padding:5px 7px;font-size:11px}}
+  /* 폰: 계산기 이름만 두고 설명 문구(맨 위 설명, 홈 카드 설명, 아래 설명 카드)는 숨김 — PC는 그대로 */
+  @media(max-width:899px){
+    .view:not([data-view="home"]) .lead{display:none}
+    .view:not([data-view="home"]) .card.fold{display:none}
+    .view:not([data-view="home"]) h1{margin:22px 0 14px}
+    .tcard p{display:none}
+    .tcard{align-items:center;padding:18px}
+    .tcard b{font-size:16px}
+  }
 </style>
 </head>
 <body>
