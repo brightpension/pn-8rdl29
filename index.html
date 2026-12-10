@@ -741,7 +741,7 @@
             </div>
             <p class="hint">연금은 55세 이후 개시 가능합니다.</p>
 
-            <label class="l" for="L_N">연금 수령 기간</label>
+            <label class="l" for="L_N">연금 수령 기간 <small style="color:#1b64da!important;font-weight:700;margin-left:4px">눌러서 선택</small></label>
             <div class="chips" id="L_chips"><button data-n="5">5년</button><button data-n="10" class="on">10년</button><button data-n="15">15년</button><button data-n="20">20년</button><button data-n="25">25년</button><button data-n="30">30년</button></div>
             <div class="field"><input class="in" id="L_N" inputmode="numeric" value="10"><span>년</span></div>
             <p class="hint">매년 같은 금액을 1회 수령한다고 가정합니다.</p>
@@ -833,7 +833,7 @@
             <div class="handoff hide" id="P4_hand"></div>
             <label class="l" for="P4_A">사적연금 수령액 (세액공제분 + 운용수익)</label>
             <div class="field"><input class="in" id="P4_A" inputmode="numeric" value="" placeholder="예: 18,000,000"><span>원</span></div>
-            <p class="hint"><b id="P4_AKo"></b><br><span class="ph">퇴직금 재원 연금(이연퇴직소득),</span><br><span class="ph">세액공제 안 받은 원금,</span><br><span class="ph">부득이한 사유 인출은 제외합니다.</span></p>
+            <p class="hint"><b id="P4_AKo"></b><br><span class="ph">제외 항목: 퇴직금 재원 연금(이연퇴직소득),</span><br><span class="ph">세액공제 안 받은 원금, 부득이한 사유 인출</span></p>
 
             <div class="two">
               <div><label class="l" for="P4_age">수령 시 나이</label><div class="field"><input class="in" id="P4_age" inputmode="numeric" value="" placeholder="예: 65"><span>세</span></div></div>
@@ -1148,7 +1148,7 @@
  * ===================================================================== */
 const CONFIG = {
   brandName:  "한화생명 퇴직연금 노트",
-  accent:     "#0f172a",
+  accent:     "#3182f6",
   footerNote: "문의: (부서 / 연락처)",
   disclaimer: "⚠ 본 도구는 참고용 개략 추정이며 법률·세무 자문이 아닙니다. 실제 원천징수액은 지급 담당자·세무 전문가 확인이 필요합니다.",
   baseDate:   "2026-12",   // 세제 수치 기준일
