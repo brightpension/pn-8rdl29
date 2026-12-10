@@ -518,7 +518,7 @@
             <label class="l" for="payDirect" id="payDirectLabel">퇴직급여 (세전)</label>
             <div class="field"><input class="in" id="payDirect" inputmode="numeric" placeholder="0"><span>원</span></div>
             <p class="hint"><b id="payKo"></b> 비과세 퇴직급여를 뺀 과세대상 금액을 입력하세요.</p>
-            <p class="hint hide" id="payHint2" style="color:#1b64da;font-weight:600">이번에 받는 금액만 입력합니다 (영수증 [3] 최종 칸). 정산 합계가 아닙니다.</p>
+            <p class="hint hide" id="payHint2" style="color:#1b64da;font-weight:600"><span class="ph">이번에 받는 금액만 입력합니다</span> <span class="ph">(영수증 [3] 최종 칸).</span><br><span class="ph">정산 합계가 아닙니다.</span></p>
           </div>
 
           <div id="yearsBox" class="hide">
@@ -1558,7 +1558,7 @@ function addMid(date = ""){
     <div class="r2"><div class="mdate"><small>중간정산일</small><input type="text" data-dt="1" inputmode="numeric" placeholder="YYYY-MM-DD" maxlength="10" autocomplete="off" class="in date m_date" value="${date}"></div>
     <div class="myr"><small>중간정산 시점 (입사 후)</small><div class="field"><input class="in m_yr" inputmode="decimal" placeholder="예: 5"><span>년</span></div></div>
     <div><small>지급 퇴직급여</small><div class="field"><input class="in m_pay" inputmode="numeric" placeholder="비우면 추정"><span>원</span></div></div></div>
-    <small class="mdate" style="margin-top:6px;color:#9ca3af">중간정산일은 영수증의 중간지급 퇴사일(최종분 기산일 전날)입니다.</small>
+    <small class="mdate" style="margin-top:6px;color:#9ca3af"><span class="ph">중간정산일은 영수증의 중간지급 퇴사일</span><span class="ph">(최종분 기산일 전날)입니다.</span></small>
     <div style="margin-top:8px"><small>기납부 소득세 (영수증 [22], 여러 번이면 합계)</small><div class="field"><input class="in m_paid" inputmode="numeric" placeholder="비우면 자동 계산"><span>원</span></div></div>`;
   el.querySelector(".del").onclick = () => { el.remove(); renum(); render(); };
   el.querySelectorAll(".m_pay,.m_paid").forEach(i => i.addEventListener("input", commaFmt));
