@@ -528,8 +528,9 @@
           </div>
 
           <div id="datesBox">
-            <label class="l" for="d_in">입사일 (기산일)</label>
+            <label class="l" for="d_in">입사일</label>
             <input type="text" data-dt="1" inputmode="numeric" placeholder="YYYY-MM-DD" maxlength="10" autocomplete="off" class="in date" id="d_in" value="" style="margin-bottom:12px">
+            <p class="hint hide" id="inHint" style="color:#1b64da;font-weight:600;margin:-6px 0 12px">중간정산을 받았어도 처음 입사한 날을 입력합니다.</p>
             <label class="l" for="d_out">퇴직일</label>
             <input type="text" data-dt="1" inputmode="numeric" placeholder="YYYY-MM-DD" maxlength="10" autocomplete="off" class="in date" id="d_out" value="" style="margin-bottom:6px">
             <p class="hint" id="periodHint"></p>
@@ -1373,6 +1374,7 @@ function render(){
   $("settleBox").classList.toggle("hide", !hasMid);
   $("payDirectLabel").textContent = hasMid ? "최종 퇴직급여 (중간정산 이후분)" : "퇴직급여 (세전)";
   $("payHint2").classList.toggle("hide", !hasMid);
+  $("inHint").classList.toggle("hide", !hasMid);
 
   const wage = S.pay === "wage" ? num("wage") : null;
   const direct = S.pay === "direct" ? num("payDirect") : null;
