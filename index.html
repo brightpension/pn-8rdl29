@@ -43,7 +43,7 @@
   .sub{border:1px solid var(--line);border-radius:12px;padding:12px;margin:4px 0 14px;background:#fafafa}
   .sub h4{margin:0 0 10px;font-size:14px}
   .mid{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
-  .mid .r2{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+  .mid .r2{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px;align-items:end}
   .mid small{font-size:12px;color:var(--sub);display:block;margin-bottom:3px}
   .mid .top{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700}
   .btn{border:1px solid #d1d5db;background:#fff;border-radius:10px;padding:10px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:44px;color:var(--ink)}
@@ -478,6 +478,9 @@
 
   /* 스크롤바 유무로 화면이 좌우로 움직이지 않도록 항상 자리 확보 */
   html{overflow-y:scroll;scrollbar-gutter:stable}
+
+  /* 중간정산 입력칸 높이·위치 맞춤 */
+  .mid .field{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -1545,9 +1548,10 @@ document.querySelectorAll('input[name="settle"]').forEach(r => r.addEventListene
 function addMid(date = ""){
   const el = document.createElement("div"); el.className = "mid";
   el.innerHTML = `<div class="top"><span class="mn"></span><button type="button" class="btn del">삭제</button></div>
-    <div class="r2"><div class="mdate"><small>중간정산일 <span style="color:#9ca3af">(영수증 중간지급 퇴사일 = 최종분 기산일 전날)</span></small><input type="text" data-dt="1" inputmode="numeric" placeholder="YYYY-MM-DD" maxlength="10" autocomplete="off" class="in date m_date" value="${date}"></div>
+    <div class="r2"><div class="mdate"><small>중간정산일</small><input type="text" data-dt="1" inputmode="numeric" placeholder="YYYY-MM-DD" maxlength="10" autocomplete="off" class="in date m_date" value="${date}"></div>
     <div class="myr"><small>중간정산 시점 (입사 후)</small><div class="field"><input class="in m_yr" inputmode="decimal" placeholder="예: 5"><span>년</span></div></div>
     <div><small>지급 퇴직급여</small><div class="field"><input class="in m_pay" inputmode="numeric" placeholder="비우면 추정"><span>원</span></div></div></div>
+    <small class="mdate" style="margin-top:6px;color:#9ca3af">중간정산일은 영수증의 중간지급 퇴사일(최종분 기산일 전날)입니다.</small>
     <div style="margin-top:8px"><small>기납부 소득세 (원천징수영수증)</small><div class="field"><input class="in m_paid" inputmode="numeric" placeholder="비우면 자동 계산"><span>원</span></div></div>`;
   el.querySelector(".del").onclick = () => { el.remove(); renum(); render(); };
   el.querySelectorAll(".m_pay,.m_paid").forEach(i => i.addEventListener("input", commaFmt));
