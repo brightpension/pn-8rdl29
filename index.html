@@ -928,11 +928,11 @@
         <section class="card noprint">
           <h2>적용 기준</h2>
           <div class="body"><ul class="assume">
-            <li>공제 한도: 연금저축 연 600만원, 연금저축(600만 이내)+퇴직연금 합산 연 900만원 (§59의3①)</li>
-            <li>공제율: 총급여 5,500만원(종합소득 4,500만원) 이하 15%, 초과 12% + 지방소득세 10%</li>
+            <li>공제 한도: 연금저축은 연 600만원까지, 연금저축(600만원 이내)과 퇴직연금(IRP 등)을 합쳐 연 900만원까지 공제 대상입니다. (§59의3①)</li>
+            <li>공제율: 총급여 5,500만원(종합소득금액 4,500만원) 이하는 16.5%, 초과는 13.2%입니다. (소득세 공제율 15%·12%에 지방소득세가 소득세의 10%만큼 더해진 비율)</li>
             <li><span class="ph">ISA 만기 전환:</span> <span class="ph">전환액의 10%,</span> <span class="ph">최대 300만원 한도 추가</span> <span class="ph">(전환한 해에만)</span></li>
-            <li>납입 가능액: 연금계좌 합산 연 1,800만원 (ISA 전환액 별도)</li>
-            <li>결정세액을 넘는 공제액은 소멸</li>
+            <li>납입 가능액: 연금계좌를 합쳐 연 1,800만원까지 납입할 수 있습니다. (ISA 전환액은 별도)</li>
+            <li>결정세액을 넘는 공제액은 소멸합니다.</li>
           </ul></div>
         </section>
       </div>
@@ -1985,9 +1985,9 @@ function irpRender(){
     (I.isa ? row("+ ISA 만기 전환액", won(I.isa)) : "") +
     row(`공제 한도 (900만${c.isaAdd ? ` + ISA 추가 ${ko(c.isaAdd)}` : ""})`, won(c.cap), "", "sep") +
     row("공제 대상 납입액", won(c.elig), "", "b") +
-    row(`× 공제율 ${(c.rate*100).toFixed(0)}% = 세액공제`, won(c.tax)) +
+    row(`× 소득세 공제율 ${(c.rate*100).toFixed(0)}% = 소득세 공제액`, won(c.tax)) +
     (c.lost ? row("− 결정세액 초과분 (소멸)", "−" + won(c.lost), "red") : "") +
-    row("+ 지방소득세 10%", "+" + won(c.local)) +
+    row("+ 지방소득세 공제액 (소득세의 10%)", "+" + won(c.local)) +
     row("예상 환급액", won(c.total), "pos", "sep b");
   const combos = [["연금저축 300만", 3e6, 0], ["연금저축 600만", 6e6, 0], ["연금저축 900만 (초과)", 9e6, 0], ["IRP 900만", 0, 9e6], ["연금저축 600 + IRP 300", 6e6, 3e6]];
   $("P5_tbl").innerHTML = `<tr><th>납입 조합</th><th>공제 대상</th><th>환급액 (${pr})</th></tr>` +
