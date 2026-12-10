@@ -444,6 +444,8 @@
     background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%231b64da' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");
     background-repeat:no-repeat;background-position:right 14px center;background-size:22px}
   select.in:focus{background-color:#fff;border-color:var(--accent)}
+  /* 결과가 비어 있을 때: 안내 문구만 보이고 버튼은 숨김 */
+  .isEmpty>.card:first-child>h2 .btn,.isEmpty .editBtn{display:none}
 </style>
 </head>
 <body>
@@ -508,7 +510,7 @@
                   <label><input type="radio" name="settle" value="sep"> 미제출 (각각 과세)</label>
                 </div>
               </div>
-              <p class="hint" style="margin-top:8px"><span class="ph">중간정산 지급액을 비우면 평균임금으로 추정하고,</span> <span class="ph">기납부 소득세를 비우면</span> <span class="ph">해당 구간 단독 계산값을 사용합니다.</span></p>
+              <p class="hint" style="margin-top:8px"><span class="ph">중간정산 지급액을 모르면 평균임금으로 추정하고,</span> <span class="ph">기납부 소득세를 모르면</span> <span class="ph">해당 구간 단독 계산값을 사용합니다.</span></p>
             </div>
 
           <div id="execBox" class="hide">
@@ -1338,7 +1340,7 @@ function render(){
   const direct = S.pay === "direct" ? num("payDirect") : null;
   $("wageKo").textContent = "= " + (num("wage") == null ? "-" : ko(num("wage")));
   $("payKo").textContent = num("payDirect") ? "= " + ko(num("payDirect")) + "\u00A0·" : "";
-  const fail = msg => { $("resultTop").classList.add("isEmpty"); $("err").textContent = msg; $("net").textContent = "—"; $("taxline").textContent = msg; $("heroBar").innerHTML = ""; $("heroLeg").innerHTML = ""; $("stickyNet").textContent = stickyMsg(); };
+  const fail = msg => { $("resultTop").classList.add("isEmpty"); $("err").textContent = msg; $("net").textContent = "—"; $("taxline").textContent = "결과가 여기에 표시됩니다"; $("heroBar").innerHTML = ""; $("heroLeg").innerHTML = ""; $("stickyNet").textContent = stickyMsg(); };
   if (S.pay === "wage" && (wage == null || wage < 0)) return fail("평균 월급을 입력하세요.");
   if (S.pay === "direct" && (direct == null || direct < 0)) return fail("퇴직급여 금액을 입력하세요.");
 
@@ -1734,7 +1736,7 @@ function L_inputs(){
 function lumpRender(){
   const I = L_inputs(); const warns = [];
   $("L_payKo").textContent = I.P ? "= " + ko(I.P) + "\u00A0·" : "";
-  const fail = m => { $("L_resultTop").classList.add("isEmpty"); $("L_err").textContent = m; $("L_save").textContent = "—"; $("L_saveLine").textContent = m; setSticky("연금 수령 시 절세액", stickyMsg()); };
+  const fail = m => { $("L_resultTop").classList.add("isEmpty"); $("L_err").textContent = m; $("L_save").textContent = "—"; $("L_saveLine").textContent = "결과가 여기에 표시됩니다"; setSticky("연금 수령 시 절세액", stickyMsg()); };
   $("L_err").textContent = "";
   if (!(I.P > 0)) return fail("퇴직급여를 입력하세요.");
   let T = I.Tin, autoT = null;
@@ -1886,7 +1888,7 @@ let P4_summary = "";
 function pentaxRender(){
   const A = num("P4_A"), pub = num("P4_pub") || 0, age = num("P4_age"), other = num("P4_other") || 0, life = $("P4_life").checked;
   $("P4_AKo").textContent = A ? "= " + ko(A) + " (월 " + ko(A / 12) + ")" : "";
-  const fail = m => { $("P4_resultTop").classList.add("isEmpty"); $("P4_err").textContent = m; $("P4_best").textContent = "—"; $("P4_bestLine").textContent = m; setSticky("유리한 과세 방식", stickyMsg()); };
+  const fail = m => { $("P4_resultTop").classList.add("isEmpty"); $("P4_err").textContent = m; $("P4_best").textContent = "—"; $("P4_bestLine").textContent = "결과가 여기에 표시됩니다"; setSticky("유리한 과세 방식", stickyMsg()); };
   $("P4_err").textContent = "";
   if (A == null || A < 0) return fail("사적연금 수령액을 입력하세요.");
   if (!(age >= 55)) return fail("연금 수령 나이(55세 이상)를 입력하세요.");
@@ -1944,7 +1946,7 @@ function irpRender(){
   const I = { type: P5_type, inc: num("P5_inc"), sav: num("P5_sav") || 0, irp: num("P5_irp") || 0, isa: num("P5_isa") || 0, det: num("P5_det") };
   $("P5_incL").textContent = P5_type === "wage" ? "총급여" : "종합소득금액";
   $("P5_incH").innerHTML = P5_type === "wage" ? "<span class='ph'>연봉에서 비과세(식대 등)를 뺀 금액입니다.</span> <span class='ph'><b>5,500만원 이하면 16.5%,</b></span> <span class='ph'><b>초과면 13.2%</b>를 적용합니다.</span>" : "<span class='ph'>종합소득세 신고서의 종합소득금액입니다.</span> <span class='ph'><b>4,500만원 이하면 16.5%,</b></span> <span class='ph'><b>초과면 13.2%</b>를 적용합니다.</span>";
-  const fail = m => { $("P5_resultTop").classList.add("isEmpty"); $("P5_err").textContent = m; $("P5_credit").textContent = "—"; $("P5_line").textContent = m; setSticky("예상 환급액", stickyMsg()); };
+  const fail = m => { $("P5_resultTop").classList.add("isEmpty"); $("P5_err").textContent = m; $("P5_credit").textContent = "—"; $("P5_line").textContent = "결과가 여기에 표시됩니다"; setSticky("예상 환급액", stickyMsg()); };
   $("P5_err").textContent = "";
   if (I.inc == null || I.inc < 0) return fail(P5_type === "wage" ? "총급여를 입력하세요." : "종합소득금액을 입력하세요.");
   const c = irpCredit(I); $("P5_resultTop").classList.remove("isEmpty");
@@ -2265,7 +2267,7 @@ function simChart(rows, startAge){
 function simRender(){
   const I = simInputs();
   ["nps","db","dc","pp"].forEach(k => $("S_" + k + "Box").classList.toggle("dim2", !$("S_" + k + "On").checked));
-  const fail = m => { $("S_resultTop").classList.add("isEmpty"); $("S_err").textContent = m; $("S_total").textContent = "—"; $("S_goalLine").textContent = m; $("S_bar").innerHTML = ""; $("S_leg").innerHTML = ""; setSticky("개시 시점 월 연금(세전)", stickyMsg()); };
+  const fail = m => { $("S_resultTop").classList.add("isEmpty"); $("S_err").textContent = m; $("S_total").textContent = "—"; $("S_goalLine").textContent = "결과가 여기에 표시됩니다"; $("S_bar").innerHTML = ""; $("S_leg").innerHTML = ""; setSticky("개시 시점 월 연금(세전)", stickyMsg()); };
   $("S_err").textContent = "";
   if (!I.birth || !I.firstJob || !I.today) return fail("생년월일과 첫 직장 입사일자를 입력하면 계산이 시작됩니다.");
   if (toD(I.birth) > toD(I.today)) return fail("생년월일이 계산 기준일보다 미래입니다. 날짜를 확인하세요.");
@@ -2384,7 +2386,8 @@ document.querySelectorAll(".view .grid").forEach(g => {
   h2.insertBefore(b, h2.querySelector(".btn"));
 });
 const heroSeen = new Map();
-function updatePeek(){ const h = document.querySelector(".view.active .hero"); $("sticky").classList.toggle("peek", !!h && heroSeen.get(h) === false); }
+function updatePeek(){ const h = document.querySelector(".view.active .hero"), empty = document.querySelector(".view.active [id$=\"resultTop\"].isEmpty"); $("sticky").classList.toggle("peek", !!h && !empty && heroSeen.get(h) === false); }
+document.querySelectorAll('[id$="resultTop"]').forEach(el => new MutationObserver(() => updatePeek()).observe(el, { attributes: true, attributeFilter: ["class"] }));
 if ("IntersectionObserver" in window){
   const io = new IntersectionObserver(es => { es.forEach(e => heroSeen.set(e.target, e.isIntersecting)); updatePeek(); }, { rootMargin: "-60px 0px 0px 0px" });
   document.querySelectorAll(".hero").forEach(h => io.observe(h));
