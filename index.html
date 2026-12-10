@@ -475,6 +475,9 @@
   @media(max-width:899px){
     .view:not([data-view="home"]) h1{font-size:clamp(17px,5.4vw,22px);white-space:nowrap;letter-spacing:-.02em}
   }
+
+  /* 스크롤바 유무로 화면이 좌우로 움직이지 않도록 항상 자리 확보 */
+  html{overflow-y:scroll;scrollbar-gutter:stable}
 </style>
 </head>
 <body>
