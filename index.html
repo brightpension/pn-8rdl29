@@ -502,11 +502,14 @@
           <p class="segl">구분</p>
           <div class="seg" id="segWho"><button data-v="emp" class="on">직원</button><button data-v="exec">임원</button></div>
 
+          <p class="segl" id="segMidLabel">중간정산</p>
+          <div class="seg" id="segMid"><button data-v="no" class="on">없음</button><button data-v="yes">있음</button></div>
+
           <p class="segl" id="segPeriodLabel">근속기간 입력</p>
           <p class="hint hide" id="execPeriodNote" style="margin-top:-4px">임원은 2011년·2019년 기준으로 근무기간을 나눠 한도를 계산하므로 <b>입사일·퇴직일(날짜)</b>로 입력합니다.</p>
           <div class="seg" id="segPeriod"><button data-v="dates" class="on">날짜로</button><button data-v="years">연수로</button></div>
 
-          <p class="segl">퇴직금</p>
+          <p class="segl" id="segPayLabel">퇴직금</p>
           <div class="seg" id="segPay"><button data-v="wage" class="on">평균임금으로 계산</button><button data-v="direct">금액 직접 입력</button></div>
 
           <div id="wageBox">
@@ -537,7 +540,7 @@
           </div>
 
             <div id="midWrap">
-              <label class="l">중간정산 이력 <small style="font-weight:400;color:var(--sub)">(없으면 비워두세요)</small></label>
+              <label class="l" id="midTitle">중간정산 내역 <small style="font-weight:400;color:var(--sub)">(여러 번이면 합계로 1건만 입력해도 됩니다)</small></label>
               <div id="mids"></div>
               <button class="btn full noprint" id="addMid" type="button">+ 중간정산 추가</button>
               <div id="sumCheck" class="hide" style="margin-top:12px;padding:14px 16px;border-radius:14px;background:#eef4ff;color:#1e3a8a;font-size:13.5px;line-height:1.7"></div>
@@ -1350,7 +1353,7 @@ function taxFlow(r){
 }
 
 /* ===================== 상태·렌더 ===================== */
-const S = { who: "emp", period: "dates", pay: "wage" };
+const S = { who: "emp", period: "dates", pay: "wage", mid: "no" };
 let HANDOFF = null, HANDOFF_PENDING = null;   // ① → ② 연결값
 let summary = "";
 
@@ -1363,18 +1366,24 @@ function render(){
   $("yearsBox").classList.toggle("hide", S.period !== "years");
   $("datesBox").classList.toggle("hide", S.period !== "dates");
   $("execBox").classList.toggle("hide", !isExec);
-  $("midWrap").classList.toggle("hide", isExec);
+  const mOn = !isExec && S.mid === "yes";
+  $("midWrap").classList.toggle("hide", !mOn);
+  $("segMid").classList.toggle("hide", isExec); $("segMidLabel").classList.toggle("hide", isExec);
+  // 중간정산 있음: 입사일·퇴직일 → 중간정산 → 최종 퇴직급여 순서 (시간 순)
+  if (mOn) $("midWrap").after($("segPayLabel"), $("segPay"), $("wageBox"), $("directBox"));
+  else $("segPeriod").after($("segPayLabel"), $("segPay"), $("wageBox"), $("directBox"));
+  $("segPayLabel").textContent = mOn ? "최종 퇴직급여 (중간정산 이후분)" : "퇴직금";
   $("segPeriod").classList.toggle("hide", isExec);
   $("segPeriodLabel").classList.toggle("hide", isExec);
   $("execPeriodNote").classList.toggle("hide", !isExec);
-  const midEls = [...document.querySelectorAll(".mid")];
+  const midEls = mOn ? [...document.querySelectorAll(".mid")] : [];
   const hasMid = !isExec && midEls.length > 0;
   document.querySelectorAll(".mid .mdate").forEach(e => e.classList.toggle("hide", S.period !== "dates"));
   document.querySelectorAll(".mid .myr").forEach(e => e.classList.toggle("hide", S.period !== "years"));
   $("settleBox").classList.toggle("hide", !hasMid);
-  $("payDirectLabel").textContent = hasMid ? "최종 퇴직급여 (중간정산 이후분)" : "퇴직급여 (세전)";
-  $("payHint2").classList.toggle("hide", !hasMid);
-  $("inHint").classList.toggle("hide", !hasMid);
+  $("payDirectLabel").textContent = mOn ? "최종 퇴직급여 (세전)" : "퇴직급여 (세전)";
+  $("payHint2").classList.toggle("hide", !mOn);
+  $("inHint").classList.toggle("hide", !mOn);
 
   const wage = S.pay === "wage" ? num("wage") : null;
   const direct = S.pay === "direct" ? num("payDirect") : null;
@@ -1535,10 +1544,12 @@ function render(){
 
 /* ===================== 이벤트 ===================== */
 document.addEventListener("click", e => { if (e.target.id !== "irpAll") return; e.preventDefault(); render(); if (HANDOFF_PENDING) { $("irpAmt").value = Math.round(HANDOFF_PENDING.pay).toLocaleString("ko-KR"); render(); } });
-function setSeg(id, v){ const key = { segWho: "who", segPeriod: "period", segPay: "pay" }[id]; S[key] = v;
+function setSeg(id, v){ const key = { segWho: "who", segPeriod: "period", segPay: "pay", segMid: "mid" }[id]; S[key] = v;
   document.querySelectorAll(`#${id} button`).forEach(b => b.classList.toggle("on", b.dataset.v === v)); }
-["segWho","segPeriod","segPay"].forEach(id => $(id).addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b || b.disabled) return; setSeg(id, b.dataset.v); render(); }));
+["segWho","segPeriod","segPay","segMid"].forEach(id => $(id).addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || b.disabled) return; setSeg(id, b.dataset.v);
+  if (id === "segMid" && b.dataset.v === "yes" && !document.querySelector(".mid")) addMid();
+  render(); }));
 function commaFmt(e){
   const raw = e.target.value, v = raw.replace(/[^\d]/g, "");
   e.target.value = v ? Number(v).toLocaleString("ko-KR") : "";
