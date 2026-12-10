@@ -518,6 +518,7 @@
             <label class="l" for="payDirect" id="payDirectLabel">퇴직급여 (세전)</label>
             <div class="field"><input class="in" id="payDirect" inputmode="numeric" placeholder="0"><span>원</span></div>
             <p class="hint"><b id="payKo"></b> 비과세 퇴직급여를 뺀 과세대상 금액을 입력하세요.</p>
+            <p class="hint hide" id="payHint2" style="color:#1b64da;font-weight:600">이번에 받는 금액만 입력합니다 (영수증 [3] 최종 칸). 정산 합계가 아닙니다.</p>
           </div>
 
           <div id="yearsBox" class="hide">
@@ -538,6 +539,7 @@
               <label class="l">중간정산 이력 <small style="font-weight:400;color:var(--sub)">(없으면 비워두세요)</small></label>
               <div id="mids"></div>
               <button class="btn full noprint" id="addMid" type="button">+ 중간정산 추가</button>
+              <div id="sumCheck" class="hide" style="margin-top:12px;padding:14px 16px;border-radius:14px;background:#eef4ff;color:#1e3a8a;font-size:13.5px;line-height:1.7"></div>
               <div id="settleBox" class="hide" style="margin-top:12px">
                 <label class="l">중간정산분 원천징수영수증</label>
                 <div class="radio">
@@ -1369,12 +1371,17 @@ function render(){
   document.querySelectorAll(".mid .mdate").forEach(e => e.classList.toggle("hide", S.period !== "dates"));
   document.querySelectorAll(".mid .myr").forEach(e => e.classList.toggle("hide", S.period !== "years"));
   $("settleBox").classList.toggle("hide", !hasMid);
-  $("payDirectLabel").textContent = hasMid ? "최종분 퇴직급여 (세전)" : "퇴직급여 (세전)";
+  $("payDirectLabel").textContent = hasMid ? "최종 퇴직급여 (중간정산 이후분)" : "퇴직급여 (세전)";
+  $("payHint2").classList.toggle("hide", !hasMid);
 
   const wage = S.pay === "wage" ? num("wage") : null;
   const direct = S.pay === "direct" ? num("payDirect") : null;
   $("wageKo").textContent = "= " + (num("wage") == null ? "-" : ko(num("wage")));
   $("payKo").textContent = num("payDirect") ? "= " + ko(num("payDirect")) + "\u00A0·" : "";
+  { const sc = $("sumCheck"); const mp = midEls.map(el => numEl(el.querySelector(".m_pay"))); const fp = S.pay === "direct" ? num("payDirect") : null;
+    if (hasMid && fp != null && mp.length && mp.every(v => v != null)) { const tot = mp.reduce((a,b) => a + b, 0) + fp;
+      sc.innerHTML = `<b>정산 합계 확인</b><br>중간정산 ${mp.map(v => won(v)).join(" + ")} + 최종 ${won(fp)}<br>= <b style="font-size:15px">${won(tot)}</b><br><span style="color:#64748b">영수증 [14] 정산퇴직소득과 같아야 합니다.</span>`; sc.classList.remove("hide"); }
+    else sc.classList.add("hide"); }
   const fail = msg => { $("resultTop").classList.add("isEmpty"); $("err").textContent = msg; $("net").textContent = "—"; $("taxline").textContent = "결과가 여기에 표시됩니다"; $("heroBar").innerHTML = ""; $("heroLeg").innerHTML = ""; $("stickyNet").textContent = stickyMsg(); };
   if (S.pay === "wage" && (wage == null || wage < 0)) return fail("평균 월급을 입력하세요.");
   if (S.pay === "direct" && (direct == null || direct < 0)) return fail("퇴직급여 금액을 입력하세요.");
@@ -1552,7 +1559,7 @@ function addMid(date = ""){
     <div class="myr"><small>중간정산 시점 (입사 후)</small><div class="field"><input class="in m_yr" inputmode="decimal" placeholder="예: 5"><span>년</span></div></div>
     <div><small>지급 퇴직급여</small><div class="field"><input class="in m_pay" inputmode="numeric" placeholder="비우면 추정"><span>원</span></div></div></div>
     <small class="mdate" style="margin-top:6px;color:#9ca3af">중간정산일은 영수증의 중간지급 퇴사일(최종분 기산일 전날)입니다.</small>
-    <div style="margin-top:8px"><small>기납부 소득세 (원천징수영수증)</small><div class="field"><input class="in m_paid" inputmode="numeric" placeholder="비우면 자동 계산"><span>원</span></div></div>`;
+    <div style="margin-top:8px"><small>기납부 소득세 (영수증 [22], 여러 번이면 합계)</small><div class="field"><input class="in m_paid" inputmode="numeric" placeholder="비우면 자동 계산"><span>원</span></div></div>`;
   el.querySelector(".del").onclick = () => { el.remove(); renum(); render(); };
   el.querySelectorAll(".m_pay,.m_paid").forEach(i => i.addEventListener("input", commaFmt));
   el.querySelectorAll("input").forEach(i => i.addEventListener("input", render));
