@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#0f172a">
-<title>법인사업부 퇴직금 계산기 v1</title>
+<title>한화생명 연금 플래너</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta property="og:type" content="website">
-<meta property="og:title" content="법인사업부 퇴직금 계산기 v1">
+<meta property="og:title" content="한화생명 연금 플래너">
 <meta property="og:description" content="퇴직금·퇴직소득세, 일시금 vs 연금, 연금 시뮬레이션, 연금소득세, IRP 세액공제를 한 곳에서 계산해 보세요.">
 <meta name="description" content="퇴직금·퇴직소득세, 일시금 vs 연금, 연금 시뮬레이션, 연금소득세, IRP 세액공제 계산기">
-<meta name="apple-mobile-web-app-title" content="법인사업부 퇴직금 계산기 v1">
+<meta name="apple-mobile-web-app-title" content="한화생명 연금 플래너">
 <style>
   :root{--ink:#111827;--sub:#6b7280;--line:#e5e7eb;--bg:#f5f5f4;--accent:#0f172a;--green:#047857;--red:#b91c1c;--warn-bg:#fffbeb;--warn-bd:#fde68a;--warn-tx:#92400e}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -129,7 +129,7 @@
     .cmp{font-size:13px}.cmp b{font-size:16px}
   }
   @media print{header.top,.seg,.btn,.sticky,.noprint{display:none!important}.grid{grid-template-columns:1fr}body{background:#fff;padding:0}}
-  /* ===== 한화생명 퇴직연금 노트 허브 ===== */
+  /* ===== 한화생명 연금 플래너 허브 ===== */
   .tg{font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center;cursor:pointer;color:var(--sub)}
   .tg input{width:18px;height:18px}
   .dim2{opacity:.4;pointer-events:none}
@@ -727,7 +727,7 @@
 <section class="view" data-view="home">
   <div class="wrap">
     <div class="homeHero">
-      <div class="homeBadge">한화생명 퇴직연금 노트</div>
+      <div class="homeBadge">한화생명 연금 플래너</div>
       <h1 class="homeTitle"><span class="ph">퇴직금부터</span> <span class="ph">연금 수령까지,</span><br><span class="ph">세금과 실수령을</span> <span class="ph">한 흐름으로</span></h1>
     </div>
 
@@ -756,7 +756,7 @@
       <div style="font-size:40px" id="soonIc">③</div>
       <h1 id="soonTitle" style="margin:8px 0">준비 중</h1>
       <p class="lead" id="soonDesc"></p>
-      <a class="btn" href="#/">← 한화생명 퇴직연금 노트 홈</a>
+      <a class="btn" href="#/">← 한화생명 연금 플래너 홈</a>
     </div></div>
   </div>
 </section>
@@ -1195,7 +1195,7 @@
  *  CONFIG — 고객사 납품 시 이 블록만 수정 (브랜딩 / 세제 기준)
  * ===================================================================== */
 const CONFIG = {
-  brandName:  "한화생명 퇴직연금 노트",
+  brandName:  "한화생명 연금 플래너",
   accent:     "#3182f6",
   footerNote: "문의: (부서 / 연락처)",
   disclaimer: "⚠ 본 도구는 참고용 개략 추정이며 법률·세무 자문이 아닙니다. 실제 원천징수액은 지급 담당자·세무 전문가 확인이 필요합니다.",
@@ -1728,7 +1728,7 @@ document.getElementById("noJs").remove();
 document.documentElement.style.setProperty("--accent", CONFIG.accent);
 document.querySelector('meta[name="theme-color"]').content = CONFIG.accent;
 $("brandName").textContent = CONFIG.brandName;
-document.title = "법인사업부 퇴직금 계산기 v1";
+document.title = "한화생명 연금 플래너";
 $("baseDate").textContent = "기준일 " + CONFIG.baseDate;
 $("hdrBase").innerHTML = "<small>세제 기준일</small><b>" + CONFIG.baseDate + "</b>";
 $("disclaimer").textContent = CONFIG.disclaimer;
@@ -1747,7 +1747,7 @@ render();
 </script>
 <script>
 /* =====================================================================
- *  한화생명 퇴직연금 노트 허브 — 라우팅 + ② 일시금 vs 연금수령
+ *  한화생명 연금 플래너 허브 — 라우팅 + ② 일시금 vs 연금수령
  * ===================================================================== */
 const PENSION = {
   ratioByYear: y => (y <= 10 ? 0.7 : y <= 20 ? 0.6 : 0.5),   // 실제 수령연차별 (2026.1.1 이후 수령분)
@@ -1878,7 +1878,7 @@ function lumpRender(){
   if (I.Tin == null) warns.push("퇴직소득세는 입력한 퇴직급여·근속연수로 자동 계산했습니다. 중간정산·임원 등은 ① 계산기 결과를 가져오세요.");
   warns.push("IRP 운용 손실, 수수료, 중도인출, 연금 개시 전 추가 납입은 반영하지 않았습니다.");
   $("L_warns").innerHTML = warns.map(w => `<div class="warn">${w}</div>`).join("");
-  L_summary = `[한화생명 퇴직연금 노트] 일시금 vs 연금수령 비교 (기준 ${CONFIG.baseDate})\n퇴직급여: ${won(I.P)} / 퇴직소득세(일시금): ${won(s.lumpTax)}\n연금 ${I.N}년 수령 시 퇴직소득세: ${won(s.penRetTotal)}\n→ 절세액 ${won(s.save)} (${pct.toFixed(0)}%)\n연 ${won(s.W)} (월 ${won(s.W/12)}) 수령\n※ 참고용 개략 추정`;
+  L_summary = `[한화생명 연금 플래너] 일시금 vs 연금수령 비교 (기준 ${CONFIG.baseDate})\n퇴직급여: ${won(I.P)} / 퇴직소득세(일시금): ${won(s.lumpTax)}\n연금 ${I.N}년 수령 시 퇴직소득세: ${won(s.penRetTotal)}\n→ 절세액 ${won(s.save)} (${pct.toFixed(0)}%)\n연 ${won(s.W)} (월 ${won(s.W/12)}) 수령\n※ 참고용 개략 추정`;
 }
 
 /* ---------- ①→② 연결 ---------- */
@@ -1910,7 +1910,7 @@ function route(){
   if (view === "pentax") pentaxRender();
   if (view === "irp") irpRender();
   if (view === "sim") simRender();
-  document.title = "법인사업부 퇴직금 계산기 v1";   // 링크·탭 제목 고정
+  document.title = "한화생명 연금 플래너";   // 링크·탭 제목 고정
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
@@ -2004,7 +2004,7 @@ function pentaxRender(){
   warns.push("종합과세 세액은 기본공제 외 인적공제·세액공제(표준세액공제 등)를 반영하지 않은 개략 추정입니다.");
   $("P4_warns").innerHTML = warns.map(x => `<div class="warn">${x}</div>`).join("");
   setSticky("유리한 과세 방식", o.best.name.replace(/ \(.*\)/, ""));
-  P4_summary = `[한화생명 퇴직연금 노트] 연금소득세 판단 (기준 ${CONFIG.baseDate})\n사적연금 연 ${won(A)} (${o.over ? "1,500만원 초과" : "1,500만원 이하"})\n` + o.opts.map(x => `- ${x.name}: ${won(x.tax)}`).join("\n") + `\n→ 유리: ${o.best.name}\n※ 참고용 개략 추정`;
+  P4_summary = `[한화생명 연금 플래너] 연금소득세 판단 (기준 ${CONFIG.baseDate})\n사적연금 연 ${won(A)} (${o.over ? "1,500만원 초과" : "1,500만원 이하"})\n` + o.opts.map(x => `- ${x.name}: ${won(x.tax)}`).join("\n") + `\n→ 유리: ${o.best.name}\n※ 참고용 개략 추정`;
 }
 
 /* =====================================================================
@@ -2064,7 +2064,7 @@ function irpRender(){
   warns.push("<span class='ph'>2026년 8월 정부 세제개편안</span> <span class='ph'>(15~34세 청년 IRP 15% 공제)은</span> <span class='ph'>2027년 이후 납입분 대상</span> <span class='ph'>정부안으로 반영하지 않았습니다.</span>");
   $("P5_warns").innerHTML = warns.map(x => `<div class="warn">${x}</div>`).join("");
   setSticky("예상 환급액", won(c.total));
-  P5_summary = `[한화생명 퇴직연금 노트] IRP 세액공제 (기준 ${CONFIG.baseDate})\n연금저축 ${won(I.sav)} + IRP ${won(I.irp)}${I.isa ? ` + ISA 전환 ${won(I.isa)}` : ""}\n공제 대상 ${won(c.elig)} × ${pr}\n→ 예상 환급액 ${won(c.total)}${c.room ? `\nIRP ${won(c.room)} 추가 시 더 환급 가능` : ""}\n※ 참고용 개략 추정`;
+  P5_summary = `[한화생명 연금 플래너] IRP 세액공제 (기준 ${CONFIG.baseDate})\n연금저축 ${won(I.sav)} + IRP ${won(I.irp)}${I.isa ? ` + ISA 전환 ${won(I.isa)}` : ""}\n공제 대상 ${won(c.elig)} × ${pr}\n→ 예상 환급액 ${won(c.total)}${c.room ? `\nIRP ${won(c.room)} 추가 시 더 환급 가능` : ""}\n※ 참고용 개략 추정`;
 }
 
 /* ---------- ④⑤ 이벤트 ---------- */
@@ -2175,7 +2175,7 @@ function accumulate({ cur, employer, employee, r, rEmpl, g, T }){
            total: base + Math.trunc(sEr) + Math.trunc(sEe) };
 }
 
-/* ---------- 연금 수령 단계 세금 (한화생명 퇴직연금 노트 ②·④ 엔진 재사용) ---------- */
+/* ---------- 연금 수령 단계 세금 (한화생명 연금 플래너 ②·④ 엔진 재사용) ---------- */
 function payoutTax({ P, T, B0, W, years, i, startAge, L1, life, limitOn }){
   // P: 이연퇴직소득, T: 퇴직소득세(지방세 제외), B0: 개시 적립금, W: 연 수령액
   const rate = P > 0 ? T / P : 0; let D = P, G = Math.max(0, B0 - P), bal = B0;
@@ -2279,7 +2279,7 @@ function simRun(I){
     out.byAge.push({ age: a, nps, ret: inPay ? out.ret.monthly : 0, pp: inPay ? out.pp.monthly : 0, goal: I.goal * Math.pow(1 + I.infl, a - tableStart) });
   }
 
-  // 세금 (한화생명 퇴직연금 노트 ②·④ 엔진)
+  // 세금 (한화생명 연금 플래너 ②·④ 엔진)
   const earliest = [I.dbOn && I.dbStart, I.dcOn && I.dcJoin, I.ppOn && I.ppJoin].filter(Boolean).map(toD);
   const oldAcct = earliest.length && Math.min(...earliest) < toD("2013-03-01");
   const L1 = pensionYear1(I.retAge, I.startAge, oldAcct);
@@ -2403,7 +2403,7 @@ function simRender(){
   w.push("수익률·임금상승률·물가상승률은 가정치이며 실제 결과를 보장하지 않습니다. 고객 제시 전 준법감시 심의가 필요합니다.");
   $("S_warns").innerHTML = w.map(x => `<div class="warn">${x}</div>`).join("");
   setSticky("개시 시점 월 연금(세전)", won(o.total));
-  S_summary = `[한화생명 퇴직연금 노트] 연금 시뮬레이션 (기준 ${I.today})\n개시 ${I.startAge}세 월 연금(세전): ${won(o.total)}\n- 국민연금 ${won(o.nps.monthly)}\n- 퇴직연금 ${won(o.ret.monthly)}\n- 개인연금 ${won(o.pp.monthly)}\n목표 ${won(I.goal)} 대비 ${o.gap > 0 ? "부족 " + won(o.gap) : "초과 " + won(-o.gap)}` + (netTotal ? `\n첫해 세후 월 합계(추정): ${won(netTotal)}` : "") + `\n※ 가정치 기반 개략 추정`;
+  S_summary = `[한화생명 연금 플래너] 연금 시뮬레이션 (기준 ${I.today})\n개시 ${I.startAge}세 월 연금(세전): ${won(o.total)}\n- 국민연금 ${won(o.nps.monthly)}\n- 퇴직연금 ${won(o.ret.monthly)}\n- 개인연금 ${won(o.pp.monthly)}\n목표 ${won(I.goal)} 대비 ${o.gap > 0 ? "부족 " + won(o.gap) : "초과 " + won(-o.gap)}` + (netTotal ? `\n첫해 세후 월 합계(추정): ${won(netTotal)}` : "") + `\n※ 가정치 기반 개략 추정`;
 }
 /* 이벤트 */
 document.querySelectorAll('[data-view="sim"] input, [data-view="sim"] select').forEach(el => {
