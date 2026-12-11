@@ -605,7 +605,7 @@
   /* 표지 */
   .splitDoc .cover .logo{right:16mm;top:11mm}
   .splitDoc .cover .circ{position:absolute;right:-48mm;top:22mm;width:215mm;height:215mm;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f1f1f1 0,#f8f8f8 55%,#fff 75%)}
-  .splitDoc .cover .wm{position:absolute;right:14mm;top:30mm;writing-mode:vertical-rl;font-size:60pt;font-weight:300;letter-spacing:.06em;color:#e6e6e6}
+  .splitDoc .cover .wm{position:absolute;left:216mm;top:74mm;width:114mm;height:26mm;line-height:26mm;text-align:center;white-space:nowrap;transform:rotate(90deg);font-size:58pt;font-weight:300;letter-spacing:.06em;color:#e6e6e6}
   .splitDoc .cover .ct{position:absolute;left:30mm;top:60mm}
   .splitDoc .cover .who{font-size:26pt;color:var(--or);font-weight:400;margin-bottom:5mm}
   .splitDoc .cover .ttl{font-size:36pt;font-weight:400;color:#111;letter-spacing:-.02em;margin-bottom:22mm}
@@ -615,6 +615,88 @@
   .splitDoc .cover .dt0{display:inline-block;font-size:11pt;border-bottom:1px solid #555;padding-bottom:1mm}
   .splitDoc .dt.yr td:first-child{white-space:nowrap}
   .splitDoc .dt.yr.sm th small{display:none}
+  .splitDoc.shot{display:block;position:fixed;left:-10000px;top:0;z-index:-1;pointer-events:none}
+
+  /* 고객 안내 이미지(JPG) 세로형 */
+  .csHost{position:fixed;left:-10000px;top:0;width:1080px;z-index:-1;pointer-events:none}
+  .cs,.cs *{box-sizing:border-box;margin:0;padding:0;letter-spacing:-.01em;-webkit-text-size-adjust:none}
+  .cs{width:1080px;background:#f6f4f1;color:#1f2937;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:26px;line-height:1.5}
+  .cs .or{color:#f37321}
+  .cs .cshero{background:radial-gradient(circle at 92% 4%,rgba(255,255,255,.16) 0,rgba(255,255,255,.16) 250px,rgba(255,255,255,0) 251px),linear-gradient(135deg,#f37321 0%,#ff9a4d 100%);color:#fff;padding:72px 64px 64px;position:relative}
+  .cs .cshero .brand{font-size:26px;font-weight:700;display:flex;align-items:center;gap:10px;opacity:.95;margin-bottom:56px}
+  .cs .cshero .brand i{display:block;width:16px;height:16px;border-radius:50%;background:#fff}
+  .cs .cshero .who{font-size:34px;font-weight:500;opacity:.95;margin-bottom:8px}
+  .cs .cshero .ttl{font-size:60px;font-weight:800;line-height:1.2;letter-spacing:-.03em}
+  .cs .cshero .dt{font-size:23px;margin-top:22px;opacity:.9}
+  .cs .cshero .mg{margin-top:40px;background:rgba(255,255,255,.18);border-radius:22px;padding:22px 28px;display:flex;flex-direction:column;gap:6px;position:relative;z-index:1}
+  .cs .cshero .mg div{display:flex;gap:22px;font-size:24px}
+  .cs .cshero .mg span{width:96px;opacity:.85}
+  .cs .cshero .mg b{font-weight:600}
+  .cs .bd{padding:40px 44px 56px}
+  .cs h2{font-size:32px;font-weight:800;margin:48px 6px 18px;letter-spacing:-.025em;display:flex;align-items:center;gap:12px}
+  .cs h2:before{content:"";width:8px;height:30px;border-radius:4px;background:#f37321}
+  .cs h2 small{font-size:22px;font-weight:500;color:#6b7280}
+  .cs .card{background:#fff;border-radius:28px;padding:36px 36px;box-shadow:0 2px 0 rgba(0,0,0,.03),0 10px 30px rgba(31,41,55,.06)}
+  .cs .card.big{padding:44px 40px 36px;margin-top:-8px}
+  .cs .big .lb{font-size:26px;color:#6b7280;font-weight:600}
+  .cs .big .num{font-size:88px;font-weight:800;color:#f37321;letter-spacing:-.04em;line-height:1.15;margin:8px 0 4px}
+  .cs .big .sb{font-size:27px;color:#374151}
+  .cs .big .sb b{color:#f37321}
+  .cs .chips{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:34px}
+  .cs .chips>div{background:#fff7f0;border-radius:20px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:4px}
+  .cs .chips span{font-size:21px;color:#6b7280;line-height:1.35}
+  .cs .chips b{font-size:30px;font-weight:800;letter-spacing:-.03em}
+  .cs .chips small{font-size:21px;color:#6b7280}
+  .cs .steps{display:flex;align-items:stretch;gap:12px;flex-wrap:wrap}
+  .cs .st{flex:1;min-width:230px;background:#fff7f0;border-radius:20px;padding:22px 24px}
+  .cs .st .a{font-size:23px;color:#c2570f;font-weight:700}
+  .cs .st .b{font-size:33px;font-weight:800;margin-top:4px;letter-spacing:-.03em}
+  .cs .ar{align-self:center;font-size:44px;color:#f37321;font-weight:300}
+  .cs .lg{display:flex;gap:26px;align-items:center;font-size:22px;color:#374151;margin-bottom:22px;flex-wrap:wrap}
+  .cs .lg span{display:flex;align-items:center;gap:8px}
+  .cs .lg i{display:block;width:20px;height:20px;border-radius:6px}
+  .cs .lg i.nt,.cs .bar i.nt{background:#f37321}
+  .cs .lg i.tx,.cs .bar i.tx{background:#d1d5db}
+  .cs .lg em{font-style:normal;color:#6b7280;margin-left:auto;font-size:20px}
+  .cs .chart{position:relative}
+  .cs .bars{display:flex;align-items:flex-end;gap:4px;height:300px;border-bottom:2px solid #e5e7eb}
+  .cs .bc{flex:1;height:100%;min-width:0}
+  .cs .bw{height:100%;display:flex;align-items:flex-end}
+  .cs .bar{width:100%;display:flex;flex-direction:column;height:100%;justify-content:flex-end}
+  .cs .bar i{display:block;width:100%}
+  .cs .bar i.nt{border-radius:5px 5px 0 0}
+  .cs .lbls{display:flex;gap:4px;margin-top:8px}
+  .cs .lc{flex:1;min-width:0;text-align:center;font-size:19px;color:#6b7280;white-space:nowrap;overflow:visible}
+  .cs .cpx .cpr{display:grid;grid-template-columns:220px 1fr 240px;align-items:center;gap:18px;margin-bottom:22px}
+  .cs .cpx .cpk{font-size:24px;font-weight:700;line-height:1.3}
+  .cs .cpx .cpk small{display:block;font-size:19px;color:#6b7280;font-weight:500}
+  .cs .cpx .cpt{height:38px;background:#f3f4f6;border-radius:19px;overflow:hidden}
+  .cs .cpx .cpf{height:100%;border-radius:19px}
+  .cs .cpx .cpf.g{background:#9ca3af}
+  .cs .cpx .cpf.o{background:linear-gradient(90deg,#f37321,#ff9a4d)}
+  .cs .cpx .cpv{font-size:25px;font-weight:800;text-align:right}
+  .cs .cpx .cpg{margin-top:6px;background:#fff7f0;border-radius:18px;padding:20px 24px;font-size:26px;text-align:center}
+  .cs .cpx .cpg b{font-size:30px;font-weight:800}
+  .cs .tcs{display:flex;flex-direction:column;gap:14px}
+  .cs .tc{background:#fff;border-radius:24px;padding:26px 30px 26px 100px;position:relative;box-shadow:0 10px 30px rgba(31,41,55,.06)}
+  .cs .tc .n{position:absolute;left:30px;top:28px;width:50px;height:50px;border-radius:50%;background:#f37321;color:#fff;font-weight:800;font-size:26px;text-align:center;line-height:50px}
+  .cs .tc .t{font-size:27px;font-weight:800;margin-bottom:6px}
+  .cs .tc .d{font-size:24px;color:#374151;line-height:1.55}
+  .cs .tc .d b{color:#111827}
+  .cs .tc .d b.or{color:#f37321}
+  .cs .mini{font-size:21px;color:#6b7280;margin:16px 8px 0;line-height:1.55}
+  .cs .tb{padding:20px 18px 12px}
+  .cs table{width:100%;border-collapse:collapse;font-size:23px}
+  .cs th{font-size:20px;font-weight:700;color:#6b7280;text-align:right;padding:12px 8px 14px;border-bottom:2px solid #e5e7eb;line-height:1.3;background:none;border-top:0;border-left:0;border-right:0}
+  .cs th small{font-weight:500;font-size:17px}
+  .cs td{text-align:right;padding:11px 8px;border:0;border-bottom:1px solid #f1f2f4;background:none;font-variant-numeric:tabular-nums}
+  .cs td.b{font-weight:800;color:#f37321}
+  .cs th.l,.cs td.l{text-align:left;white-space:nowrap}
+  .cs td.l small{color:#6b7280;font-size:19px}
+  .cs tr.tt td{border-bottom:0;border-top:2px solid #e5e7eb;font-weight:800;background:#fff7f0}
+  .cs .as{margin:44px 8px 0;font-size:21px;color:#6b7280;line-height:1.65}
+  .cs .as b{display:block;font-size:23px;color:#374151;margin-bottom:6px}
+  .cs .as p{margin-top:10px;color:#9ca3af}
 </style>
 </head>
 <body>
@@ -1008,7 +1090,8 @@
             <div id="X_warns"></div>
             <div class="nextBox noprint">
               <span>고객 안내</span>
-              <button class="btn" type="button" id="X_pdf">고객 안내 PDF (5쪽)</button>
+              <button class="btn dark" type="button" id="X_img">고객 안내 이미지 저장 (JPG 1장)</button>
+              <button class="btn" type="button" id="X_pdf">고객 안내 PDF (4쪽)</button>
               <a class="btn" href="#/lump">← ② 일시금 vs 연금수령</a>
             </div>
           </div>
@@ -2452,6 +2535,119 @@ function splitDocHTML(P, r){
     pg(p3, 3), pg(p4, 4)
   ].join("");
 }
+
+/* ---------- 고객 안내 이미지(JPG 1장) : 폰에서 보기 좋은 세로형 디자인 ---------- */
+function csHTML(P, r){
+  const esc = s => String(s || "").replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  const d = new Date(), pad = n => String(n).padStart(2, "0"), today = `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}`;
+  const ys = r.years, per = P.m === 12 ? "월" : P.m === 4 ? "3개월마다" : P.m === 2 ? "6개월마다" : "연";
+  const retRate = P.defer > 0 ? P.deferTax / P.defer * 100 : 0;
+  const gain = r.net - P.conv, ratio = r.net / P.conv * 100;
+  const mgr = [["담당자", P.mgr], ["연락처", P.tel], ["이메일", P.mail]].filter(x => x[1]);
+  // 수령계획
+  const steps = P.mode === "amount"
+    ? P.plan.map((p, i) => { const nx = P.plan[i + 1]; return `<div class="st"><div class="a">${p.from}${nx ? `~${nx.from - 1}년차` : "년차 이후"}</div><div class="b">${per} ${xKoMan(p.amt)}</div></div>`; }).join('<div class="ar">›</div>')
+    : `<div class="st"><div class="a">${P.years}년 동안</div><div class="b">${per} 수령 · 첫 회 약 ${xKoMan(ys[0].pay / P.m)}</div></div>`;
+  // 연도별 막대
+  const maxPay = Math.max(...ys.map(y => y.pay)), n = ys.length, step = n > 30 ? 5 : n > 15 ? 3 : 2;
+  const bars = ys.map((y, i) => {
+    const h = Math.max(2, Math.round(y.pay / maxPay * 100)), th = y.pay ? y.tax / y.pay * h : 0;
+    return `<div class="bc"><div class="bw"><div class="bar"><i style="height:${th.toFixed(1)}%" class="tx"></i><i style="height:${(h - th).toFixed(1)}%" class="nt"></i></div></div></div>`;
+  }).join("");
+  const lbls = ys.map((y, i) => `<div class="lc">${i % step === 0 || i === n - 1 ? y.age : ""}</div>`).join("");
+  // 원금 대비 막대
+  const mx = Math.max(P.conv, r.net);
+  // 상세표
+  const ct = (v, ex = "") => v > 0.5 ? xMw(v) : "-";
+  const rows = ys.map(y => `<tr><td class="l">${y.o}년차 <small>(${y.age}세)</small></td><td>${ct(y.retPay)}</td><td>${ct(y.othPay)}</td><td>${ct(y.tax)}</td><td class="b">${ct(y.net)}</td></tr>`).join("");
+  const sum = ys.reduce((a, y) => (a.rp += y.retPay, a.op += y.othPay, a.t += y.tax, a.n += y.net, a), { rp: 0, op: 0, t: 0, n: 0 });
+  const note = P.compat ? " (기존 안내서 방식: 퇴직소득세의 지방소득세 제외)" : (P.precise ? " (운용수익 연 1,500만원 초과 구간은 종합과세와 분리과세 중 유리한 쪽 적용)" : "");
+  const taxCards = `
+    <div class="tc"><div class="n">1</div><div class="t">퇴직금 재원 (이연퇴직소득)</div><div class="d">퇴직소득세를 <b>10년차까지 30%, 11~20년차 40%, 21년차부터 50%</b> 줄여서 냅니다.${r.save > 0 ? `<br>일시금으로 받을 때보다 약 <b class="or">${xKoMan(r.save)}</b> 덜 냅니다.` : ""}</div></div>
+    <div class="tc"><div class="n">2</div><div class="t">운용수익 · 연 1,500만원 이하</div><div class="d">나이에 따라 <b>55~70세 5.5% · 70~80세 4.4% · 80세 이상 3.3%</b> 분리과세됩니다.</div></div>
+    <div class="tc"><div class="n">3</div><div class="t">운용수익 · 연 1,500만원 초과</div><div class="d"><b>16.5% 분리과세</b> 또는 종합과세(6.6~49.5%) 중에서 선택합니다.</div></div>`;
+  return `<div class="cs">
+    <div class="cshero">
+      <div class="brand"><i></i>한화생명 퇴직연금</div>
+      <div class="who">${P.name ? esc(P.name) + " 고객님을 위한" : "고객님을 위한"}</div>
+      <div class="ttl">연금수령 예상금액 안내</div>
+      <div class="dt">${today} 기준 · 가정에 따른 예상 시뮬레이션</div>
+      ${mgr.length ? `<div class="mg">${mgr.map(x => `<div><span>${x[0]}</span><b>${esc(x[1])}</b></div>`).join("")}</div>` : ""}
+    </div>
+    <div class="bd">
+      <div class="card big">
+        <div class="lb">세후 총 연금수령 예상액</div>
+        <div class="num">${xKoMan(r.net)}</div>
+        <div class="sb">연금전환부담금 ${xKoWords(P.conv)}의 <b>${ratio.toFixed(0)}%</b></div>
+        <div class="chips">
+          <div><span>세전 총 수령액</span><b>${xKoMan(r.pay)}</b></div>
+          <div><span>총 세금 (지방소득세 포함)</span><b>${xKoMan(r.tax)}</b></div>
+          <div><span>수령 기간</span><b>${xSpan(r.n, r.m)}</b><small>${r.n}회차</small></div>
+        </div>
+      </div>
+
+      <h2>수령 계획</h2>
+      <div class="card steps">${steps}</div>
+
+      <h2>나이별 연간 수령액</h2>
+      <div class="card">
+        <div class="lg"><span><i class="nt"></i>세후 수령액</span><span><i class="tx"></i>세금</span><em>연 최대 ${xMw(maxPay)}만원 (막대 아래 숫자는 나이)</em></div>
+        <div class="chart"><div class="bars">${bars}</div><div class="lbls">${lbls}</div></div>
+      </div>
+
+      <h2>원금 대비</h2>
+      <div class="card cpx">
+        <div class="cpr"><div class="cpk">연금전환부담금<small>(원금)</small></div><div class="cpt"><div class="cpf g" style="width:${(P.conv / mx * 100).toFixed(1)}%"></div></div><div class="cpv">${xKoMan(P.conv)}</div></div>
+        <div class="cpr"><div class="cpk">세후 총 수령액</div><div class="cpt"><div class="cpf o" style="width:${(r.net / mx * 100).toFixed(1)}%"></div></div><div class="cpv or">${xKoMan(r.net)}</div></div>
+        <div class="cpg">${gain >= 0 ? "세금을 낸 뒤에도 원금보다" : "원금보다"} <b class="or">${xKoMan(Math.abs(gain))}</b> ${gain >= 0 ? "더 받습니다." : "적게 받습니다."}</div>
+      </div>
+
+      <h2>세금은 이렇게 계산됩니다</h2>
+      <div class="tcs">${taxCards}</div>
+      <div class="mini">모든 세금은 지방소득세를 포함한 금액입니다. 퇴직소득세율은 약 ${retRate.toFixed(1).replace(/\.0$/, "")}%입니다.${note}</div>
+
+      <h2>연차·연령별 상세 <small>(단위: 만원)</small></h2>
+      <div class="card tb">
+        <table><tr><th class="l">수령연차</th><th>퇴직금 재원<br>세전</th><th>운용수익<br>세전</th><th>세금<br><small>(지방세 포함)</small></th><th>세후<br>수령액</th></tr>${rows}
+        <tr class="tt"><td class="l">합계</td><td>${ct(sum.rp)}</td><td>${ct(sum.op)}</td><td>${ct(sum.t)}</td><td class="b">${ct(sum.n)}</td></tr></table>
+      </div>
+
+      <div class="as">
+        <b>산출 가정</b>
+        <div>연금전환부담금 ${xKoWords(P.conv)} · 이연퇴직소득 ${xKoWords(P.defer)} · 이연퇴직소득세 ${xKoWords(P.deferTax)}</div>
+        <div>적용이율 ${(P.rate * 100).toFixed(2)}% (이율보증형 예상값) · 수수료율 ${(P.fee * 100).toFixed(2)}% · 세금은 지방소득세 포함</div>
+        <p>이 자료는 위 가정으로 계산한 예상액입니다. 실제 투입 금액, 이율, 수수료, 세법 변경에 따라 달라질 수 있으며 법률·세무 자문이 아닙니다.</p>
+      </div>
+    </div>
+  </div>`;
+}
+async function xDocImageBlob(){
+  const host = document.createElement("div"); host.className = "csHost"; host.innerHTML = csHTML(XP.P, XP.res); document.body.appendChild(host);
+  try {
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const el = host.firstElementChild, H = el.offsetHeight, W = el.offsetWidth;
+    const scale = Math.max(1, Math.min(2, Math.sqrt(14e6 / (W * H))));   // 아이폰 캔버스 한도(약 1,670만 픽셀) 안쪽으로
+    const c = await html2canvas(el, { backgroundColor: "#ffffff", scale, logging: false, useCORS: false,
+      onclone: doc => { const st = doc.createElement("style"); st.textContent = "*{animation:none!important;transition:none!important}"; doc.head.appendChild(st); } });
+    return await new Promise(r => c.toBlob(r, "image/jpeg", 0.92));
+  } finally { host.remove(); }
+}
+async function xSaveDocImage(){
+  if (!XP.res){ toast("입력값을 모두 채우면 이미지를 만들 수 있습니다"); return; }
+  if (typeof html2canvas !== "function"){ toast("이미지 저장을 지원하지 않는 환경입니다"); return; }
+  const btn = $("X_img"), old = btn.textContent; btn.disabled = true; btn.textContent = "이미지 만드는 중…";
+  try {
+    const blob = await xDocImageBlob(), d = new Date(), p = n => String(n).padStart(2, "0");
+    const name = `분할연금_고객안내${XP.P.name ? "_" + XP.P.name.replace(/[\\/:*?"<>|\s]/g, "") : ""}_${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}.jpg`;
+    const file = new File([blob], name, { type: "image/jpeg" });
+    if (window.matchMedia("(pointer:coarse)").matches && navigator.canShare && navigator.canShare({ files: [file] })){
+      try { await navigator.share({ files: [file], title: name }); return; } catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000); toast("고객 안내 이미지를 저장했습니다");
+  } catch (e) { toast("이미지 저장에 실패했습니다"); }
+  finally { btn.disabled = false; btn.textContent = old; }
+}
 function xPrintDoc(){
   if (!XP.res){ toast("입력값을 모두 채우면 PDF를 만들 수 있습니다"); return; }
   const el = document.createElement("div"); el.id = "X_doc"; el.className = "splitDoc"; el.innerHTML = splitDocHTML(XP.P, XP.res);
@@ -2482,7 +2678,7 @@ function xFromLump(){
 ["X_old","X_precise","X_compat"].forEach(id => $(id).addEventListener("change", xRender));
 $("X_segMode").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; X_mode = b.dataset.v; document.querySelectorAll("#X_segMode button").forEach(x => x.classList.toggle("on", x === b)); xRender(); });
 $("X_addRow").onclick = () => { const rows = document.querySelectorAll("#X_plan .xrow"); if (rows.length >= 10){ toast("최대 10단계까지 입력할 수 있습니다"); return; } xAddRow(rows.length ? "" : 1, ""); };
-$("X_sample").onclick = xSample; $("X_fromLump").onclick = xFromLump; $("X_pdf").onclick = xPrintDoc;
+$("X_sample").onclick = xSample; $("X_fromLump").onclick = xFromLump; $("X_pdf").onclick = xPrintDoc; $("X_img").onclick = xSaveDocImage;
 xAddRow(1, "");
 
 /* ---------- 자체 검증 (분할연금: 기존 엑셀·PDF 대조) ---------- */
