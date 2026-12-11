@@ -1370,8 +1370,11 @@ function render(){
   $("midWrap").classList.toggle("hide", !mOn);
   $("segMid").classList.toggle("hide", isExec); $("segMidLabel").classList.toggle("hide", isExec);
   // 중간정산 있음: 입사일·퇴직일 → 중간정산 → 최종 퇴직급여 순서 (시간 순)
-  if (mOn) $("midWrap").after($("segPayLabel"), $("segPay"), $("wageBox"), $("directBox"));
-  else $("segPeriod").after($("segPayLabel"), $("segPay"), $("wageBox"), $("directBox"));
+  const payAnchor = mOn ? $("midWrap") : $("segPeriod");
+  if ($("segPayLabel").previousElementSibling !== payAnchor) payAnchor.after($("segPayLabel"), $("segPay"), $("wageBox"), $("directBox"));
+  // 중간정산 있음: 「금액 직접 입력」 버튼을 앞으로
+  { const sp = $("segPay"), bD = sp.querySelector('[data-v="direct"]');
+    if (mOn ? sp.firstElementChild !== bD : sp.firstElementChild === bD) sp.appendChild(sp.firstElementChild); }
   $("segPayLabel").textContent = mOn ? "최종 퇴직급여 (중간정산 이후분)" : "퇴직금";
   $("segPeriod").classList.toggle("hide", isExec);
   $("segPeriodLabel").classList.toggle("hide", isExec);
@@ -1548,7 +1551,7 @@ function setSeg(id, v){ const key = { segWho: "who", segPeriod: "period", segPay
   document.querySelectorAll(`#${id} button`).forEach(b => b.classList.toggle("on", b.dataset.v === v)); }
 ["segWho","segPeriod","segPay","segMid"].forEach(id => $(id).addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b || b.disabled) return; setSeg(id, b.dataset.v);
-  if (id === "segMid" && b.dataset.v === "yes" && !document.querySelector(".mid")) addMid();
+  if (id === "segMid" && b.dataset.v === "yes"){ if (!document.querySelector(".mid")) addMid(); if (S.pay !== "direct") setSeg("segPay", "direct"); }
   render(); }));
 function commaFmt(e){
   const raw = e.target.value, v = raw.replace(/[^\d]/g, "");
