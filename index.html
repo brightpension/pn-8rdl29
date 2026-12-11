@@ -519,6 +519,56 @@
   #P4_AKo:not(:empty){display:block;margin-bottom:6px}
   .exTt{display:block;font-weight:700;color:var(--ink);margin-bottom:2px}
   .exIt{display:block}
+
+  /* ② / ⑥ 서브탭 + 분할연금 */
+  .subtabs{display:flex;gap:8px;margin:2px 0 14px;flex-wrap:wrap}
+  .subtabs a{padding:9px 16px;border-radius:999px;background:var(--field);color:var(--sub);font-weight:700;font-size:14px;text-decoration:none}
+  .subtabs a small{font-weight:600;opacity:.8}
+  .subtabs a.on{background:var(--accent);color:#fff}
+  select.sel{width:100%;margin-bottom:12px}
+  .xrow{display:grid;grid-template-columns:1fr 1.5fr auto;gap:8px;align-items:center;margin-bottom:8px}
+  .xrow .field{margin-bottom:0}
+  .xrow .btn{min-height:42px;padding:6px 12px}
+  .xTitle{font-weight:800;font-size:17px;margin:0 0 12px;letter-spacing:-.02em}
+  #X_tbl th,#X_tbl td,#X_str th,#X_str td{white-space:nowrap;text-align:right}
+  #X_tbl th:first-child,#X_tbl td:first-child,#X_str th:first-child,#X_str td:first-child{text-align:left}
+  #X_tbl tr.over td{background:#fff7ed}
+  #X_str tr.curRow td{background:var(--accent-bg);font-weight:700}
+
+  /* 고객 안내 PDF (인쇄 전용) */
+  .splitDoc{display:none}
+  @media print{
+    @page{size:A4 landscape;margin:0}
+    body.printSplit>*:not(#X_doc){display:none!important}
+    body.printSplit #X_doc{display:block!important}
+    body.printSplit{background:#fff!important;padding:0!important}
+  }
+  .splitDoc{font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#1a1a1a}
+  .splitDoc .pg{width:297mm;height:209mm;box-sizing:border-box;padding:15mm 18mm 12mm;page-break-after:always;break-after:page;position:relative;overflow:hidden;background:#fff}
+  .splitDoc .pg:last-child{page-break-after:auto;break-after:auto}
+  .splitDoc .ft{position:absolute;left:18mm;right:18mm;bottom:9mm;font-size:9pt;color:#777}
+  .splitDoc .pgno{position:absolute;right:18mm;bottom:9mm;font-size:9pt;color:#999}
+  .splitDoc h2{font-size:20pt;margin:0 0 6mm;color:#e8590c;letter-spacing:-.02em}
+  .splitDoc .cover{background:linear-gradient(135deg,#fff7ed,#ffe8cc);display:flex;flex-direction:column;justify-content:center;padding:0 28mm}
+  .splitDoc .cover .brand{font-weight:900;letter-spacing:.2em;color:#e8590c;font-size:15pt;margin-bottom:18mm}
+  .splitDoc .cover h1{font-size:34pt;line-height:1.35;margin:0 0 14mm;letter-spacing:-.03em}
+  .splitDoc .cover .date{font-size:14pt;color:#666}
+  .splitDoc p.intro{font-size:11.5pt;line-height:1.7;margin:0 0 6mm;color:#333}
+  .splitDoc table{border-collapse:collapse;width:100%;font-size:10.5pt}
+  .splitDoc th,.splitDoc td{border:1px solid #d9d9d9;padding:2.4mm 3mm;vertical-align:middle}
+  .splitDoc th{background:#fff1e5;font-weight:700}
+  .splitDoc td.c,.splitDoc th.c{text-align:center}
+  .splitDoc td.r{text-align:right}
+  .splitDoc .tag{margin-top:6mm;font-size:15pt;font-weight:800;color:#e8590c;text-align:right}
+  .splitDoc h3{font-size:13pt;margin:6mm 0 3mm}
+  .splitDoc .box{border:1.5px solid #f0c9a8;border-radius:4mm;padding:6mm 8mm;margin-bottom:6mm;background:#fffaf5}
+  .splitDoc .big{font-size:30pt;font-weight:900;color:#e8590c;letter-spacing:-.02em}
+  .splitDoc .sub{font-size:11pt;color:#555;margin-top:2mm}
+  .splitDoc .twocol{display:grid;grid-template-columns:1fr 1fr;gap:8mm}
+  .splitDoc table.yr{font-size:8.6pt}
+  .splitDoc table.yr th,.splitDoc table.yr td{padding:1.1mm 2mm}
+  .splitDoc table.yr.sm{font-size:7.6pt}
+  .splitDoc table.yr.sm th,.splitDoc table.yr.sm td{padding:.7mm 1.2mm}
 </style>
 </head>
 <body>
@@ -761,6 +811,151 @@
   </div>
 </section>
 
+<section class="view" data-view="split">
+  <div class="wrap">
+    <h1>분할연금 설계 <small style="font-size:15px;color:var(--sub);font-weight:600">라이프핏 연금</small></h1>
+    <div class="subtabs noprint"><a href="#/lump">일시금 vs 연금수령</a><a href="#/split">분할연금 설계 <small>라이프핏</small></a></div>
+    <p class="lead"><span class="ph">IRP 상품을 팔지 않고 필요한 만큼 나눠 받는</span> <span class="ph">분할연금의 세후 수령액과 세금을</span> <span class="ph">연차별로 계산합니다.</span></p>
+    <div class="grid">
+      <div>
+        <section class="card">
+          <h2>입력 <button class="btn noprint" id="X_sample" type="button" style="min-height:34px;padding:4px 10px;font-size:12px">예시 불러오기</button></h2>
+          <div class="body">
+            <label class="l" for="X_name">고객명 (선택)</label>
+            <input class="in" id="X_name" placeholder="고객 안내 자료 제목에 표시됩니다" autocomplete="off" style="margin-bottom:12px">
+
+            <label class="l" for="X_conv">연금전환부담금 (개시일 적립금)</label>
+            <div class="field"><input class="in" id="X_conv" inputmode="numeric" placeholder="예: 470,000,000"><span>원</span></div>
+            <p class="hint"><b id="X_convKo"></b> 연금을 시작하는 날의 IRP 적립금 전액입니다.</p>
+
+            <label class="l" for="X_defer">이연퇴직소득</label>
+            <div class="field"><input class="in" id="X_defer" inputmode="numeric" placeholder="예: 400,000,000"><span>원</span></div>
+            <p class="hint">적립금 중 퇴직금 재원입니다. 나머지는 세액공제분·운용수익으로 계산합니다.</p>
+
+            <label class="l" for="X_dtax">이연퇴직소득세</label>
+            <div class="field"><input class="in" id="X_dtax" inputmode="numeric" placeholder="예: 44,000,000"><span>원</span></div>
+            <p class="hint" id="X_dtaxHint">원천징수영수증 [24] 이연퇴직소득세(지방세 제외)입니다.</p>
+            <button class="btn noprint" id="X_fromLump" type="button" style="margin:-4px 0 14px">② 일시금 vs 연금수령 값 가져오기</button>
+
+            <div class="two">
+              <div><label class="l" for="X_retAge">IRP 입금(퇴직) 나이</label><div class="field"><input class="in" id="X_retAge" inputmode="numeric" value="60"><span>세</span></div></div>
+              <div><label class="l" for="X_startAge">연금 개시 나이</label><div class="field"><input class="in" id="X_startAge" inputmode="numeric" value="60"><span>세</span></div></div>
+            </div>
+            <p class="hint">분할연금은 만 55세 이상부터 신청할 수 있습니다.</p>
+            <label class="chk"><input type="checkbox" id="X_old"> 2013.3.1 전에 DB형 가입 (퇴직금 전액을 새 IRP로 이전)</label>
+
+            <label class="l" for="X_rate">적용이율 (이율보증형 예상값, 연)</label>
+            <div class="field"><input class="in" id="X_rate" inputmode="decimal" value="4.00"><span>%</span></div>
+            <p class="hint">예상값입니다. 이율보증형은 만기 때마다 새 이율이 적용되고 최저보증은 없습니다.</p>
+
+            <label class="l" for="X_feeSel">수수료율 (한화생명 IRP, 연)</label>
+            <select class="in sel" id="X_feeSel">
+              <option value="face">대면 개설 · 원리금보장형 (0.35%)</option>
+              <option value="online">비대면 개설 · 원리금보장형 (0.25%)</option>
+              <option value="perf">실적배당형 (0%, 펀드보수 별도)</option>
+              <option value="direct">직접 입력</option>
+            </select>
+            <div id="X_feeDiscWrap">
+              <label class="l" for="X_feeDisc">장기유지 할인</label>
+              <select class="in sel" id="X_feeDisc"><option value="0">없음 (1~2년차)</option><option value="10">10% (3~4년차)</option><option value="15">15% (5년차 이후)</option></select>
+            </div>
+            <div id="X_feeDirectWrap" class="hide">
+              <label class="l" for="X_fee">수수료율 직접 입력</label>
+              <div class="field"><input class="in" id="X_fee" inputmode="decimal" value="0.35"><span>%</span></div>
+            </div>
+            <p class="hint" id="X_feeShow"></p>
+
+            <p class="segl">수령 방식</p>
+            <div class="seg" id="X_segMode"><button data-v="amount" class="on">금액확정형</button><button data-v="period">기간확정형</button></div>
+
+            <label class="l" for="X_m">수령 주기</label>
+            <select class="in sel" id="X_m"><option value="12">매월</option><option value="4">3개월마다</option><option value="2">6개월마다</option><option value="1">매년</option></select>
+
+            <div id="X_amtBox">
+              <label class="l">수령 계획 (연차별, 1회 수령액)</label>
+              <div id="X_plan"></div>
+              <button class="btn full noprint" id="X_addRow" type="button">+ 단계 추가</button>
+              <p class="hint">소액으로 시작해 연차를 먼저 쌓고, 이후 금액을 올리는 계획을 세울 수 있습니다. 1회 최소 수령액은 1만원입니다.</p>
+            </div>
+            <div id="X_perBox" class="hide">
+              <label class="l" for="X_years">수령 기간</label>
+              <div class="field"><input class="in" id="X_years" inputmode="numeric" value="10"><span>년</span></div>
+              <p class="hint">5년부터 50년까지 연 단위로 정합니다. 매 회차 잔여 적립금을 잔여 회차로 나눠 받습니다.</p>
+            </div>
+
+            <label class="l" for="X_other">다른 사적연금 연 수령액 (선택)</label>
+            <div class="field"><input class="in" id="X_other" inputmode="numeric" placeholder="없으면 비워두세요"><span>원</span></div>
+            <p class="hint">연금저축 등 다른 계좌의 연금입니다. 연 1,500만원 판정에 합산합니다.</p>
+
+            <label class="chk"><input type="checkbox" id="X_precise"> 정밀 모드: 연 1,500만원 초과 시 종합과세와 16.5% 분리과세 중 유리한 쪽</label>
+            <div id="X_preciseBox" class="hide">
+              <label class="l" for="X_otherInc">다른 종합소득 과세표준 (연)</label>
+              <div class="field"><input class="in" id="X_otherInc" inputmode="numeric" placeholder="모르면 비워두세요"><span>원</span></div>
+              <p class="hint">다른 소득이 없으면 종합과세가 더 낮게 나올 수 있어 실제보다 유리한 숫자가 될 수 있습니다.</p>
+            </div>
+            <label class="chk"><input type="checkbox" id="X_compat"> 기존 PDF 안내서 방식으로 계산 (숫자 대조용)</label>
+            <div class="err" id="X_err"></div>
+          </div>
+        </section>
+        <section class="card noprint">
+          <h2>적용 기준 <small>2026년 수령분 기준</small></h2>
+          <div class="body"><ul class="assume">
+            <li>분할연금: 만 55세 이상 IRP 가입자가 운용 중인 상품을 팔지 않고 연금을 수령. 금액확정형은 정한 금액을, 기간확정형은 잔여 적립금 ÷ 잔여 회차를 지급.</li>
+            <li>금액확정형 최대 신청액 = 개시일 적립금 ÷ (5년 × 연 수령횟수), 마지막 회차에는 잔여 적립금 전액 지급.</li>
+            <li>수수료: 운용관리 0.10%·자산관리 0.25%, 장기유지 할인 3~4년차 10%·5년차 이후 15%. 적립금 기준 연 단위 후취를 월 수익률에서 차감해 근사.</li>
+            <li>인출 순서: 이연퇴직소득 → 세액공제분·운용수익. (세액공제 안 받은 원금은 반영하지 않음)</li>
+            <li>이연퇴직소득세 × 70%(1~10년차), 60%(11~20년차), 50%(21년차~), 지방소득세 10% 포함. 한도 초과분은 일시금과 동일하게 과세.</li>
+            <li>운용수익 연금: 연 1,500만원 이하 3.3~5.5%, 초과 시 16.5% 분리과세 기준. 한도 초과 인출분은 기타소득세 16.5%.</li>
+          </ul></div>
+        </section>
+      </div>
+
+      <div id="X_resultTop">
+        <section class="card">
+          <h2>결과</h2>
+          <div class="body">
+            <div class="xTitle hide" id="X_title"></div>
+            <div class="hero">
+              <div class="l">총 연금수령금액 (세후)</div>
+              <div class="big" id="X_net"></div>
+              <div class="r" id="X_netLine"></div>
+              <div class="note" id="X_note"></div>
+            </div>
+            <div class="tiles">
+              <div class="tile"><div class="t">총 연금수령금액 (세전)</div><div class="v" id="X_gross"></div><div class="s" id="X_grossW"></div></div>
+              <div class="tile"><div class="t">총 세금 (지방소득세 포함)</div><div class="v" id="X_tax"></div><div class="s" id="X_taxW"></div></div>
+              <div class="tile"><div class="t">총 수령회차</div><div class="v" id="X_n"></div><div class="s" id="X_nSub"></div></div>
+            </div>
+
+            <h3>수령계획</h3>
+            <div class="hint" id="X_planTxt" style="margin-top:-4px"></div>
+
+            <div class="cmp2">
+              <div class="cur"><b>원금 대비 예상 증가액 (세후)</b><span class="big2" id="X_gain"></span><small id="X_gainSub"></small><small>= 세후 총 수령액 − 연금전환부담금</small></div>
+              <div><b>퇴직소득세 연금수령 절세 효과</b><span class="big2" id="X_save"></span><small id="X_saveSub"></small></div>
+            </div>
+
+            <h3>연차·연령별 예상 수령금액 <small style="font-weight:500;color:var(--sub)">(단위 만원)</small></h3>
+            <div style="overflow-x:auto"><table class="cmpT" id="X_tbl"></table></div>
+
+            <div id="X_strWrap" class="hide">
+              <h3>세금 전략: 소액으로 연차를 먼저 쌓으면</h3>
+              <p class="hint" style="margin-top:-4px">같은 최대 금액으로 시작을 늦춘 경우의 비교입니다. (소액 시작은 1회 1만원)</p>
+              <div style="overflow-x:auto"><table class="cmpT" id="X_str"></table></div>
+            </div>
+            <div id="X_warns"></div>
+            <div class="nextBox noprint">
+              <span>고객 안내</span>
+              <button class="btn" type="button" id="X_pdf">고객 안내 PDF (5쪽)</button>
+              <a class="btn" href="#/lump">← ② 일시금 vs 연금수령</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="view" data-view="soon">
   <div class="wrap">
     <div class="card" style="margin-top:28px"><div class="body" style="text-align:center;padding:40px 16px">
@@ -775,6 +970,7 @@
 <section class="view" data-view="lump">
   <div class="wrap">
     <h1>일시금 vs 연금수령 비교</h1>
+    <div class="subtabs noprint"><a href="#/lump">일시금 vs 연금수령</a><a href="#/split">분할연금 설계 <small>라이프핏</small></a></div>
     <p class="lead"><span class="ph">IRP로 받아 연금으로 수령 시,</span> <span class="ph">일시금 대비 퇴직소득세 절감 효과를</span> <span class="ph">계산합니다.</span></p>
     <div class="grid">
       <div>
@@ -795,10 +991,10 @@
             <p class="hint" id="L_taxHint">원천징수영수증의 신고대상 소득세(지방세 제외)를 알면 입력하세요.</p>
 
             <div class="two">
-              <div><label class="l" for="L_retAge">퇴직 나이</label><div class="field"><input class="in" id="L_retAge" inputmode="numeric" value="60"><span>세</span></div></div>
+              <div><label class="l" for="L_retAge">IRP 입금(퇴직) 나이</label><div class="field"><input class="in" id="L_retAge" inputmode="numeric" value="60"><span>세</span></div></div>
               <div><label class="l" for="L_startAge">연금 개시 나이</label><div class="field"><input class="in" id="L_startAge" inputmode="numeric" value="60"><span>세</span></div></div>
             </div>
-            <p class="hint">연금은 55세 이후 개시 가능합니다.</p>
+            <p class="hint">연금은 55세 이후 개시 가능합니다.<br>개시 전까지 IRP에서 운용된다고 가정합니다. (수익률 0%면 영향 없음)</p>
 
             <label class="l" for="L_N">연금 수령 기간 <small style="color:#1b64da!important;font-weight:700;margin-left:4px">눌러서 선택</small></label>
             <div class="chips" id="L_chips"><button data-n="5">5년</button><button data-n="10" class="on">10년</button><button data-n="15">15년</button><button data-n="20">20년</button><button data-n="25">25년</button><button data-n="30">30년</button></div>
@@ -832,15 +1028,15 @@
           <h2>결과</h2>
           <div class="body">
             <div class="hero">
-              <div class="l">연금으로 받으면 아끼는 퇴직소득세</div>
+              <div class="l">연금으로 받는 월 수령액 (세후, 첫해)</div>
               <div class="big" id="L_save"></div>
               <div class="r" id="L_saveLine"></div>
-              <div class="note">퇴직금 원금에 대한 퇴직소득세(지방세 포함) 기준 비교입니다.</div>
+              <div class="note">월 수령액은 감면율과 나이별 세율에 따라 해마다 조금씩 달라집니다.</div>
             </div>
             <div class="tiles">
-              <div class="tile"><div class="t">일시금 세금 (퇴직소득세)</div><div class="v" id="L_tLump"></div><div class="s" id="L_tLumpW"></div></div>
-              <div class="tile dark"><div class="t">연금 수령 총세금</div><div class="v" id="L_tPen"></div><div class="s" id="L_tPenW"></div></div>
-              <div class="tile"><div class="t">월 수령액 (세후·첫해)</div><div class="v" id="L_tMon"></div><div class="s" id="L_tMonW"></div></div>
+              <div class="tile"><div class="t">일시금 퇴직소득세</div><div class="v" id="L_tLump"></div><div class="s" id="L_tLumpW"></div></div>
+              <div class="tile"><div class="t">연금 퇴직소득세</div><div class="v" id="L_tPen"></div><div class="s" id="L_tPenW"></div></div>
+              <div class="tile"><div class="t">절세액</div><div class="v" id="L_tSave"></div><div class="s" id="L_tSaveW"></div></div>
             </div>
 
             <p class="hint" id="L_taxNote" style="margin-top:2px"></p>
@@ -852,11 +1048,12 @@
             </div>
             <div id="L_invest" class="hide"></div>
 
+            <h3>연도별 수령 내역</h3>
+            <div id="L_tblWrap" style="overflow-x:auto"><table class="cmpT" id="L_tbl"></table></div>
+            <p class="hint">한도 적용 연차는 연금수령한도를 계산하는 연차입니다. 11 이상은 한도가 없습니다.</p>
+
             <h3>수령 기간별 절세 효과</h3>
             <div style="overflow-x:auto"><table class="cmpT" id="L_byN"></table></div>
-
-            <h3 style="display:flex;justify-content:space-between;align-items:center">연도별 수령 내역 <button class="btn" type="button" id="L_tblToggle" style="min-height:34px;padding:4px 10px;font-size:12px">펼치기</button></h3>
-            <div id="L_tblWrap" class="hide" style="overflow-x:auto"><table class="cmpT" id="L_tbl"></table></div>
             <div id="L_warns"></div>
             <div class="nextBox noprint">
               <span>다음 단계</span>
@@ -1832,7 +2029,7 @@ function L_inputs(){
 function lumpRender(){
   const I = L_inputs(); const warns = [];
   $("L_payKo").textContent = I.P ? "= " + ko(I.P) + "\u00A0·" : "";
-  const fail = m => { $("L_resultTop").classList.add("isEmpty"); $("L_err").textContent = m; $("L_save").textContent = "—"; $("L_saveLine").textContent = "결과가 여기에 표시됩니다"; setSticky("연금 수령 시 절세액", stickyMsg()); };
+  const fail = m => { $("L_resultTop").classList.add("isEmpty"); $("L_err").textContent = m; $("L_save").textContent = "—"; $("L_saveLine").textContent = "결과가 여기에 표시됩니다"; setSticky("월 수령액 (세후, 첫해)", stickyMsg()); };
   $("L_err").textContent = "";
   if (!(I.P > 0)) return fail("퇴직급여를 입력하세요.");
   let T = I.Tin, autoT = null;
@@ -1852,19 +2049,19 @@ function lumpRender(){
   const s = simulatePension({ P: I.P, T, retAge: I.retAge, startAge: I.startAge, N: I.N, r: I.r, oldAcct: I.oldAcct });
   L_last = { I, T, s }; $("L_resultTop").classList.remove("isEmpty");
   const pct = s.lumpTax ? (s.save / s.lumpTax * 100) : 0;
-  $("L_save").textContent = won(s.save);
-  $("L_saveLine").textContent = `일시금 ${ko(s.lumpTax)} → 연금 ${ko(s.penRetTotal)} · ${pct.toFixed(0)}% 절감`;
-  $("L_tLump").textContent = ko(s.lumpTax); $("L_tLumpW").textContent = won(s.lumpTax);
-  $("L_tPen").textContent = ko(s.penTotalTax); $("L_tPenW").textContent = won(s.penTotalTax);
-  $("L_taxNote").innerHTML = `연금 수령 총세금은 <span class="ph">퇴직소득세 ${ko(s.penRetTotal)} +</span> <span class="ph">운용수익세 ${ko(s.penTotalTax - s.penRetTotal)}입니다.</span>`;
   const mon = s.rows[0].net / 12;
-  $("L_tMon").textContent = ko(mon); $("L_tMonW").textContent = won(mon);
+  $("L_save").textContent = won(mon);
+  $("L_saveLine").textContent = `${I.N}년 동안 매월 · 퇴직소득세 일시금 ${ko(s.lumpTax)} → 연금 ${ko(s.penRetTotal)} (${pct.toFixed(0)}% 절감)`;
+  $("L_tLump").textContent = ko(s.lumpTax); $("L_tLumpW").textContent = won(s.lumpTax);
+  $("L_tPen").textContent = ko(s.penRetTotal); $("L_tPenW").textContent = won(s.penRetTotal);
+  $("L_tSave").textContent = ko(s.save); $("L_tSaveW").textContent = won(s.save);
+  $("L_taxNote").innerHTML = `연금 수령 총세금은 <span class="ph">퇴직소득세 ${ko(s.penRetTotal)} +</span> <span class="ph">운용수익세 ${ko(s.penTotalTax - s.penRetTotal)}입니다.</span>`;
   $("L_nLabel").textContent = `${I.N}년, ${I.startAge}~${I.startAge + I.N - 1}세`;
   $("L_lumpNet").textContent = won(s.lumpNet);
   $("L_lumpSub").innerHTML = `퇴직 시 한 번에 수령<br>세금 ${won(s.lumpTax)}`;
   $("L_penNet").textContent = won(s.tot.net);
   $("L_penSub").innerHTML = `<span class="ph">연 ${won(s.W)}</span> <span class="ph">(월 ${won(s.W / 12)})</span> <span class="ph">× ${I.N}년</span><br>세금 ${won(s.penTotalTax)}`;
-  setSticky("연금 수령 시 절세액", won(s.save));
+  setSticky("월 수령액 (세후, 첫해)", won(mon));
 
   if (I.r > 0){
     const inv = lumpInvested({ P: I.P, T, retAge: I.retAge, startAge: I.startAge, N: I.N, r: I.r });
@@ -1879,9 +2076,9 @@ function lumpRender(){
       return `<tr class="${n === I.N ? "curRow" : ""}"><td>${n}년${x.tot.overYears ? ` <span class="ng" style="font-size:11px">한도초과</span>` : ""}</td><td>${won(x.W)}</td><td>${won(x.penRetTotal)}</td><td class="${x.save > 0 ? "ok" : "ng"}">${won(x.save)}</td></tr>`; }).join("");
 
   // 연도별 표
-  $("L_tbl").innerHTML = `<tr><th>수령연차</th><th>나이</th><th>한도연차</th><th>연금수령한도</th><th>인출액</th><th>감면 적용</th><th>세금(지방세 포함)</th><th>세후 수령</th></tr>` +
-    s.rows.map(x => `<tr class="${x.over ? "overRow" : ""}"><td>${x.k}년차</td><td>${x.age}세</td><td>${x.L >= 11 ? "11+" : x.L + "년차"}</td><td>${isFinite(x.limit) ? won(x.limit) : "한도 없음"}</td><td>${won(x.w)}</td><td>${Math.round(x.ratio*100)}%${x.over ? " / 초과분 100%" : ""}</td><td>${won(x.tax)}</td><td>${won(x.net)}</td></tr>`).join("") +
-    `<tr class="tot"><td>합계</td><td></td><td></td><td></td><td>${won(s.tot.W)}</td><td></td><td>${won(s.penTotalTax)}</td><td>${won(s.tot.net)}</td></tr>`;
+  $("L_tbl").innerHTML = `<tr><th>수령연차 (나이)</th><th>월 수령액 (세후)</th><th>인출액</th><th>세금(지방세 포함)</th><th>세후 수령</th><th>감면 적용</th><th>한도 적용 연차</th><th>연금수령한도</th></tr>` +
+    s.rows.map(x => `<tr class="${x.over ? "overRow" : ""}"><td>${x.k}년차 (${x.age}세)</td><td><b>${won(x.net / 12)}</b></td><td>${won(x.w)}</td><td>${won(x.tax)}</td><td>${won(x.net)}</td><td>${Math.round(x.ratio*100)}%${x.over ? " / 초과분 100%" : ""}</td><td>${x.L >= 11 ? "11+" : x.L + "년차"}</td><td>${isFinite(x.limit) ? won(x.limit) : "한도 없음"}</td></tr>`).join("") +
+    `<tr class="tot"><td>합계</td><td></td><td>${won(s.tot.W)}</td><td>${won(s.penTotalTax)}</td><td>${won(s.tot.net)}</td><td></td><td></td><td></td></tr>`;
 
   // 안내
   if (s.tot.overYears) warns.push(`<b>${s.tot.overYears}개 연도</b>에 연금수령한도를 넘게 인출해 초과분(${won(s.tot.exRet + s.tot.exOther)})은 연금외수령(퇴직소득세 100%)으로 과세됩니다. 수령 기간을 늘리거나 개시를 늦추면 한도가 커집니다.`);
@@ -1909,24 +2106,315 @@ function applyHandoff(){
 const SOON = {
 };
 let stickyState = {};
-function setSticky(label, value){ const v = currentView(); stickyState[v] = [label, value]; if (["retire","lump","pentax","irp","sim"].includes(v)) { $("stickyLabel").textContent = label; $("stickyNet").textContent = value; } }
+function setSticky(label, value){ const v = currentView(); stickyState[v] = [label, value]; if (["retire","lump","split","pentax","irp","sim"].includes(v)) { $("stickyLabel").textContent = label; $("stickyNet").textContent = value; } }
 function currentView(){ const h = location.hash.replace(/^#\/?/, ""); return h === "test" ? "retire" : (h || "home"); }
 function route(){
   let v = currentView();
-  const view = SOON[v] ? "soon" : (["home","retire","lump","pentax","irp","sim"].includes(v) ? v : "home");
+  const view = SOON[v] ? "soon" : (["home","retire","lump","split","pentax","irp","sim"].includes(v) ? v : "home");
   document.querySelectorAll(".view").forEach(s => s.classList.toggle("active", s.dataset.view === view));
-  document.querySelectorAll("#nav a, #tabbar a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#/" + (v === "home" ? "" : v)));
+  document.querySelectorAll("#nav a, #tabbar a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#/" + (v === "home" ? "" : v === "split" ? "lump" : v)));
+  document.querySelectorAll(".subtabs a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#/" + v));
   $("vToggle").classList.toggle("hide", view !== "retire");
-  $("sticky").classList.toggle("hide", !["retire","lump","pentax","irp","sim"].includes(view));
+  $("sticky").classList.toggle("hide", !["retire","lump","split","pentax","irp","sim"].includes(view));
   if (SOON[v]) { [$("soonIc").textContent, $("soonTitle").textContent, $("soonDesc").textContent] = SOON[v]; }
   if (view === "retire") { $("stickyLabel").textContent = "세후 실수령액"; render(); }
   if (view === "lump") { applyHandoff(); lumpRender(); }
+  if (view === "split") xRender();
   if (view === "pentax") pentaxRender();
   if (view === "irp") irpRender();
   if (view === "sim") simRender();
   document.title = "한화생명 연금 플래너";   // 링크·탭 제목 고정
   window.scrollTo(0, 0);
 }
+/* ===================== ⑥ 분할연금 설계 (한화생명 라이프핏 연금) ===================== */
+let X_mode = "amount";
+const X_MIN_PAY = 10_000;
+const XP = { P: null, res: null };
+
+function splitFeeRate(sel, disc, direct){
+  const base = sel === "face" ? 0.0035 : sel === "online" ? 0.0025 : sel === "perf" ? 0 : (direct || 0);
+  const d = (sel === "face" || sel === "online") ? (disc === "15" ? 0.15 : disc === "10" ? 0.10 : 0) : 0;
+  return base * (1 - d);
+}
+const splitStepAmt = (plan, o) => { let a = plan[0].amt; for (const p of plan) if (p.from <= o) a = p.amt; return a; };
+
+/* 계산 엔진: compat=true 는 기존 엑셀·PDF 방식 그대로(숫자 대조용), false 는 개선 방식 */
+function splitSimulate(P){
+  const m = P.m, g = Math.pow(1 + P.rate - P.fee, 1 / m);
+  const retRate = P.defer > 0 ? P.deferTax / P.defer : 0;
+  const lk = P.localOnRet !== undefined ? P.localOnRet : (P.compat ? 0 : 0.1);   // 퇴직소득세에 붙는 지방소득세
+  const L1 = P.compat ? 1 : pensionYear1(P.retAge, P.startAge, P.oldAcct);
+  const plan = (P.plan || []).slice().sort((a, b) => a.from - b.from);
+  const maxAmt = plan.length ? Math.max(...plan.map(p => p.amt)) : 0;
+  const capN = P.mode === "period" ? Math.round(P.years * m) : 60 * m;
+  const ratioOf = o => (o <= 10 ? 0.7 : o <= 20 ? 0.6 : 0.5);
+  let bal = P.conv, D = P.defer, cum = 0, yrCum = 0, limit = Infinity, n = 0;
+  const yr = new Map();
+  const getY = o => { let y = yr.get(o); if (!y) { y = { o, age: P.startAge + o - 1, retPay: 0, retTax: 0, othPay: 0, othTax: 0, inG: 0, exG: 0, over: false }; yr.set(o, y); } return y; };
+  for (let h = 1; h <= capN; h++){
+    const o = Math.floor((h - 1) / m) + 1;
+    if ((h - 1) % m === 0){
+      yrCum = 0;
+      const L = L1 + o - 1;
+      limit = (P.compat || P.limitExcel) ? (o > 10 ? P.conv : P.conv / (11 - o) * 1.2) : (L <= 10 ? bal / (11 - L) * 1.2 : Infinity);
+    }
+    let pay = P.mode === "period" ? bal / (capN - h + 1) : (h === 1 ? plan[0].amt : splitStepAmt(plan, o));
+    pay = Math.min(pay, bal);
+    if (!(pay > 0.5)) break;
+    n = h;
+    const y = getY(o), before = yrCum; yrCum += pay;
+    if (P.compat){
+      cum += pay;
+      const isRet = cum < P.defer;
+      let r;
+      if (isRet) r = yrCum < limit ? retRate * ratioOf(o) : retRate;
+      else r = maxAmt * m >= 15_000_000 ? 0.165 : (y.age > 80 ? 0.033 : y.age > 70 ? 0.044 : 0.055);
+      if (isRet){ y.retPay += pay; y.retTax += r * pay; } else { y.othPay += pay; y.othTax += r * pay; }
+    } else {
+      const within = Math.max(0, Math.min(pay, limit - before)), exTot = pay - within;
+      const inD = Math.min(within, D), inG = within - inD;
+      const exD = Math.min(exTot, D - inD), exG = exTot - exD;
+      D -= inD + exD;
+      y.inG += inG; y.exG += exG; y.retPay += inD + exD; y.othPay += inG + exG;
+      y.retTax += (inD * retRate * ratioOf(o) + exD * retRate) * (1 + lk);
+      if (exTot > 0.5) y.over = true;
+    }
+    bal = (bal - pay) * g;
+  }
+  let sepOver = 0, sepMax = null;
+  if (!P.compat){
+    for (const y of yr.values()){
+      const test = y.inG + (P.otherPrivate || 0);
+      let tIn = 0;
+      if (y.inG > 0){
+        if (test <= 15_000_000) tIn = y.inG * (y.age >= 80 ? 0.033 : y.age >= 70 ? 0.044 : 0.055);
+        else {
+          sepOver++; if (!sepMax || y.inG > sepMax.inG) sepMax = y;
+          if (P.precise){ const opt = pensionTaxOptions({ A: test, pub: 0, age: y.age, life: false, other: P.otherInc || 0 }); tIn = opt.best.tax * y.inG / test; }
+          else tIn = y.inG * 0.165;
+        }
+      }
+      y.othTax = tIn + y.exG * 0.165;
+    }
+  }
+  const years = [...yr.values()].sort((a, b) => a.o - b.o);
+  let pay = 0, tax = 0, retPay = 0, retTax = 0, overYears = 0;
+  years.forEach(y => { y.pay = y.retPay + y.othPay; y.tax = y.retTax + y.othTax; y.net = y.pay - y.tax; pay += y.pay; tax += y.tax; retPay += y.retPay; retTax += y.retTax; if (y.over) overYears++; });
+  const lumpRetTax = retRate * retPay * (1 + lk);
+  return { years, pay, tax, net: pay - tax, n, m, retPay, retTax, lumpRetTax, save: lumpRetTax - retTax, overYears, sepOver, sepMax, L1, endBal: bal, maxAmt,
+           hitCap: P.mode === "amount" && n >= capN && bal > 1 };
+}
+
+function splitStrategy(P){
+  if (P.mode !== "amount" || !P.plan.length) return [];
+  const A = Math.max(...P.plan.map(p => p.amt)), small = Math.min(X_MIN_PAY, A);
+  return [0, 1, 3, 5, 10].map(s => {
+    const plan = s === 0 ? [{ from: 1, amt: A }] : [{ from: 1, amt: small }, { from: s + 1, amt: A }];
+    const r = splitSimulate({ ...P, plan });
+    return { s, tax: r.tax, net: r.net, n: r.n };
+  });
+}
+
+/* ---------- 화면 ---------- */
+const xMw = n => Math.round(n / 10000).toLocaleString("ko-KR");
+const xPer = m => ({ 12: "월", 4: "3개월", 2: "6개월", 1: "연" }[m]);
+function xSpan(n, m){ const mo = n * 12 / m; const y = Math.floor(mo / 12), r = Math.round(mo - y * 12); return `${y}년${r ? " " + r + "개월" : ""}`; }
+function xAddRow(from = "", amt = ""){
+  const row = document.createElement("div"); row.className = "xrow";
+  row.innerHTML = `<div class="field"><input class="in x_from" inputmode="numeric" placeholder="1" value="${from}"><span>년차~</span></div><div class="field"><input class="in x_amt" inputmode="numeric" placeholder="3,000,000" value="${amt}"><span>원</span></div><button type="button" class="btn del">삭제</button>`;
+  row.querySelector(".del").onclick = () => { row.remove(); xRender(); };
+  row.querySelector(".x_amt").addEventListener("input", commaFmt);
+  row.querySelectorAll("input").forEach(i => i.addEventListener("input", xRender));
+  $("X_plan").appendChild(row);
+}
+function xInputs(){
+  const sel = $("X_feeSel").value, disc = $("X_feeDisc").value;
+  const plan = [...document.querySelectorAll("#X_plan .xrow")].map(r => ({ from: Math.round(numEl(r.querySelector(".x_from")) || 0), amt: numEl(r.querySelector(".x_amt")) || 0 })).filter(p => p.amt > 0 || p.from > 0);
+  return { name: $("X_name").value.trim(), conv: num("X_conv"), defer: num("X_defer"), deferTax: num("X_dtax"),
+    startAge: num("X_startAge"), retAge: num("X_retAge"), oldAcct: $("X_old").checked,
+    rate: (num("X_rate") ?? NaN) / 100, feeSel: sel, fee: splitFeeRate(sel, disc, (num("X_fee") || 0) / 100),
+    mode: X_mode, m: +$("X_m").value, years: num("X_years"), plan,
+    otherPrivate: num("X_other") || 0, precise: $("X_precise").checked, otherInc: num("X_otherInc") || 0, compat: $("X_compat").checked };
+}
+function xRender(){
+  const I = xInputs(), warns = [];
+  $("X_convKo").textContent = I.conv ? "= " + ko(I.conv) + "\u00A0·" : "";
+  $("X_feeDiscWrap").classList.toggle("hide", I.feeSel === "direct" || I.feeSel === "perf");
+  $("X_feeDirectWrap").classList.toggle("hide", I.feeSel !== "direct");
+  $("X_preciseBox").classList.toggle("hide", !I.precise);
+  $("X_amtBox").classList.toggle("hide", X_mode !== "amount"); $("X_perBox").classList.toggle("hide", X_mode !== "period");
+  $("X_feeShow").textContent = `적용 수수료율 연 ${(I.fee * 100).toFixed(4).replace(/\.?0+$/, "")}% (적립금 기준 연 단위 후취를 수익률에서 차감해 계산)`;
+  const fail = msg => { $("X_resultTop").classList.add("isEmpty"); $("X_err").textContent = msg; $("X_net").textContent = "—"; $("X_netLine").textContent = "결과가 여기에 표시됩니다"; $("X_note").textContent = ""; $("X_title").classList.add("hide"); XP.res = null; setSticky("세후 총 수령액", stickyMsg()); };
+  $("X_err").textContent = "";
+  if (!(I.conv > 0)) return fail("연금전환부담금을 입력하세요.");
+  if (I.defer == null || I.defer < 0) return fail("이연퇴직소득을 입력하세요. (없으면 0)");
+  if (I.defer > I.conv) return fail("이연퇴직소득은 연금전환부담금보다 클 수 없습니다.");
+  if (I.defer > 0 && (I.deferTax == null || I.deferTax < 0)) return fail("이연퇴직소득세를 입력하세요.");
+  if (I.deferTax != null && I.deferTax > I.defer) return fail("이연퇴직소득세가 이연퇴직소득보다 클 수 없습니다.");
+  if (I.defer === 0) I.deferTax = 0;
+  if (!(I.startAge >= 55)) return fail("분할연금은 만 55세 이상부터 신청할 수 있습니다.");
+  if (!(I.retAge <= I.startAge)) return fail("IRP 입금(퇴직) 나이는 연금 개시 나이 이전이어야 합니다.");
+  if (!(I.rate >= 0 && I.rate <= 0.2)) return fail("적용이율은 0~20% 범위로 입력하세요.");
+  if (I.mode === "amount"){
+    if (!I.plan.length) return fail("수령 계획을 한 단계 이상 입력하세요.");
+    if (I.plan.some(p => !(p.amt > 0) || !(p.from >= 1))) return fail("수령 계획의 연차(1 이상)와 금액을 모두 입력하세요.");
+    if (I.plan.some(p => p.amt < X_MIN_PAY)) return fail("1회 최소 수령액은 1만원입니다.");
+    I.plan.sort((a, b) => a.from - b.from);
+    if (I.plan[0].from !== 1) return fail("첫 단계는 1년차부터 시작해야 합니다.");
+    if (new Set(I.plan.map(p => p.from)).size !== I.plan.length) return fail("같은 연차가 두 번 입력되었습니다.");
+  } else {
+    if (!(I.years >= 5 && I.years <= 50) || I.years % 1) return fail("수령 기간은 5~50년 사이 정수로 입력하세요.");
+  }
+  const P = { ...I, deferTax: I.deferTax };
+  const res = splitSimulate(P);
+  XP.P = P; XP.res = res;
+  $("X_resultTop").classList.remove("isEmpty");
+  const t = $("X_title"); if (I.name){ t.textContent = `${I.name} 고객님을 위한 연금수령 예상금액`; t.classList.remove("hide"); } else t.classList.add("hide");
+  $("X_net").textContent = won(res.net);
+  $("X_netLine").textContent = `부담금 대비 ${(res.net / I.conv * 100).toFixed(0)}% · ${res.n}회차 (${xSpan(res.n, res.m)})`;
+  $("X_note").textContent = `이율보증형 예상 적용이율 ${(I.rate * 100).toFixed(2)}%, 수수료율 ${(I.fee * 100).toFixed(2)}% 가정의 예상액입니다. (세금은 지방소득세 포함)`;
+  $("X_gross").textContent = ko(res.pay); $("X_grossW").textContent = won(res.pay);
+  $("X_tax").textContent = ko(res.tax); $("X_taxW").textContent = won(res.tax);
+  $("X_n").textContent = `${res.n}회차`; $("X_nSub").textContent = `${xPer(res.m)} 수령 · ${xSpan(res.n, res.m)}`;
+  setSticky("세후 총 수령액", won(res.net));
+  $("X_planTxt").innerHTML = I.mode === "amount"
+    ? I.plan.map((p, i) => { const nx = I.plan[i + 1]; return `<div>${p.from}년차${nx ? `~${nx.from - 1}년차` : " 이후"}: ${xPer(I.m)} ${won(p.amt)} (연 ${won(p.amt * I.m)})</div>`; }).join("")
+    : `<div>${I.years}년 동안 ${xPer(I.m)} 수령 · 회차마다 잔여 적립금 ÷ 잔여 회차</div>`;
+  $("X_gain").textContent = (res.net - I.conv >= 0 ? "+" : "−") + ko(Math.abs(res.net - I.conv));
+  $("X_gainSub").textContent = `원금 ${ko(I.conv)} → 세후 총 ${ko(res.net)}`;
+  $("X_save").textContent = ko(res.save);
+  $("X_saveSub").textContent = "일시금 수령 대비 연차별 퇴직소득세 감면 적용";
+  // 연차별 표
+  const cell = (pay, tax) => pay > 0.5 ? `<td>${xMw(pay)}</td><td>${(tax / pay * 100).toFixed(2)}%</td><td>${xMw(pay - tax)}</td>` : `<td></td><td></td><td></td>`;
+  let sRet = 0, tRet = 0, sOth = 0, tOth = 0;
+  $("X_tbl").innerHTML = `<tr><th rowspan="2">연차 (연령)</th><th colspan="3">퇴직소득 (이연퇴직소득)</th><th colspan="3">기타소득 (운용수익 등)</th></tr><tr><th>세전</th><th>세율<br><small>(지방세 포함)</small></th><th>세후</th><th>세전</th><th>세율<br><small>(지방세 포함)</small></th><th>세후</th></tr>` +
+    res.years.map(y => { sRet += y.retPay; tRet += y.retTax; sOth += y.othPay; tOth += y.othTax; return `<tr class="${y.over ? "over" : ""}"><td>${y.o}년차 (${y.age}세)</td>${cell(y.retPay, y.retTax)}${cell(y.othPay, y.othTax)}</tr>`; }).join("") +
+    `<tr class="tot"><td>합계</td>${cell(sRet, tRet)}${cell(sOth, tOth)}</tr>`;
+  // 세금 전략
+  const str = splitStrategy(P);
+  $("X_strWrap").classList.toggle("hide", !str.length);
+  if (str.length){
+    const A = Math.max(...I.plan.map(p => p.amt));
+    $("X_str").innerHTML = `<tr><th>소액 시작 기간</th><th>총 세금</th><th>세후 총 수령</th><th>수령 회차</th></tr>` +
+      str.map(r => `<tr><td>${r.s ? r.s + "년 후 " + won(A) : "처음부터 " + won(A)}</td><td>${won(r.tax)}</td><td>${won(r.net)}</td><td>${r.n}회차</td></tr>`).join("") +
+      `<tr class="curRow"><td>내 계획</td><td>${won(res.tax)}</td><td>${won(res.net)}</td><td>${res.n}회차</td></tr>`;
+  }
+  // 안내
+  if (I.mode === "amount"){
+    const cap = I.conv / (5 * I.m), mx = Math.max(...I.plan.map(p => p.amt));
+    if (mx > cap) warns.push(`1회 수령액이 상품 한도를 넘습니다. 최대 신청 가능액은 개시일 적립금 ÷ (5년 × 연 ${I.m}회) = <b>${won(cap)}</b>입니다.`);
+  }
+  if (res.hitCap) warns.push("60년이 지나도 적립금이 남습니다. 수령액을 높이거나 기간확정형을 선택하세요.");
+  if (res.overYears) warns.push(`<b>${res.overYears}개 연도</b>에 연금수령한도를 넘게 인출해 초과분은 일시금과 동일하게 과세됩니다. (표의 주황색 행)`);
+  if (res.sepOver && !I.compat){
+    const y = res.sepMax;
+    if (!I.precise){
+      const o = pensionTaxOptions({ A: y.inG + I.otherPrivate, pub: 0, age: y.age, life: false, other: 0 });
+      const comp = o.opts.find(x => x.key === "comp"), sep = o.opts.find(x => x.key === "sep15");
+      warns.push(`운용수익 연금이 연 1,500만원을 넘는 해가 ${res.sepOver}개 연도 있어 16.5% 분리과세 기준으로 계산했습니다. 다른 소득이 없다면 종합과세가 더 낮을 수 있습니다. (예: ${y.o}년차 ${ko(y.inG)} → 종합과세 약 ${ko(comp.tax)} vs 분리과세 ${ko(sep.tax)})`);
+    } else warns.push(`운용수익 연금이 연 1,500만원을 넘는 해가 ${res.sepOver}개 연도 있어 종합과세와 16.5% 분리과세 중 유리한 쪽으로 계산했습니다. (다른 종합소득 과세표준 ${won(I.otherInc)} 기준)`);
+  }
+  if (I.compat) warns.push("기존 PDF 안내서 방식입니다. 이연퇴직소득이 끝나는 달 전체를 기타소득으로 분류하고, 1,500만원 판단을 최대 월 수령액 × 12로 하며, 퇴직소득세에 지방소득세를 더하지 않습니다.");
+  else warns.push("모든 세금은 지방소득세를 포함한 금액입니다. 퇴직소득세에는 지방소득세 10%를 더했고, 연금소득세율(5.5%·4.4%·3.3%)과 기타소득세 16.5%에는 지방소득세가 이미 들어 있습니다. (기존 PDF 안내서는 퇴직소득세의 지방소득세를 빼고 계산해 숫자가 다를 수 있습니다)");
+  if (res.L1 > 1 && !I.compat) warns.push(`연금수령연차가 ${res.L1}년차부터 시작합니다. (${I.oldAcct ? "2013.3.1 전 가입 특례" : `55세 이후 개시를 ${res.L1 - 1}년 늦춘 효과`}) 연금수령한도가 그만큼 늘어납니다.`);
+  warns.push("수수료는 적립금 기준 연 단위 후취, 이율은 예상값입니다. 실제 수령액은 운용 성과와 이율에 따라 달라지며 세액공제 안 받은 원금(비과세)은 반영하지 않았습니다.");
+  $("X_warns").innerHTML = warns.map(w => `<div class="warn">${w}</div>`).join("");
+}
+
+/* ---------- 고객 안내 PDF (인쇄) ---------- */
+function splitDocHTML(P, r){
+  const d = new Date(), pad = n => String(n).padStart(2, "0"), today = `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}`;
+  const who = P.name ? `${P.name} 고객님을 위한` : "고객님을 위한";
+  const foot = "※ 해당 가정으로 산출한 예상액이며, 실제 투입 금액 및 가정에 따라 해당 금액은 변동될 수 있습니다. 세금은 지방소득세를 포함한 금액입니다." + (P.compat ? " (기존 안내서 방식: 퇴직소득세의 지방소득세 제외)" : "");
+  const retRate = P.defer > 0 ? P.deferTax / P.defer * 100 : 0;
+  const planRows = P.mode === "amount"
+    ? P.plan.map((p, i) => { const nx = P.plan[i + 1]; return `<tr><td class="c">${p.from}년차${nx ? `~${nx.from - 1}년차` : " 이후"}</td><td class="c">${xPer(P.m)} ${won(p.amt)}</td></tr>`; }).join("")
+    : `<tr><td class="c">${P.years}년 (기간확정형)</td><td class="c">${xPer(P.m)} 수령, 잔여 적립금 ÷ 잔여 회차</td></tr>`;
+  const yrRow = y => { const c = (pay, tax) => pay > 0.5 ? `<td class="r">${xMw(pay)}</td><td class="c">${(tax / pay * 100).toFixed(2)}%</td><td class="r">${xMw(pay - tax)}</td>` : `<td></td><td></td><td></td>`; return `<tr><td class="c">${y.o} (${y.age}세)</td>${c(y.retPay, y.retTax)}${c(y.othPay, y.othTax)}</tr>`; };
+  let sR = 0, tR = 0, sO = 0, tO = 0; r.years.forEach(y => { sR += y.retPay; tR += y.retTax; sO += y.othPay; tO += y.othTax; });
+  const tc = (pay, tax) => pay > 0.5 ? `<td class="r"><b>${xMw(pay)}</b></td><td class="c">-</td><td class="r"><b>${xMw(pay - tax)}</b></td>` : `<td></td><td></td><td></td>`;
+  const head = `<tr><th class="c" rowspan="2">연차 (연령)</th><th class="c" colspan="3">퇴직소득</th><th class="c" colspan="3">기타소득 (운용수익 등)</th></tr><tr><th class="c">세전</th><th class="c">세율 (지방세 포함)</th><th class="c">세후</th><th class="c">세전</th><th class="c">세율 (지방세 포함)</th><th class="c">세후</th></tr>`;
+  const totRow = `<tr><td class="c"><b>합계</b></td>${tc(sR, tR)}${tc(sO, tO)}</tr>`;
+  const ys = r.years, split2 = ys.length > 17, half = Math.ceil(ys.length / 2);
+  const yrTables = !split2 ? `<table class="yr">${head}${ys.map(yrRow).join("")}${totRow}</table>`
+    : `<div class="twocol" style="gap:5mm"><table class="yr sm">${head}${ys.slice(0, half).map(yrRow).join("")}</table><table class="yr sm">${head}${ys.slice(half).map(yrRow).join("")}${totRow}</table></div>`;
+  const pg = (body, no) => `<div class="pg">${body}<div class="ft">${foot}</div><div class="pgno">${no}</div></div>`;
+  return [
+    `<div class="pg cover"><div class="brand">한화생명 퇴직연금</div><h1>${who}<br>연금수령 예상금액 안내</h1><div class="date">${today}</div></div>`,
+    pg(`<h2>연금소득 원천별 적용 세제</h2>
+      <p class="intro">은퇴 이후 연금자산 준비의 핵심은 ‘얼마를 모았는가’보다 ‘어떻게 준비하고, 어떻게 인출하는가’에 있습니다. 연금계좌는 납입 단계에서 세액공제 혜택으로 자산 형성을 돕고, 수령 단계에서는 세금부담을 최소화하는 전략적 관리가 가능합니다. 같은 자산이라도 인출 방식과 세금 전략에 따라 실제 손에 쥐는 노후 생활자금이 크게 달라질 수 있습니다.</p>
+      <table><tr><th class="c" colspan="2">소득원천별 인출순서</th><th class="c">연 수령액</th><th class="c">연금수령</th><th class="c">연금 외 수령</th></tr>
+      <tr><td class="c">①</td><td>공제받지 않은 납입금</td><td class="c">무관</td><td class="c">비과세</td><td class="c">비과세</td></tr>
+      <tr><td class="c">②</td><td>이연퇴직소득</td><td class="c">무관</td><td>퇴직소득세 × 감면율<br>수령 10년 이하: 30% 감면 · 11~20년: 40% · 21년 이상: 50%</td><td class="c">퇴직소득세</td></tr>
+      <tr><td class="c" rowspan="2">③</td><td rowspan="2">세액공제 받은 납입액 &amp; 운용소득</td><td class="c">1,500만원 이하</td><td>저율 분리과세<br>55~70세 미만 5.5% · 70~80세 미만 4.4% · 80세 이상·종신형 3.3%</td><td class="c" rowspan="2">기타소득세 (16.5%)</td></tr>
+      <tr><td class="c">1,500만원 초과</td><td>종합과세 (6.6%~49.5%) 또는 분리과세 (16.5%)</td></tr></table>
+      <div class="tag">노후 자산의 진짜 차이는 세후 실수령액</div>
+      <p style="font-size:9.5pt;color:#777;margin-top:4mm">※ 퇴직소득세는 퇴직시점에 확정되며, 근속년수와 퇴직금 규모에 따라 상이</p>`, 2),
+    pg(`<h2>연금수령 예상 가정과 결과</h2>
+      <div class="twocol"><div>
+      <h3>● 산출가정</h3>
+      <table><tr><th>연금전환부담금</th><td class="r">${ko(P.conv)}원</td></tr><tr><th>적용이율 (이율보증형 예상값)</th><td class="r">${(P.rate * 100).toFixed(2)}%</td></tr><tr><th>운용/자산 수수료율</th><td class="r">${(P.fee * 100).toFixed(2)}%</td></tr><tr><th>이연퇴직소득</th><td class="r">${ko(P.defer)}원</td></tr><tr><th>이연퇴직소득세</th><td class="r">${ko(P.deferTax)}원 (퇴직소득세율 약 ${retRate.toFixed(1)}%)</td></tr></table>
+      <h3>● 수령계획</h3><table><tr><th class="c">구분</th><th class="c">수령액</th></tr>${planRows}</table>
+      </div><div>
+      <h3>● 예상 총 연금수령금액</h3>
+      <table><tr><th>총 연금수령금액 (세전)</th><td class="r"><b>${ko(r.pay)}원</b> <span style="color:#777">부담금 대비 ${(r.pay / P.conv * 100).toFixed(0)}%</span></td></tr>
+      <tr><th>총 연금수령금액 (세후)</th><td class="r"><b>${ko(r.net)}원</b> <span style="color:#777">부담금 대비 ${(r.net / P.conv * 100).toFixed(0)}%</span></td></tr>
+      <tr><th>총 세금 계 (지방소득세 포함)</th><td class="r">${ko(r.tax)}원</td></tr><tr><th>총 수령회차</th><td class="r">${r.n}회차 (${xSpan(r.n, r.m)})</td></tr></table>
+      </div></div>`, 3),
+    pg(`<h2>납입 원금 대비 연금수령 예상 추가 수익</h2>
+      <div class="box"><div class="sub">원금 대비 예상 증가액 (세후, 운용수익 포함)</div><div class="big">${r.net - P.conv >= 0 ? "+" : "−"}${ko(Math.abs(r.net - P.conv))}원</div><div class="sub">원금 ${ko(P.conv)}원 → 세후 총 ${ko(r.net)}원 (세후 총 수령액 − 원금)</div></div>
+      <div class="box"><div class="sub">퇴직소득세 연금수령 절세 효과</div><div class="big">약 ${ko(r.save)}원</div><div class="sub">일시금 수령 대비 연차별 퇴직소득세 감면 적용</div></div>
+      <p style="font-size:9.5pt;color:#777">※ 연금전환부담금 ${ko(P.conv)}원 (퇴직소득세 미차감 기준), 이율보증형 예상 적용이율 ${(P.rate * 100).toFixed(2)}%, 수수료율 ${(P.fee * 100).toFixed(2)}% 기준</p>`, 4),
+    pg(`<h2>연차·연령별 예상 연금수령금액 상세 <span style="font-size:10pt;color:#777;font-weight:500">(단위: 만원)</span></h2>${yrTables}`, 5)
+  ].join("");
+}
+function xPrintDoc(){
+  if (!XP.res){ toast("입력값을 모두 채우면 PDF를 만들 수 있습니다"); return; }
+  const el = document.createElement("div"); el.id = "X_doc"; el.className = "splitDoc"; el.innerHTML = splitDocHTML(XP.P, XP.res);
+  document.body.appendChild(el); document.body.classList.add("printSplit");
+  const done = () => { el.remove(); document.body.classList.remove("printSplit"); window.removeEventListener("afterprint", done); };
+  window.addEventListener("afterprint", done);
+  setTimeout(() => window.print(), 60);
+}
+
+/* ---------- 이벤트 ---------- */
+const X_SAMPLE = { conv: "470,000,000", defer: "400,000,000", dtax: "44,000,000", startAge: "58", retAge: "58", rate: "4.00", plan: [[1, "10,000"], [4, "3,000,000"]] };
+function xSample(){
+  $("X_conv").value = X_SAMPLE.conv; $("X_defer").value = X_SAMPLE.defer; $("X_dtax").value = X_SAMPLE.dtax;
+  $("X_startAge").value = X_SAMPLE.startAge; $("X_retAge").value = X_SAMPLE.retAge; $("X_rate").value = X_SAMPLE.rate;
+  $("X_old").checked = false; X_mode = "amount"; document.querySelectorAll("#X_segMode button").forEach(b => b.classList.toggle("on", b.dataset.v === "amount"));
+  $("X_m").value = "12"; $("X_plan").innerHTML = ""; X_SAMPLE.plan.forEach(p => xAddRow(p[0], p[1])); xRender();
+}
+function xFromLump(){
+  if (!L_last){ toast("② 일시금 vs 연금수령에 퇴직급여를 먼저 입력하세요"); return; }
+  const { I, T } = L_last, f = v => Math.round(v).toLocaleString("ko-KR");
+  $("X_conv").value = f(I.P); $("X_defer").value = f(I.P); $("X_dtax").value = f(T);
+  $("X_retAge").value = I.retAge; $("X_startAge").value = I.startAge; $("X_old").checked = I.oldAcct; xRender(); toast("② 값을 가져왔습니다");
+}
+["X_name","X_startAge","X_retAge","X_rate","X_years","X_fee","X_otherInc","X_other"].forEach(id => $(id).addEventListener("input", xRender));
+["X_conv","X_defer","X_dtax","X_other","X_otherInc"].forEach(id => $(id).addEventListener("input", commaFmt));
+["X_conv","X_defer","X_dtax"].forEach(id => $(id).addEventListener("input", xRender));
+["X_feeSel","X_feeDisc","X_m"].forEach(id => $(id).addEventListener("change", xRender));
+["X_old","X_precise","X_compat"].forEach(id => $(id).addEventListener("change", xRender));
+$("X_segMode").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; X_mode = b.dataset.v; document.querySelectorAll("#X_segMode button").forEach(x => x.classList.toggle("on", x === b)); xRender(); });
+$("X_addRow").onclick = () => { const rows = document.querySelectorAll("#X_plan .xrow"); if (rows.length >= 10){ toast("최대 10단계까지 입력할 수 있습니다"); return; } xAddRow(rows.length ? "" : 1, ""); };
+$("X_sample").onclick = xSample; $("X_fromLump").onclick = xFromLump; $("X_pdf").onclick = xPrintDoc;
+xAddRow(1, "");
+
+/* ---------- 자체 검증 (분할연금: 기존 엑셀·PDF 대조) ---------- */
+const X_CASE_A = { conv: 470e6, defer: 400e6, deferTax: 44e6, startAge: 58, retAge: 58, oldAcct: false, rate: 0.04, fee: 0.0035, mode: "amount", m: 12, plan: [{ from: 1, amt: 10000 }, { from: 4, amt: 3000000 }], otherPrivate: 0, precise: false, otherInc: 0 };
+const X_CASE_B = { conv: 670e6, defer: 480e6, deferTax: 16e6, startAge: 63, retAge: 63, oldAcct: false, rate: 0.04, fee: 0.0035, mode: "amount", m: 12, plan: [{ from: 1, amt: 5000000 }], otherPrivate: 0, precise: false, otherInc: 0 };
+TESTS.push(
+  { name: "분할연금(기존 방식) 사례 A: 총 연금수령(세전) 737,459,243", src: "기존 분할연금 계산 양식 F35", run: () => Math.round(splitSimulate({ ...X_CASE_A, compat: true }).pay), expect: 737_459_243 },
+  { name: "분할연금(기존 방식) 사례 A: 총 연금수령(세후) 652,539,148", src: "〃 F36", run: () => Math.round(splitSimulate({ ...X_CASE_A, compat: true }).net), expect: 652_539_148 },
+  { name: "분할연금(기존 방식) 사례 A: 총 세금 84,920,095", src: "〃 F37", run: () => Math.round(splitSimulate({ ...X_CASE_A, compat: true }).tax), expect: 84_920_095 },
+  { name: "분할연금(기존 방식) 사례 A: 총 수령회차 282", src: "고객 안내 PPT 3쪽", run: () => splitSimulate({ ...X_CASE_A, compat: true }).n, expect: 282 },
+  { name: "분할연금(기존 방식) 사례 B: 총 연금수령(세후) 780,529,605 (PDF 7억 8,053만)", src: "연금액 안내 PDF 3쪽", run: () => Math.round(splitSimulate({ ...X_CASE_B, compat: true }).net), expect: 780_529_605 },
+  { name: "분할연금(기존 방식) 사례 B: 총 세금 73,647,567 (PDF 7,365만), 171회차", src: "〃", run: () => { const r = splitSimulate({ ...X_CASE_B, compat: true }); return Math.round(r.tax) + r.n; }, expect: 73_647_567 + 171 },
+  { name: "분할연금(개선, 지방세 제외): 사례 A 총 세금 84,856,735", src: "내부 재현 계산 (소진 달 분할·연도별 1,500만원 판정)", run: () => Math.round(splitSimulate({ ...X_CASE_A, compat: false, localOnRet: 0, limitExcel: true }).tax), expect: 84_856_735 },
+  { name: "분할연금(개선, 지방세 제외): 사례 B 총 세금 71,223,796", src: "〃", run: () => Math.round(splitSimulate({ ...X_CASE_B, compat: false, localOnRet: 0, limitExcel: true }).tax), expect: 71_223_796 },
+);
+
 window.addEventListener("hashchange", route);
 
 /* ---------- 이벤트 ---------- */
@@ -1936,7 +2424,6 @@ $("L_old").addEventListener("change", lumpRender);
 const lumpChipSync = () => { const v = +$("L_N").value; document.querySelectorAll("#L_chips button").forEach(b => b.classList.toggle("on", +b.dataset.n === v)); };
 $("L_chips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; $("L_N").value = b.dataset.n; lumpChipSync(); lumpRender(); });
 $("L_N").addEventListener("input", lumpChipSync); lumpChipSync();
-$("L_tblToggle").onclick = () => { const h = $("L_tblWrap").classList.toggle("hide"); $("L_tblToggle").textContent = h ? "펼치기" : "접기"; };
 $("toLump").onclick = () => { HANDOFF = HANDOFF_PENDING; location.hash = "#/lump"; };
 $("stickyBtn").onclick = () => { const v = currentView(); $({ lump: "L_resultTop", pentax: "P4_resultTop", irp: "P5_resultTop", sim: "S_resultTop" }[v] || "resultTop").scrollIntoView({ behavior: "smooth" }); };
 
@@ -2498,7 +2985,7 @@ if ("IntersectionObserver" in window){
 
 /* ---------- 결과 이미지(PNG) 저장 : 기기 안에서만 생성, 외부 전송 없음 ---------- */
 (function(){
-  const VIEW_NAME = { retire: "퇴직금", lump: "일시금vs연금", sim: "연금시뮬레이션", pentax: "연금소득세", irp: "IRP세액공제" };
+  const VIEW_NAME = { retire: "퇴직금", lump: "일시금vs연금", split: "분할연금", sim: "연금시뮬레이션", pentax: "연금소득세", irp: "IRP세액공제" };
   const today = () => { const d = new Date(), p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`; };
   async function saveImg(card, btn){
     if (typeof html2canvas !== "function") { toast("이미지 저장을 지원하지 않는 환경입니다"); return; }
