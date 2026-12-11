@@ -1696,20 +1696,23 @@ function vCalc(){
   const due = Math.max(0, r.tax - (vNum("v_credit") || 0) - (vNum("v_paid") || 0));
   const vIrp = vNum("v_irp") || 0, vFinal = vNum("v_final") || pay;
   const ir = vIrp > 0 ? irpDefer(due, vIrp, vFinal) : { defer: 0, wI: due > 0 ? floor10(due) : 0 };
-  const c = { ...r, ctax, due, local: Math.trunc(due * CONFIG.localTaxRate), defer: ir.defer, wh: ir.wI };
+  const whRaw = Math.max(0, due - ir.defer);   // 영수증 [26] = [23] − [24] (절사 전 금액)
+  const c = { ...r, ctax, due, local: Math.trunc(due * CONFIG.localTaxRate), defer: ir.defer, wh: whRaw, whAct: ir.wI };
   let n = 0, ok = 0, firstBad = null;
   const rows = V_ROWS.map(([name, id, f]) => {
     const mine = Math.round(f(c)), theirs = vNum(id);
     let res = "";
-    if (theirs != null){ n++; const d = mine - theirs; const hit = Math.abs(d) < 1; if (hit) ok++; else if (!firstBad) firstBad = name;
+    if (theirs != null){ n++; const d = mine - theirs; const hit = Math.abs(d) < 1 || (id === "r_wh" && theirs === c.whAct); if (hit) ok++; else if (!firstBad) firstBad = name;
       res = hit ? `<span class="ok">일치</span>` : `<span class="ng">${d > 0 ? "+" : "−"}${Math.abs(d).toLocaleString()}</span>`; }
     return `<tr><td>${name}</td><td>${mine.toLocaleString()}</td><td>${theirs != null ? theirs.toLocaleString() : "<span style='color:#9ca3af'>−</span>"}</td><td>${res}</td></tr>`;
   });
-  $("v_table").innerHTML = `<tr><th>항목 (근속 ${years}년)</th><th>계산기</th><th>영수증</th><th>차이</th></tr>` + rows.join("");
+  const actI = c.whAct, actL = Math.floor(actI / 10 / 10) * 10;   // 실제 징수액: 소득세·지방소득세 각각 10원 미만 절사
+  const refRow = `<tr><td style="color:#8b95a1">참고: 실제 징수액</td><td colspan="3" style="color:#8b95a1">소득세 ${actI.toLocaleString()} + 지방소득세 ${actL.toLocaleString()} = ${(actI + actL).toLocaleString()} (10원 미만 절사)</td></tr>`;
+  $("v_table").innerHTML = `<tr><th>항목 (근속 ${years}년)</th><th>계산기</th><th>영수증</th><th>차이</th></tr>` + rows.join("") + refRow;
   $("v_badge").innerHTML = n ? `<span class="badge ${ok === n ? "ok" : "ng"}">${ok}/${n} 일치</span>` : "";
   if (firstBad){
     const tips = { "근속연수공제": "근속연수가 영수증과 다른지 확인하세요. (기산일·제외월수·정산 근속)", "환산급여": "과세대상 퇴직급여(비과세 차감 후, 정산란 합계)를 확인하세요.", "신고대상세액": "세액공제·기납부세액 입력값을 확인하세요.", "지방소득세": "지방소득세는 신고대상세액의 10%(원 미만 절사)로 계산했습니다. 영수증이 10원 단위로 절사돼 있으면 몇 원 차이가 날 수 있습니다." };
-    $("v_warns").innerHTML += `<div class="warn">처음 어긋난 항목: <b>${firstBad}</b>. ${tips[firstBad] || "앞 단계가 일치하는데 여기서 다르면 단수처리(절사) 차이일 수 있습니다. 캐프처를 보내주세요."}</div>`;
+    $("v_warns").innerHTML += `<div class="warn">처음 어긋난 항목: <b>${firstBad}</b>. ${tips[firstBad] || "앞 단계가 일치하는데 여기서 다르면 단수처리(절사) 차이일 수 있습니다. 캡처를 보내주세요."}</div>`;
   }
   vLast = { pay, years, tax: c.tax, due: c.due, theirsTax: vNum("r_tax"), theirsDue: vNum("r_due"), ok, n };
 }
