@@ -496,6 +496,18 @@
     [id$="resultTop"]>.card>h2 .btn{margin-left:0;padding:6px 10px!important;font-size:12.5px!important}
     [id$="resultTop"]>.card>h2 .btn:first-of-type{margin-left:auto}
   }
+
+  /* 폰: 숫자 카드를 한 줄씩(라벨 왼쪽, 금액 오른쪽)으로 보여 숫자가 중간에서 꺾이지 않게 */
+  @media(max-width:899px){
+    .tiles{grid-template-columns:1fr!important;gap:8px}
+    .tile{display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center;padding:14px 16px}
+    .tile .t{grid-column:1;grid-row:1/3;align-self:center;font-size:13.5px}
+    .tile .v{grid-column:2;grid-row:1;text-align:right;font-size:21px;white-space:nowrap}
+    .tile .s{grid-column:2;grid-row:2;text-align:right;white-space:nowrap}
+    .cmp{grid-template-columns:1fr!important;gap:8px}
+    .cmp>div{display:flex;align-items:baseline;gap:8px;padding:13px 16px;font-size:13px}
+    .cmp>div b{margin:0 0 0 auto;font-size:17px;white-space:nowrap}
+  }
 </style>
 </head>
 <body>
