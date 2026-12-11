@@ -689,29 +689,29 @@
   <section class="card hide" id="vCard">
     <h2>원천징수영수증 대조 (검증용) <small>평균임금 없이 영수증 값만으로 검산</small></h2>
     <div class="body">
-      <p class="hint" style="margin-top:0">퇴직소득 원천징수영수증의 값을 그대로 옮겨 적으세요. 중간지급이 있는 영수증은 <b>「정산(합산)」란</b> 값을 쓰면 됩니다. 영수증 쪽 값은 있는 것만 입력해도 됩니다.</p>
+      <p class="hint" style="margin-top:0">원천징수영수증의 값을 그대로 옮겨 적으세요. 중간정산이 있으면 <b>「정산」 줄</b>의 값을 쓰세요. 영수증 쪽 값은 아는 것만 입력해도 됩니다.</p>
       <div class="vgrid">
         <div class="vsec">① 입력값 (영수증에서 옮겨 적기)</div>
-        <div><label class="l" for="v_pay">과세대상 퇴직급여</label><div class="field"><input class="in vin" id="v_pay" inputmode="numeric"><span>원</span></div><p class="hint">퇴직급여 − 비과세 퇴직급여</p></div>
-        <div><label class="l" for="v_years">근속연수 (영수증 기재값)</label><div class="field"><input class="in vin" id="v_years" inputmode="numeric" placeholder="비우면 아래 날짜로 계산"><span>년</span></div><p class="hint">정산란이 있으면 정산 근속연수</p></div>
+        <div><label class="l" for="v_pay">과세대상 퇴직급여 ([14] 정산퇴직소득)</label><div class="field"><input class="in vin" id="v_pay" inputmode="numeric"><span>원</span></div><p class="hint">영수증 [14] 정산퇴직소득 값을 넣습니다. (퇴직급여 − 비과세 퇴직급여)</p></div>
+        <div><label class="l" for="v_years">근속연수 ([13] 정산)</label><div class="field"><input class="in vin" id="v_years" inputmode="numeric" placeholder="비우면 아래 날짜로 계산"><span>년</span></div><p class="hint">중간정산이 있으면 「정산」 줄의 근속연수입니다.</p></div>
         <div><label class="l" for="v_start">기산일</label><input type="text" data-dt="1" inputmode="numeric" placeholder="YYYY-MM-DD" maxlength="10" autocomplete="off" class="in date vin" id="v_start" style="margin-bottom:12px"></div>
         <div><label class="l" for="v_end">퇴사일</label><input type="text" data-dt="1" inputmode="numeric" placeholder="YYYY-MM-DD" maxlength="10" autocomplete="off" class="in date vin" id="v_end" style="margin-bottom:12px"></div>
         <div><label class="l" for="v_excl">제외월수 (중복월수 포함)</label><div class="field"><input class="in vin" id="v_excl" inputmode="numeric" placeholder="0"><span>개월</span></div></div>
         <div><label class="l" for="v_add">가산월수</label><div class="field"><input class="in vin" id="v_add" inputmode="numeric" placeholder="0"><span>개월</span></div></div>
         <div class="full"><p class="hint" id="v_monthsHint"></p></div>
-        <div><label class="l" for="v_credit">세액공제</label><div class="field"><input class="in vin" id="v_credit" inputmode="numeric" placeholder="0"><span>원</span></div></div>
+        <div><label class="l" for="v_credit">세액공제 ([21] 외국납부)</label><div class="field"><input class="in vin" id="v_credit" inputmode="numeric" placeholder="0"><span>원</span></div></div>
         <div><label class="l" for="v_irp">계좌입금금액 (IRP, 선택)</label><div class="field"><input class="in vin" id="v_irp" inputmode="numeric" placeholder="0"><span>원</span></div></div>
         <div><label class="l" for="v_final">최종분 퇴직급여 (IRP 입금 시)</label><div class="field"><input class="in vin" id="v_final" inputmode="numeric" placeholder="비우면 과세대상 퇴직급여"><span>원</span></div></div>
-        <div><label class="l" for="v_paid">기납부(또는 기과세이연) 세액</label><div class="field"><input class="in vin" id="v_paid" inputmode="numeric" placeholder="0"><span>원</span></div></div>
+        <div><label class="l" for="v_paid">기납부(또는 기과세이연) 세액 ([22])</label><div class="field"><input class="in vin" id="v_paid" inputmode="numeric" placeholder="0"><span>원</span></div><p class="hint">중간정산 때 이미 낸 세금입니다.</p></div>
 
         <div class="vsec">② 영수증 기재 결과 (비교할 값)</div>
-        <div><label class="l" for="r_sd">근속연수공제</label><div class="field"><input class="in vin" id="r_sd" inputmode="numeric"><span>원</span></div></div>
-        <div><label class="l" for="r_conv">환산급여</label><div class="field"><input class="in vin" id="r_conv" inputmode="numeric"><span>원</span></div></div>
-        <div><label class="l" for="r_cd">환산급여별공제</label><div class="field"><input class="in vin" id="r_cd" inputmode="numeric"><span>원</span></div></div>
-        <div><label class="l" for="r_base">퇴직소득과세표준</label><div class="field"><input class="in vin" id="r_base" inputmode="numeric"><span>원</span></div></div>
-        <div><label class="l" for="r_ctax">환산산출세액</label><div class="field"><input class="in vin" id="r_ctax" inputmode="numeric"><span>원</span></div></div>
-        <div><label class="l" for="r_tax">퇴직소득 산출세액</label><div class="field"><input class="in vin" id="r_tax" inputmode="numeric"><span>원</span></div></div>
-        <div><label class="l" for="r_due">신고대상세액</label><div class="field"><input class="in vin" id="r_due" inputmode="numeric"><span>원</span></div></div>
+        <div><label class="l" for="r_sd">근속연수공제 [15]</label><div class="field"><input class="in vin" id="r_sd" inputmode="numeric"><span>원</span></div></div>
+        <div><label class="l" for="r_conv">환산급여 [16]</label><div class="field"><input class="in vin" id="r_conv" inputmode="numeric"><span>원</span></div></div>
+        <div><label class="l" for="r_cd">환산급여별공제 [17]</label><div class="field"><input class="in vin" id="r_cd" inputmode="numeric"><span>원</span></div></div>
+        <div><label class="l" for="r_base">퇴직소득과세표준 [18]</label><div class="field"><input class="in vin" id="r_base" inputmode="numeric"><span>원</span></div></div>
+        <div><label class="l" for="r_ctax">환산산출세액 [19]</label><div class="field"><input class="in vin" id="r_ctax" inputmode="numeric"><span>원</span></div></div>
+        <div><label class="l" for="r_tax">퇴직소득 산출세액 [20]</label><div class="field"><input class="in vin" id="r_tax" inputmode="numeric"><span>원</span></div></div>
+        <div><label class="l" for="r_due">신고대상세액 [23]</label><div class="field"><input class="in vin" id="r_due" inputmode="numeric"><span>원</span></div></div>
         <div><label class="l" for="r_defer">[24] 이연퇴직소득세</label><div class="field"><input class="in vin" id="r_defer" inputmode="numeric"><span>원</span></div></div>
         <div><label class="l" for="r_wh">[26] 차감원천징수세액 (소득세)</label><div class="field"><input class="in vin" id="r_wh" inputmode="numeric"><span>원</span></div></div>
         <div><label class="l" for="r_local">지방소득세 (신고대상)</label><div class="field"><input class="in vin" id="r_local" inputmode="numeric"><span>원</span></div></div>
