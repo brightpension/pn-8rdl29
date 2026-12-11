@@ -554,7 +554,7 @@
           <div id="yearsBox" class="hide">
             <label class="l" for="years">근속연수</label>
             <div class="field"><input class="in" id="years" inputmode="decimal" value="" placeholder="예: 10"><span>년</span></div>
-            <p class="hint">소수로 입력할 수 있습니다 (예: 3.5년). 세법상 1년 미만 단수는 1년으로 올림합니다.</p>
+            <p class="hint">소수로 입력할 수 있습니다. (예: 3.5년) 세법상 1년 미만 단수는 1년으로 올림합니다.</p>
           </div>
 
           <div id="datesBox">
@@ -595,10 +595,10 @@
               <h4>② 소득세법 한도 (퇴직소득 인정)</h4>
               <label class="l" for="x_avg19">2017~2019년 연평균 총급여</label>
               <div class="field"><input class="in" id="x_avg19" inputmode="numeric" placeholder="2012~2019 근무 시 필수"><span>원</span></div>
-              <p class="hint">2019.12.31부터 소급 3년 (근무 3년 미만이면 해당 기간 연환산)</p>
+              <p class="hint">2019.12.31부터 소급 3년. (근무 3년 미만이면 해당 기간 연환산)</p>
               <label class="l" for="x_avg3">퇴직 전 3년 연평균 총급여</label>
               <div class="field"><input class="in" id="x_avg3" inputmode="numeric" placeholder="2020년 이후 근무 시 필수"><span>원</span></div>
-              <p class="hint">퇴직일부터 소급 3년 (2020년 이후 근무 3년 미만이면 해당 기간 연환산)</p>
+              <p class="hint">퇴직일부터 소급 3년. (2020년 이후 근무 3년 미만이면 해당 기간 연환산)</p>
               <label class="l" for="x_2011">2011.12.31 퇴직 가정 퇴직소득금액 (선택)</label>
               <div class="field"><input class="in" id="x_2011" inputmode="numeric" placeholder="비우면 근무기간 안분"><span>원</span></div>
               <p class="hint">당시 임원퇴직급여지급규정이 있었다면 그 규정 금액을 선택 적용할 수 있습니다.</p>
@@ -608,7 +608,7 @@
               <option value="0.24">24%</option><option value="0.35">35%</option><option value="0.38" selected>38%</option>
               <option value="0.40">40%</option><option value="0.42">42%</option><option value="0.45">45%</option>
             </select>
-            <p class="hint" style="margin-top:6px">근로소득은 다른 소득과 합산되는 종합과세라 한계세율 가정치로 추정합니다 (지방세 10% 포함).</p>
+            <p class="hint" style="margin-top:6px">근로소득은 다른 소득과 합산되는 종합과세라 한계세율 가정치로 추정합니다. (지방세 10% 포함)</p>
           </div>
 
           <div class="irpBox" id="irpBox">
@@ -628,7 +628,7 @@
 
     <div id="resultTop">
       <section class="card">
-        <h2>결과 <button class="btn noprint" id="copyBtn" type="button" style="min-height:36px;padding:6px 12px;font-size:13px">요약 복사</button></h2>
+        <h2>결과</h2>
         <div class="body">
           <div class="hero">
             <div class="l" id="heroLabel">세후 실수령액</div>
@@ -639,8 +639,8 @@
           </div>
           <div class="tiles">
             <div class="tile"><div class="t">퇴직금 (세전)</div><div class="v" id="tGross"></div><div class="s" id="tGrossW"></div></div>
-            <div class="tile dark"><div class="t">총 세금</div><div class="v" id="tTax"></div><div class="s" id="tTaxW"></div></div>
-            <div class="tile"><div class="t">환산급여</div><div class="v" id="tConv"></div><div class="s" id="tConvW"></div></div>
+            <div class="tile hide" id="tNowTile"><div class="t">이번에 떼는 세금 (최종분)</div><div class="v" id="tNow"></div><div class="s" id="tNowW"></div></div>
+            <div class="tile dark"><div class="t" id="tTaxLbl">총 세금</div><div class="v" id="tTax"></div><div class="s" id="tTaxW"></div></div>
           </div>
 
           <div id="execOut" class="hide">
@@ -773,7 +773,7 @@
             <div class="handoff hide" id="L_hand"></div>
             <label class="l" for="L_pay">퇴직급여 (IRP 이전 금액)</label>
             <div class="field"><input class="in" id="L_pay" inputmode="numeric" value="" placeholder="예: 200,000,000"><span>원</span></div>
-            <p class="hint"><b id="L_payKo"></b> 과세대상 퇴직급여를 입력합니다 (비과세 제외).</p>
+            <p class="hint"><b id="L_payKo"></b> 과세대상 퇴직급여를 입력합니다. (비과세 제외)</p>
 
             <label class="l" for="L_years">근속연수 (세법상)</label>
             <div class="field"><input class="in" id="L_years" inputmode="numeric" value="" placeholder="예: 20"><span>년</span></div>
@@ -806,11 +806,11 @@
         <section class="card noprint">
           <h2>적용 기준 <small>2026년 수령분 기준</small></h2>
           <div class="body"><ul class="assume">
-            <li>연금수령 시 퇴직소득세: 실제 수령연차 1~10년 70%, 11~20년 60%, 21년~ 50% (소득세법 §129①5의3)</li>
-            <li>연금수령한도 = 평가액 ÷ (11 − 연금수령연차) × 120%, 11년차부터 한도 없음 (시행령 §40의2)</li>
+            <li>연금수령 시 퇴직소득세: 실제 수령연차 1~10년 70%, 11~20년 60%, 21년~ 50%. (소득세법 §129①5의3)</li>
+            <li>연금수령한도 = 평가액 ÷ (11 − 연금수령연차) × 120%, 11년차부터 한도 없음. (시행령 §40의2)</li>
             <li>연금수령연차: 최초로 연금수령할 수 있는 해(55세 이후 + IRP 입금)를 1년차로 계산</li>
             <li>한도 초과 인출분은 연금외수령 → 퇴직소득세 100%, 운용수익은 기타소득세 16.5%</li>
-            <li>인출 순서: 이연퇴직소득 → 운용수익 (운용수익은 연금소득세 5.5/4.4/3.3%)</li>
+            <li>인출 순서: 이연퇴직소득 → 운용수익. (운용수익은 연금소득세 5.5/4.4/3.3%)</li>
             <li>지방소득세 10% 포함, 10원 미만 절사, 연 1회 수령 가정</li>
           </ul></div>
         </section>
@@ -818,7 +818,7 @@
 
       <div id="L_resultTop">
         <section class="card">
-          <h2>결과 <button class="btn noprint" id="L_copy" type="button" style="min-height:36px;padding:6px 12px;font-size:13px">요약 복사</button></h2>
+          <h2>결과</h2>
           <div class="body">
             <div class="hero">
               <div class="l">연금으로 받으면 아끼는 퇴직소득세</div>
@@ -858,7 +858,7 @@
         <section class="card">
           <h2>법적 근거</h2>
           <div class="body"><ul class="law">
-            <li><b>소득세법 제129조 ①5의3 (이연퇴직소득 연금수령 원천징수세율)</b>연금 실제 수령연차 10년 이하 70%, 10년 초과 20년 이하 60%, 20년 초과 50% (연금외수령 원천징수세율 대비).<br><a href="https://www.law.go.kr/법령/소득세법/제129조" target="_blank" rel="noopener">원문 ↗</a></li>
+            <li><b>소득세법 제129조 ①5의3 (이연퇴직소득 연금수령 원천징수세율)</b>연금 실제 수령연차 10년 이하 70%, 10년 초과 20년 이하 60%, 20년 초과 50%. (연금외수령 원천징수세율 대비)<br><a href="https://www.law.go.kr/법령/소득세법/제129조" target="_blank" rel="noopener">원문 ↗</a></li>
             <li><b>소득세법 시행령 제40조의2 (연금수령 요건·연금수령한도·연금수령연차)</b>55세 이후 개시 신청, 이연퇴직소득이 있으면 5년 요건 면제, 한도 = 평가액 ÷ (11 − 연차) × 120%, 2013.3.1 전 가입은 6년차 기산.<br><a href="https://www.law.go.kr/법령/소득세법시행령/제40조의2" target="_blank" rel="noopener">원문 ↗</a></li>
             <li><b>소득세법 시행령 제40조의3 (연금계좌 인출순서)</b>과세제외 금액 → 이연퇴직소득 → 세액공제분·운용수익 순, 한도 초과 시 연금수령분이 먼저 인출된 것으로 봄.<br><a href="https://www.law.go.kr/법령/소득세법시행령/제40조의3" target="_blank" rel="noopener">원문 ↗</a></li>
             <li><b>국세청 연금소득 원천징수 안내</b>사적연금 세율(70세 미만 5%, 80세 미만 4%, 80세 이상 3%)과 이연퇴직소득 50% 구간('26.1.1 이후 수령분).<br><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7888" target="_blank" rel="noopener">원문 ↗</a></li>
@@ -910,7 +910,7 @@
       </div>
       <div id="P4_resultTop">
         <section class="card">
-          <h2>결과 <button class="btn noprint" id="P4_copy" type="button" style="min-height:36px;padding:6px 12px;font-size:13px">요약 복사</button></h2>
+          <h2>결과</h2>
           <div class="body">
             <div class="hero">
               <div class="l" id="P4_heroL"></div>
@@ -932,7 +932,7 @@
         <section class="card">
           <h2>법적 근거</h2>
           <div class="body"><ul class="law">
-            <li><b>소득세법 제14조 ③9 (분리과세연금소득)</b>이연퇴직소득 연금, 부득이한 사유 인출, 그 밖의 연금 합계 연 1,500만원 이하는 분리과세 (합산 선택 가능).<br><a href="https://www.law.go.kr/법령/소득세법/제14조" target="_blank" rel="noopener">원문 ↗</a></li>
+            <li><b>소득세법 제14조 ③9 (분리과세연금소득)</b>이연퇴직소득 연금, 부득이한 사유 인출, 그 밖의 연금 합계 연 1,500만원 이하는 분리과세. (합산 선택 가능)<br><a href="https://www.law.go.kr/법령/소득세법/제14조" target="_blank" rel="noopener">원문 ↗</a></li>
             <li><b>소득세법 제47조의2 (연금소득공제)</b>총연금액 구간별 공제, 한도 900만원.<br><a href="https://www.law.go.kr/법령/소득세법/제47조의2" target="_blank" rel="noopener">원문 ↗</a></li>
             <li><b>소득세법 제64조의4 (연금소득 세액계산 특례)</b>1,500만원 초과 시 종합과세 또는 15% 분리과세 선택.<br><a href="https://www.law.go.kr/법령/소득세법/제64조의4" target="_blank" rel="noopener">원문 ↗</a></li>
             <li><b>소득세법 제129조 ①5의2 (사적연금 원천징수세율)</b>70세 미만 5%, 80세 미만 4%, 80세 이상·종신계약 3%.<br><a href="https://www.law.go.kr/법령/소득세법/제129조" target="_blank" rel="noopener">원문 ↗</a></li>
@@ -986,7 +986,7 @@
       </div>
       <div id="P5_resultTop">
         <section class="card">
-          <h2>결과 <button class="btn noprint" id="P5_copy" type="button" style="min-height:36px;padding:6px 12px;font-size:13px">요약 복사</button></h2>
+          <h2>결과</h2>
           <div class="body">
             <div class="hero">
               <div class="l">예상 환급액 (세액공제, 지방세 포함)</div>
@@ -1137,7 +1137,7 @@
 
       <div id="S_resultTop">
         <section class="card">
-          <h2>결과 <button class="btn noprint" id="S_copy" type="button" style="min-height:36px;padding:6px 12px;font-size:13px">요약 복사</button></h2>
+          <h2>결과</h2>
           <div class="body">
             <div class="hero">
               <div class="l" id="S_heroL">연금 개시 시점 월 연금수령액 (세전)</div>
@@ -1530,7 +1530,7 @@ function render(){
         $("flow").innerHTML = taxFlow(last.sep) + row("+ 지방소득세 10%", "+" + won(last.sep.local)) + row("총 세액 (신고대상)", won(last.sep.total), "", "sep b") + (last.sep.withheld !== last.sep.total ? row("실제 원천징수 (10원 미만 절사)", won(last.sep.withheld)) : "") + row("세후 실수령", won(last.sep.net), "pos", "b");
       }
       HANDOFF_PENDING = (hasMid && mode === "merge") ? { pay: last.pay, tax: Math.max(0, last.taxIncome), years: d.totYears, src: "최종 퇴직분(합산정산)" } : { pay: last.pay, tax: last.sep.tax, years: last.years, src: hasMid ? "최종 퇴직분" : "직원" };
-      hero = { label: hasMid ? "전체 세후 실수령 합계" : "세후 실수령액", net: d.totalNet, pay: d.totPay, tax: d.totalTax, conv: (hasMid && mode === "merge") ? d.merged.conv : last.sep.conv };
+      hero = { label: hasMid ? "전체 세후 실수령 합계" : "세후 실수령액", net: d.totalNet, pay: d.totPay, tax: d.totalTax, conv: (hasMid && mode === "merge") ? d.merged.conv : last.sep.conv, now: hasMid ? last.pay - last.net : null };
       if (d.rows.some(r => r.est)) warns.push("퇴직급여를 입력하지 않은 구간은 「평균 월급 × 근속개월 ÷ 12」로 추정했습니다.");
     }
   } catch (ex) { return fail(ex.message); }
@@ -1548,7 +1548,7 @@ function render(){
       row("차감원천징수세액 (지방소득세)", won(ir.wL)) +
       row("지금 받는 현금", won(cashNow), "pos", "b") +
       row(`IRP 적립 (연금 수령 시 과세, 이연세액 ${ko(ir.defer + ir.deferLocal)})`, won(ir.dep), "pos", "b");
-    hero.net += before - now; hero.tax -= before - now;
+    hero.net += before - now; hero.tax -= before - now; if (hero.now != null) hero.now = now;
     hero.label = "세후 수령액 (지금 현금 + IRP)";
     hero.line = `지금 현금 ${ko(cashNow)} + IRP ${ko(ir.dep)} · 과세이연 ${ko(ir.defer + ir.deferLocal)}`;
     if (irpIn > HANDOFF_PENDING.pay) warns.push(`IRP 입금액이 최종분 퇴직급여(${won(HANDOFF_PENDING.pay)})보다 커서 퇴직급여 전액으로 계산했습니다.`);
@@ -1563,7 +1563,7 @@ function render(){
   $("taxline").textContent = hero.line || "";   // 세전·세금·실효세율은 막대 범례로 표시
   $("tGross").textContent = ko(hero.pay); $("tGrossW").textContent = won(hero.pay);
   $("tTax").textContent = ko(hero.tax);   $("tTaxW").textContent = won(hero.tax);
-  $("tConv").textContent = ko(hero.conv); $("tConvW").textContent = won(hero.conv);
+  { const hn = hero.now; $("tNowTile").classList.toggle("hide", hn == null); $("tTaxLbl").textContent = hn == null ? "총 세금" : "총 세금 (중간정산 포함)"; if (hn != null) { $("tNow").textContent = ko(hn); $("tNowW").textContent = won(hn); } }
   { const tp = hero.pay > 0 ? Math.max(0, Math.min(100, hero.tax / hero.pay * 100)) : 0;
     $("heroBar").innerHTML = `<i style="width:${100 - tp}%;background:#111827"></i><i style="width:${tp}%;background:#ef4444"></i>`;
     $("heroLeg").innerHTML = `<span><i style="background:#111827"></i>세전 ${ko(hero.pay)}</span><span><i style="background:#ef4444"></i>세금 ${ko(hero.tax)} (${tp.toFixed(1)}%)</span>`; }
@@ -1612,10 +1612,6 @@ function renum(){ document.querySelectorAll(".mid .mn").forEach((e,i) => e.textC
 $("addMid").onclick = () => { addMid(); render(); };
 $("stickyBtn").onclick = () => $("resultTop").scrollIntoView({ behavior: "smooth" });
 function toast(m){ const t = $("toast"); t.textContent = m; t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 1600); }
-$("copyBtn").onclick = async () => {
-  try { await navigator.clipboard.writeText(summary); toast("결과 요약을 복사했습니다"); }
-  catch { const ta = document.createElement("textarea"); ta.value = summary; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); toast("결과 요약을 복사했습니다"); }
-};
 
 /* ===================== 자체 검증 (국세청 공개 사례) ===================== */
 const TESTS = [
@@ -1701,7 +1697,7 @@ function vCalc(){
   $("v_table").innerHTML = `<tr><th>항목 (근속 ${years}년)</th><th>계산기</th><th>영수증</th><th>차이</th></tr>` + rows.join("");
   $("v_badge").innerHTML = n ? `<span class="badge ${ok === n ? "ok" : "ng"}">${ok}/${n} 일치</span>` : "";
   if (firstBad){
-    const tips = { "근속연수공제": "근속연수가 영수증과 다른지 확인하세요 (기산일·제외월수·정산 근속).", "환산급여": "과세대상 퇴직급여(비과세 차감 후, 정산란 합계)를 확인하세요.", "신고대상세액": "세액공제·기납부세액 입력값을 확인하세요.", "지방소득세": "지방소득세는 신고대상세액의 10%(원 미만 절사)로 계산했습니다. 영수증이 10원 단위로 절사돼 있으면 몇 원 차이가 날 수 있습니다." };
+    const tips = { "근속연수공제": "근속연수가 영수증과 다른지 확인하세요. (기산일·제외월수·정산 근속)", "환산급여": "과세대상 퇴직급여(비과세 차감 후, 정산란 합계)를 확인하세요.", "신고대상세액": "세액공제·기납부세액 입력값을 확인하세요.", "지방소득세": "지방소득세는 신고대상세액의 10%(원 미만 절사)로 계산했습니다. 영수증이 10원 단위로 절사돼 있으면 몇 원 차이가 날 수 있습니다." };
     $("v_warns").innerHTML += `<div class="warn">처음 어긋난 항목: <b>${firstBad}</b>. ${tips[firstBad] || "앞 단계가 일치하는데 여기서 다르면 단수처리(절사) 차이일 수 있습니다. 캐프처를 보내주세요."}</div>`;
   }
   vLast = { pay, years, tax: c.tax, due: c.due, theirsTax: vNum("r_tax"), theirsDue: vNum("r_due"), ok, n };
@@ -1737,11 +1733,11 @@ $("baseDate").textContent = "기준일 " + CONFIG.baseDate;
 $("hdrBase").innerHTML = "<small>세제 기준일</small><b>" + CONFIG.baseDate + "</b>";
 $("disclaimer").textContent = CONFIG.disclaimer;
 $("assume").innerHTML = [
-  "퇴직금(추정) = 월 평균임금 × 근속개월 ÷ 12 (법정 기준)",
-  "근속연수: 입사일부터 기산, 1년 미만 단수 올림 (소득세법 시행령 §105)",
+  "퇴직금(추정) = 월 평균임금 × 근속개월 ÷ 12. (법정 기준)",
+  "근속연수: 입사일부터 기산, 1년 미만 단수 올림. (소득세법 시행령 §105)",
   "환산급여 = (퇴직소득 − 근속연수공제) × 12 ÷ 근속연수",
-  "산출세액 = 과세표준 × 기본세율 ÷ 12 × 근속연수, 단계별 원 미만 절사 (홈택스 모의계산 기준)",
-  "중간정산: 영수증 제출 시 합산정산, 중복기간 제외 (§148, 시행령 §203)",
+  "산출세액 = 과세표준 × 기본세율 ÷ 12 × 근속연수, 단계별 원 미만 절사. (홈택스 모의계산 기준)",
+  "중간정산: 영수증 제출 시 합산정산, 중복기간 제외. (§148, 시행령 §203)",
   "임원: 법인세법 손금한도 → 소득세법 퇴직소득 한도 순서로 판정",
 ].map(t => `<li>${t}</li>`).join("");
 $("law").innerHTML = LAW.map(([n,t,u]) => `<li><b>${n}</b>${t}<br><a href="${u}" target="_blank" rel="noopener">원문 ↗</a></li>`).join("");
@@ -1830,7 +1826,7 @@ function lumpRender(){
     if (!(I.Y > 0)) return fail("근속연수 또는 퇴직소득세를 입력하세요.");
     autoT = calcTax(I.P, Math.max(1, Math.ceil(I.Y))); T = autoT.tax;
     $("L_taxHint").innerHTML = `자동 계산: 근속 ${autoT.years}년 기준 퇴직소득세 <b>${won(T)}</b> (지방세 제외)`;
-  } else $("L_taxHint").textContent = "입력한 퇴직소득세를 사용합니다 (지방세 제외 금액).";
+  } else $("L_taxHint").textContent = "입력한 퇴직소득세를 사용합니다. (지방세 제외 금액)";
   if (T > I.P) return fail("퇴직소득세가 퇴직급여보다 클 수 없습니다. 금액을 확인하세요.");
   if (!(I.retAge > 0) || !(I.startAge > 0)) return fail("퇴직 나이와 연금 개시 나이를 입력하세요.");
   if (I.startAge < 55) return fail("연금은 55세 이후에 개시할 수 있습니다.");
@@ -1859,7 +1855,7 @@ function lumpRender(){
   if (I.r > 0){
     const inv = lumpInvested({ P: I.P, T, retAge: I.retAge, startAge: I.startAge, N: I.N, r: I.r });
     $("L_invest").classList.remove("hide");
-    $("L_invest").innerHTML = `<div class="warn" style="background:#f0f9ff;border-color:#bae6fd;color:#075985">참고: 일시금을 일반계좌에서 같은 수익률(${(I.r*100).toFixed(1)}%)로 운용하며 같은 기간 나눠 쓰면 세후 총 <b>${won(inv.total)}</b>입니다 (이자·배당소득세 15.4% 매년 과세 가정). 연금 수령 대비 <b>${won(s.tot.net - inv.total)}</b> ${s.tot.net >= inv.total ? "적습니다" : "많습니다"} — IRP는 운용수익도 과세이연·저율과세됩니다.</div>`;
+    $("L_invest").innerHTML = `<div class="warn" style="background:#f0f9ff;border-color:#bae6fd;color:#075985">참고: 일시금을 일반계좌에서 같은 수익률(${(I.r*100).toFixed(1)}%)로 운용하며 같은 기간 나눠 쓰면 세후 총 <b>${won(inv.total)}</b>입니다. (이자·배당소득세 15.4% 매년 과세 가정) 연금 수령 대비 <b>${won(s.tot.net - inv.total)}</b> ${s.tot.net >= inv.total ? "적습니다" : "많습니다"} — IRP는 운용수익도 과세이연·저율과세됩니다.</div>`;
   } else $("L_invest").classList.add("hide");
 
   // 기간별 비교
@@ -1876,9 +1872,9 @@ function lumpRender(){
   // 안내
   if (s.tot.overYears) warns.push(`<b>${s.tot.overYears}개 연도</b>에 연금수령한도를 넘게 인출해 초과분(${won(s.tot.exRet + s.tot.exOther)})은 연금외수령(퇴직소득세 100%)으로 과세됩니다. 수령 기간을 늘리거나 개시를 늦추면 한도가 커집니다.`);
   if (I.N <= 10) warns.push(`실제 수령연차 11년차부터 60%, 21년차부터 50%로 더 줄어듭니다. 매년 소액만 받아도 수령연차가 쌓이므로, 급하지 않다면 기간을 길게 가져가는 것이 유리합니다.`);
-  if (s.L1 > 1) warns.push(`연금수령연차가 ${s.L1}년차부터 시작합니다 (${I.oldAcct ? "2013.3.1 전 가입 특례" : `55세 이후 개시를 ${s.L1 - 1}년 늦춘 효과`}). 연금수령한도가 그만큼 큽니다.`);
+  if (s.L1 > 1) warns.push(`연금수령연차가 ${s.L1}년차부터 시작합니다. (${I.oldAcct ? "2013.3.1 전 가입 특례" : `55세 이후 개시를 ${s.L1 - 1}년 늦춘 효과`}) 연금수령한도가 그만큼 큽니다.`);
   if (I.retAge < 55) warns.push(`55세 전 퇴직: 퇴직금은 IRP에 보관하다 ${I.startAge}세에 연금을 개시하는 것으로 가정했습니다.`);
-  if (s.tot.sepOver) warns.push(`운용수익 재원 연금이 연 1,500만원을 넘는 해가 있어 종합과세 또는 16.5% 분리과세 선택 대상입니다 (④ 계산기에서 판단).`);
+  if (s.tot.sepOver) warns.push(`운용수익 재원 연금이 연 1,500만원을 넘는 해가 있어 종합과세 또는 16.5% 분리과세 선택 대상입니다. (④ 계산기에서 판단)`);
   if (I.Tin == null) warns.push("퇴직소득세는 입력한 퇴직급여·근속연수로 자동 계산했습니다. 중간정산·임원 등은 ① 계산기 결과를 가져오세요.");
   warns.push("IRP 운용 손실, 수수료, 중도인출, 연금 개시 전 추가 납입은 반영하지 않았습니다.");
   $("L_warns").innerHTML = warns.map(w => `<div class="warn">${w}</div>`).join("");
@@ -1927,7 +1923,6 @@ const lumpChipSync = () => { const v = +$("L_N").value; document.querySelectorAl
 $("L_chips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; $("L_N").value = b.dataset.n; lumpChipSync(); lumpRender(); });
 $("L_N").addEventListener("input", lumpChipSync); lumpChipSync();
 $("L_tblToggle").onclick = () => { const h = $("L_tblWrap").classList.toggle("hide"); $("L_tblToggle").textContent = h ? "펼치기" : "접기"; };
-$("L_copy").onclick = async () => { try { await navigator.clipboard.writeText(L_summary); } catch { const ta = document.createElement("textarea"); ta.value = L_summary; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); } toast("결과 요약을 복사했습니다"); };
 $("toLump").onclick = () => { HANDOFF = HANDOFF_PENDING; location.hash = "#/lump"; };
 $("stickyBtn").onclick = () => { const v = currentView(); $({ lump: "L_resultTop", pentax: "P4_resultTop", irp: "P5_resultTop", sim: "S_resultTop" }[v] || "resultTop").scrollIntoView({ behavior: "smooth" }); };
 
@@ -2005,7 +2000,7 @@ function pentaxRender(){
   const warns = [];
   if (o.over && A - PENSION.sepThreshold < 5_000_000) warns.push(`기준 초과액이 ${ko(A - PENSION.sepThreshold)}입니다. 연 수령액을 1,500만원(월 125만원) 이하로 줄이면 ${(o.rate*110).toFixed(1)}% 저율 분리과세로 끝낼 수 있습니다.`);
   if (!o.over && o.best.key === "comp") warns.push("다른 소득이 적어 종합과세(합산 신고)가 더 유리합니다. 5월 종합소득세 신고 때 합산을 선택하면 원천징수된 세금 일부를 돌려받을 수 있습니다.");
-  warns.push("퇴직금 재원 연금(이연퇴직소득)은 금액과 관계없이 분리과세되어 이 판단에 들어가지 않습니다 (② 계산기에서 확인).");
+  warns.push("퇴직금 재원 연금(이연퇴직소득)은 금액과 관계없이 분리과세되어 이 판단에 들어가지 않습니다. (② 계산기에서 확인)");
   warns.push("종합과세 세액은 기본공제 외 인적공제·세액공제(표준세액공제 등)를 반영하지 않은 개략 추정입니다.");
   $("P4_warns").innerHTML = warns.map(x => `<div class="warn">${x}</div>`).join("");
   setSticky("유리한 과세 방식", o.best.name.replace(/ \(.*\)/, ""));
@@ -2045,7 +2040,7 @@ function irpRender(){
   $("P5_rate").textContent = pr; $("P5_rateS").textContent = c.rate === IRPC.hi ? `${ko(c.line)} 이하` : `${ko(c.line)} 초과`;
   $("P5_room").textContent = ko(c.room); $("P5_roomW").textContent = c.room ? `한도 ${ko(c.cap)} 중` : "한도 다 채움";
   $("P5_tip").innerHTML = c.room > 0
-    ? `<div class="tipBox">💡 IRP에 <b>${won(c.room)}</b> 더 넣으면 <b>${won(floor10(c.room * c.rate) + floor10(floor10(c.room * c.rate) * 0.1))}</b>을 더 돌려받습니다 (12월 31일 입금분까지).</div>`
+    ? `<div class="tipBox">💡 IRP에 <b>${won(c.room)}</b> 더 넣으면 <b>${won(floor10(c.room * c.rate) + floor10(floor10(c.room * c.rate) * 0.1))}</b>을 더 돌려받습니다. (12월 31일 입금분까지)</div>`
     : `<div class="tipBox ok">✅ 올해 세액공제 한도(${ko(c.cap)})를 모두 채웠습니다.</div>`;
   $("P5_flow").innerHTML =
     row("연금저축 납입 (600만 한도)", won(c.savIn) + (c.savOver ? ` <small class="red">(초과 ${ko(c.savOver)} 제외)</small>` : "")) +
@@ -2061,7 +2056,7 @@ function irpRender(){
   $("P5_tbl").innerHTML = `<tr><th>납입 조합</th><th>공제 대상</th><th>환급액 (${pr})</th></tr>` +
     combos.map(([n, s, r]) => { const x = irpCredit({ ...I, sav: s, irp: r, isa: 0, det: null }); return `<tr class="${s === I.sav && r === I.irp && !I.isa ? "curRow" : ""}"><td>${n}</td><td>${won(x.elig)}</td><td>${won(x.total)}</td></tr>`; }).join("");
   const warns = [];
-  if (c.savOver) warns.push(`연금저축은 600만원까지만 공제됩니다. 초과한 ${won(c.savOver)}은 IRP로 넣어야 공제받을 수 있습니다 (초과분은 다음 해 납입분으로 전환 신청 가능).`);
+  if (c.savOver) warns.push(`연금저축은 600만원까지만 공제됩니다. 초과한 ${won(c.savOver)}은 IRP로 넣어야 공제받을 수 있습니다. (초과분은 다음 해 납입분으로 전환 신청 가능)`);
   if (I.sav + I.irp > IRPC.payCap) warns.push(`연금계좌 납입 한도(전 금융기관 합산 연 1,800만원)를 넘었습니다.`);
   if (I.det == null) warns.push("결정세액을 넣지 않아 전액 환급을 가정했습니다. 소득이 적어 결정세액이 공제액보다 작으면 그만큼만 돌려받습니다.");
   if (c.rate === IRPC.lo) warns.push("공제율 13.2% 구간: 공제받은 금액을 55세 전에 해지·인출하면 16.5% 기타소득세가 붙어 오히려 손해일 수 있습니다.");
@@ -2079,8 +2074,6 @@ $("P4_life").addEventListener("change", pentaxRender);
 ["P5_inc","P5_sav","P5_irp","P5_isa","P5_det"].forEach(id => $(id).addEventListener("input", e => { commaFmt(e); irpRender(); }));
 $("P5_type").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; P5_type = b.dataset.v; document.querySelectorAll("#P5_type button").forEach(x => x.classList.toggle("on", x === b)); irpRender(); });
 const copyText = async t => { try { await navigator.clipboard.writeText(t); } catch { const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); } toast("결과 요약을 복사했습니다"); };
-$("P4_copy").onclick = () => copyText(P4_summary);
-$("P5_copy").onclick = () => copyText(P5_summary);
 
 /* ---------- 자체 검증 추가 (④⑤) ---------- */
 TESTS.push(
@@ -2403,7 +2396,7 @@ function simRender(){
   $("S_taxFlow").innerHTML = f || '<div class="hint" style="margin:0">퇴직·개인연금이 없어 세금 계산 항목이 없습니다.</div>';
   const w = [...o.warn];
   if (tx.sch && tx.sch.tot.exceed) w.push(`${tx.sch.tot.exceed}개 연도가 연금수령한도를 초과해 초과분은 연금외수령(퇴직소득세 100%·기타소득세 16.5%)으로 과세됩니다. 수령기간을 늘리거나 개시를 늦추면 한도가 커집니다.`);
-  if (tx.privTaxable > PENSION.sepThreshold) w.push(`첫해 사적연금 과세대상(운용수익·세액공제분) ${ko(tx.privTaxable)}으로 연 1,500만원을 넘어 종합과세 또는 16.5% 분리과세 선택 대상입니다 (④에서 판단).`);
+  if (tx.privTaxable > PENSION.sepThreshold) w.push(`첫해 사적연금 과세대상(운용수익·세액공제분) ${ko(tx.privTaxable)}으로 연 1,500만원을 넘어 종합과세 또는 16.5% 분리과세 선택 대상입니다. (④에서 판단)`);
   if (tx.oldAcct) w.push("2013.3.1 전 가입 이력이 있어 연금수령연차가 6년차부터 시작합니다.");
   if (I.npsOn && tx.npsHI) w.push(`국민연금 연 2,000만원 초과로 건강보험 피부양자 탈락 가정, 건보료 연 ${ko(tx.npsHI)}을 반영했습니다.`);
   w.push("국민연금은 2002년 이후 가입분만 과세되지만, 전액 과세로 보수적으로 계산했습니다.");
@@ -2418,7 +2411,6 @@ document.querySelectorAll('[data-view="sim"] input, [data-view="sim"] select').f
   el.addEventListener(el.type === "checkbox" || el.tagName === "SELECT" ? "change" : "input", simRender);
 });
 $("S_sex").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S_sex = b.dataset.v; document.querySelectorAll("#S_sex button").forEach(x => x.classList.toggle("on", x === b)); simRender(); });
-$("S_copy").onclick = () => copyText(S_summary);
 $("S_toLump").onclick = () => {
   if (!S_last || !S_last.o.tax.P) return toast("퇴직연금(DB/DC) 적립금이 있어야 합니다");
   const { I, o } = S_last;
@@ -2474,7 +2466,15 @@ document.querySelectorAll(".view .grid").forEach(g => {
   h2.insertBefore(b, h2.querySelector(".btn"));
 });
 const heroSeen = new Map();
-function updatePeek(){ const h = document.querySelector(".view.active .hero"), empty = document.querySelector(".view.active [id$=\"resultTop\"].isEmpty"); $("sticky").classList.toggle("peek", !!h && !empty && heroSeen.get(h) === false); }
+function updatePeek(){
+  const rt = document.querySelector('.view.active [id$="resultTop"]');
+  if (!rt) { $("sticky").classList.remove("peek"); return; }
+  const empty = rt.classList.contains("isEmpty"), r = rt.getBoundingClientRect(), vh = window.innerHeight || document.documentElement.clientHeight;
+  // 결과 영역이 아직 화면 아래에 있을 때(입력 중)만 표시, 결과가 조금이라도 보이면 숨김
+  $("sticky").classList.toggle("peek", !empty && r.top > vh - 130);
+}
+window.addEventListener("scroll", updatePeek, { passive: true }); window.addEventListener("resize", updatePeek);
+["input","change","click"].forEach(ev => document.addEventListener(ev, () => setTimeout(updatePeek, 30), true));
 document.querySelectorAll('[id$="resultTop"]').forEach(el => new MutationObserver(() => updatePeek()).observe(el, { attributes: true, attributeFilter: ["class"] }));
 if ("IntersectionObserver" in window){
   const io = new IntersectionObserver(es => { es.forEach(e => heroSeen.set(e.target, e.isIntersecting)); updatePeek(); }, { rootMargin: "-60px 0px 0px 0px" });
