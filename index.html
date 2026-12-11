@@ -521,7 +521,7 @@
   .exIt{display:block}
 
   /* ② / ⑥ 서브탭 + 분할연금 */
-  .subtabs{display:flex;gap:8px;margin:2px 0 14px;flex-wrap:wrap}
+  .subtabs{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:2px 0 14px}
   .subtabs a{padding:9px 16px;border-radius:999px;background:var(--field);color:var(--sub);font-weight:700;font-size:14px;text-decoration:none}
   .subtabs a small{font-weight:600;opacity:.8}
   .subtabs a.on{background:var(--accent);color:#fff}
@@ -657,6 +657,7 @@
   @media(max-width:899px){#L_tbl th,#L_tbl td{padding:9px 3px}#L_tbl td{font-size:12.5px}#L_tbl th{font-size:11px;white-space:normal}#L_tbl th:first-child,#L_tbl td.l{min-width:74px}#L_byN th,#L_byN td{padding-left:4px;padding-right:4px}}
   #L_byN th,#L_byN td{text-align:right;white-space:nowrap}
   #L_byN th:first-child,#L_byN td:first-child{text-align:left}
+  .newb{display:inline-block;background:#f04452;color:#fff;font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;letter-spacing:.02em}
 </style>
 </head>
 <body>
@@ -883,7 +884,8 @@
     <h2 class="catTitle">퇴직금·세금</h2>
     <div class="cards">
       <a class="tcard" href="#/retire"><span class="ic">①</span><div><b><span class="ph">퇴직금·퇴직소득세 계산기</span></b><p><span class="ph">평균임금·근속으로 퇴직금과</span> <span class="ph">퇴직소득세(환산급여 방식),</span> <span class="ph">세후 실수령을 계산합니다.</span> <span class="ph">중간정산 합산정산·임원 한도·</span> <span class="ph">원징 영수증 대조까지 포함합니다.</span></p></div></a>
-      <a class="tcard" href="#/lump"><span class="ic">②</span><div><b><span class="ph">일시금 vs 연금수령 비교</span></b><p><span class="ph">퇴직금을 IRP로 받아 연금으로 나눠 받으면</span> <span class="ph">퇴직소득세를 얼마나 아끼는지</span> <span class="ph">기간별로 비교합니다.</span> <span class="ph">(30~50% 감면, 연금수령한도 반영)</span></p></div></a>
+      <a class="tcard" href="#/lump"><span class="ic" style="font-size:13px;font-weight:800">②-1</span><div><b><span class="ph">일시금 vs 연금수령 비교</span></b><p><span class="ph">퇴직금을 IRP로 받아 연금으로 나눠 받으면</span> <span class="ph">퇴직소득세를 얼마나 아끼는지</span> <span class="ph">기간별로 비교합니다.</span> <span class="ph">(30~50% 감면, 연금수령한도 반영)</span></p></div></a>
+      <a class="tcard" href="#/split"><span class="ic" style="font-size:13px;font-weight:800">②-2</span><div><b><span class="ph">분할연금 설계 (라이프핏 연금)</span> <span class="newb">NEW</span></b><p><span class="ph">상품을 팔지 않고 필요한 만큼 나눠 받는</span> <span class="ph">분할연금의 세후 수령액과 세금을 계산하고,</span> <span class="ph">고객 안내 이미지·PDF로 저장합니다.</span></p></div></a>
     </div>
 
     <h2 class="catTitle">연금 설계</h2>
@@ -902,7 +904,7 @@
 <section class="view" data-view="split">
   <div class="wrap">
     <h1>분할연금 설계 <small style="font-size:15px;color:var(--sub);font-weight:600">라이프핏 연금</small></h1>
-    <div class="subtabs noprint"><a href="#/lump">일시금 vs 연금수령</a><a href="#/split">분할연금 설계 <small>라이프핏</small></a></div>
+    <div class="subtabs noprint"><a href="#/lump">②-1 일시금 vs 연금수령</a><a href="#/split">②-2 분할연금 설계 <small>라이프핏</small> <span class="newb">NEW</span></a></div>
     <p class="lead"><span class="ph">IRP 상품을 팔지 않고 필요한 만큼 나눠 받는</span> <span class="ph">분할연금의 세후 수령액과 세금을</span> <span class="ph">연차별로 계산합니다.</span></p>
     <div class="grid">
       <div>
@@ -913,10 +915,11 @@
             <input class="in" id="X_name" placeholder="고객 안내 자료 제목에 표시됩니다" autocomplete="off" style="margin-bottom:12px">
 
             <p class="l">고객 안내서 표지의 담당자 정보 (선택)</p>
-            <input class="in" id="X_mgr" placeholder="예: 법인사업부 홍길동 팀장" autocomplete="off" style="margin-bottom:8px">
-            <input class="in" id="X_tel" placeholder="연락처 예: 010-0000-0000" inputmode="tel" autocomplete="off" style="margin-bottom:8px">
-            <input class="in" id="X_mail" placeholder="이메일 예: name@hanwha.com" inputmode="email" autocomplete="off" style="margin-bottom:6px">
-            <p class="hint">이 기기의 브라우저에만 저장되며 서버로 전송되지 않습니다.<br>다른 기기나 다른 팀장님의 화면에는 보이지 않습니다.</p>
+            <input class="in" id="X_mgr" name="nofill_X_mgr" placeholder="예: 법인사업부 홍길동 팀장" autocomplete="off" style="margin-bottom:8px">
+            <input class="in" id="X_tel" name="nofill_X_tel" placeholder="연락처 예: 010-0000-0000" inputmode="tel" autocomplete="off" style="margin-bottom:8px">
+            <input class="in" id="X_mail" name="nofill_X_mail" placeholder="이메일 예: name@hanwha.com" inputmode="email" autocomplete="off" style="margin-bottom:6px">
+            <label class="chk"><input type="checkbox" id="X_keep"> 이 기기에 저장해 두고 다음에도 사용</label>
+            <p class="hint">체크하지 않으면 새로 열 때마다 비어 있습니다.<br>체크하면 이 기기의 브라우저에만 저장되고 서버로 전송되지 않습니다.</p>
 
             <label class="l" for="X_conv">연금전환부담금 (개시일 적립금)</label>
             <div class="field"><input class="in" id="X_conv" inputmode="numeric" placeholder="예: 470,000,000"><span>원</span></div>
@@ -1069,7 +1072,7 @@
 <section class="view" data-view="lump">
   <div class="wrap">
     <h1>일시금 vs 연금수령 비교</h1>
-    <div class="subtabs noprint"><a href="#/lump">일시금 vs 연금수령</a><a href="#/split">분할연금 설계 <small>라이프핏</small></a></div>
+    <div class="subtabs noprint"><a href="#/lump">②-1 일시금 vs 연금수령</a><a href="#/split">②-2 분할연금 설계 <small>라이프핏</small> <span class="newb">NEW</span></a></div>
     <p class="lead"><span class="ph">IRP로 받아 연금으로 수령 시,</span> <span class="ph">일시금 대비 퇴직소득세 절감 효과를</span> <span class="ph">계산합니다.</span></p>
     <div class="grid">
       <div>
@@ -1156,6 +1159,7 @@
             <div id="L_warns"></div>
             <div class="nextBox noprint">
               <span>다음 단계</span>
+              <a class="btn" href="#/split">②-2 분할연금 설계 (라이프핏) <span class="newb">NEW</span></a>
               <a class="btn" href="#/sim">③ 연금 시뮬레이션</a>
               <a class="btn" href="#/pentax">④ 연금소득세 판단</a>
               <a class="btn" href="#/retire">← ① 퇴직금 계산으로</a>
@@ -2589,7 +2593,11 @@ function xFromLump(){
   $("X_conv").value = f(I.P); $("X_defer").value = f(I.P); $("X_dtax").value = f(T);
   $("X_retAge").value = I.retAge; $("X_startAge").value = I.startAge; $("X_old").checked = I.oldAcct; xRender(); toast("② 값을 가져왔습니다");
 }
-["X_mgr","X_tel","X_mail"].forEach(id => { try { const v = localStorage.getItem("pn_" + id); if (v) $(id).value = v; } catch (e) {} $(id).addEventListener("input", () => { try { localStorage.setItem("pn_" + id, $(id).value.trim()); } catch (e) {} xRender(); }); });
+(function(){ try { ["X_mgr","X_tel","X_mail"].forEach(id => localStorage.removeItem("pn_" + id)); } catch (e) {} })();   // 예전 자동 저장값 정리
+const MG = ["X_mgr","X_tel","X_mail"];
+try { if (localStorage.getItem("pn_mgr_keep") === "1"){ $("X_keep").checked = true; const o = JSON.parse(localStorage.getItem("pn_mgr_saved") || "{}"); MG.forEach(id => { if (o[id]) $(id).value = o[id]; }); } } catch (e) {}
+const mgSave = () => { try { if ($("X_keep").checked){ localStorage.setItem("pn_mgr_keep", "1"); localStorage.setItem("pn_mgr_saved", JSON.stringify(Object.fromEntries(MG.map(id => [id, $(id).value.trim()])))); } else { localStorage.removeItem("pn_mgr_keep"); localStorage.removeItem("pn_mgr_saved"); } } catch (e) {} };
+MG.forEach(id => $(id).addEventListener("input", () => { mgSave(); xRender(); })); $("X_keep").addEventListener("change", mgSave);
 ["X_name","X_startAge","X_retAge","X_rate","X_years","X_fee","X_otherInc","X_other"].forEach(id => $(id).addEventListener("input", xRender));
 ["X_conv","X_defer","X_dtax","X_other","X_otherInc"].forEach(id => $(id).addEventListener("input", commaFmt));
 ["X_conv","X_defer","X_dtax"].forEach(id => $(id).addEventListener("input", xRender));
