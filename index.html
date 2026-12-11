@@ -594,14 +594,24 @@
   .cs .lg i.nt,.cs .bar i.nt{background:#f37321}
   .cs .lg i.tx,.cs .bar i.tx{background:#d1d5db}
   .cs .lg em{font-style:normal;color:#6b7280;margin-left:auto;font-size:20px}
-  .cs .chart{position:relative}
-  .cs .bars{display:flex;align-items:flex-end;gap:4px;height:300px;border-bottom:2px solid #e5e7eb}
+  .cs .lgn{font-size:20px;color:#6b7280;margin:-8px 0 22px}
+  .cs .chart{position:relative;padding-top:40px}
+  .cs .yax{position:absolute;left:0;top:40px;width:84px;height:320px}
+  .cs .yt{position:absolute;left:0;width:84px;height:0}
+  .cs .yt span{position:absolute;right:6px;bottom:-12px;font-size:19px;color:#6b7280;line-height:24px;white-space:nowrap}
+  .cs .plot{position:relative;margin-left:96px;height:320px}
+  .cs .gls{position:absolute;left:0;right:0;top:0;bottom:0}
+  .cs .gl{position:absolute;left:0;right:0;height:0;border-top:2px dashed #e5e7eb}
+  .cs .bars{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:flex-end;gap:4px;border-bottom:2px solid #d1d5db}
   .cs .bc{flex:1;height:100%;min-width:0}
-  .cs .bw{height:100%;display:flex;align-items:flex-end}
-  .cs .bar{width:100%;display:flex;flex-direction:column;height:100%;justify-content:flex-end}
+  .cs .bw{position:relative;height:100%}
+  .cs .bar{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;justify-content:flex-end}
   .cs .bar i{display:block;width:100%}
   .cs .bar i.nt{border-radius:5px 5px 0 0}
-  .cs .lbls{display:flex;gap:4px;margin-top:8px}
+  .cs .vl{position:absolute;left:50%;transform:translateX(-50%);font-size:20px;font-weight:800;color:#c2570f;white-space:nowrap;line-height:1.1;background:#fff;padding:1px 5px;border-radius:5px}
+  .cs .cl{position:absolute;left:0;bottom:30px;background:#fff7f0;border:2px solid #f9c9a3;border-radius:14px;padding:8px 4px;font-size:18px;color:#6b7280;line-height:1.3;text-align:center;z-index:2;box-sizing:border-box}
+  .cs .cl b{display:block;font-size:19px;color:#c2570f;font-weight:800;white-space:nowrap}
+  .cs .lbls{display:flex;gap:4px;margin:8px 0 0 96px}
   .cs .lc{flex:1;min-width:0;text-align:center;font-size:19px;color:#6b7280;white-space:nowrap;overflow:visible}
   .cs .cpx .cpr{display:grid;grid-template-columns:220px 1fr 240px;align-items:center;gap:18px;margin-bottom:22px}
   .cs .cpx .cpk{font-size:24px;font-weight:700;line-height:1.3}
@@ -632,7 +642,9 @@
   .cs tr.tt td{border-bottom:0;border-top:2px solid #e5e7eb;font-weight:800;background:#fff7f0}
   .cs .as{margin:44px 8px 0;font-size:21px;color:#6b7280;line-height:1.65}
   .cs .as b{display:block;font-size:23px;color:#374151;margin-bottom:6px}
-  .cs .as p{margin-top:10px;color:#9ca3af}
+  .cs .as p{margin-top:12px;color:#9ca3af}
+  .cs .sg{display:inline-block;white-space:nowrap}
+  .cs .mini div{margin-bottom:2px}
 
   /* ② 연도별 표 */
   #L_tbl{width:100%;table-layout:auto}
@@ -2425,17 +2437,33 @@ function csHTML(P, r){
   const retRate = P.defer > 0 ? P.deferTax / P.defer * 100 : 0;
   const gain = r.net - P.conv, ratio = r.net / P.conv * 100;
   const mgr = [["담당자", P.mgr], ["연락처", P.tel], ["이메일", P.mail]].filter(x => x[1]);
+  const seg = a => a.map(s => `<span class="sg">${s}</span>`).join(`<span class="dtt"> · </span>`);
   // 수령계획
   const steps = P.mode === "amount"
     ? P.plan.map((p, i) => { const nx = P.plan[i + 1]; return `<div class="st"><div class="a">${p.from}${nx ? `~${nx.from - 1}년차` : "년차 이후"}</div><div class="b">${per} ${xKoMan(p.amt)}</div></div>`; }).join('<div class="ar">›</div>')
     : `<div class="st"><div class="a">${P.years}년 동안</div><div class="b">${per} 수령 · 첫 회 약 ${xKoMan(ys[0].pay / P.m)}</div></div>`;
-  // 연도별 막대
+  // 연도별 막대 (눈금·금액·소액 시작 안내)
   const maxPay = Math.max(...ys.map(y => y.pay)), n = ys.length, step = n > 30 ? 5 : n > 15 ? 3 : 2;
+  const nice = (() => { const raw = maxPay / 1e4 / 3, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p; return (m >= 5 ? 5 : m >= 2 ? 2 : 1) * p; })();
+  const ticks = []; for (let v = nice; v * 1e4 <= maxPay * 1.001; v += nice) ticks.push(v);
+  const yax = ticks.map(v => `<div class="yt" style="bottom:${(v * 1e4 / maxPay * 100).toFixed(2)}%"><span>${v.toLocaleString("ko-KR")}만</span></div>`).join("");
+  // 금액 표시할 막대 고르기: 처음 본격 수령한 해, 금액이 바뀌는 해, 최고, 마지막 (옆 막대와 겹치지 않게 간격 유지)
+  const gapN = Math.max(2, Math.ceil(64 / (820 / n))), pick = [];
+  const cand = []; const big = ys.findIndex(y => y.pay >= maxPay * 0.3); if (big >= 0) cand.push(big);
+  ys.forEach((y, i) => { if (i > 0 && y.pay >= maxPay * 0.3 && Math.abs(y.net - ys[i - 1].net) / Math.max(1, ys[i - 1].net) >= 0.03) cand.push(i); });
+  cand.push(ys.reduce((b, y, i) => (y.net > ys[b].net ? i : b), 0)); cand.push(n - 1);
+  cand.forEach(i => { if (i >= 0 && pick.every(j => Math.abs(j - i) >= gapN)) pick.push(i); });
   const bars = ys.map((y, i) => {
-    const h = Math.max(2, Math.round(y.pay / maxPay * 100)), th = y.pay ? y.tax / y.pay * h : 0;
-    return `<div class="bc"><div class="bw"><div class="bar"><i style="height:${th.toFixed(1)}%" class="tx"></i><i style="height:${(h - th).toFixed(1)}%" class="nt"></i></div></div></div>`;
+    const h = Math.max(1.5, y.pay / maxPay * 100), th = y.pay ? y.tax / y.pay * h : 0;
+    return `<div class="bc"><div class="bw"><div class="bar" style="height:${h.toFixed(2)}%"><i style="height:${th.toFixed(2)}%" class="tx"></i><i style="height:${(h - th).toFixed(2)}%" class="nt"></i></div>${pick.includes(i) ? `<div class="vl" style="bottom:calc(${h.toFixed(2)}% + 6px)${i === n - 1 ? ";left:auto;right:0;transform:none" : ""}">${xMw(y.net)}</div>` : ""}</div></div>`;
   }).join("");
   const lbls = ys.map((y, i) => `<div class="lc">${i % step === 0 || i === n - 1 ? y.age : ""}</div>`).join("");
+  // 소액 시작 안내 (처음 구간이 최대 금액의 10% 미만일 때)
+  let callout = "";
+  if (P.mode === "amount" && P.plan.length > 1){
+    const a0 = P.plan[0], mx0 = Math.max(...P.plan.map(p => p.amt)), nx = P.plan[1];
+    if (a0.amt < mx0 * 0.1) callout = `<div class="cl" style="width:max(${((nx.from - 1) / n * 100).toFixed(2)}%,104px)">소액 시작<b>${nx.from > 2 ? `1~${nx.from - 1}년차` : "1년차"}</b><b>${per} ${xKoMan(a0.amt)}</b></div>`;
+  }
   // 원금 대비 막대
   const mx = Math.max(P.conv, r.net);
   // 상세표
@@ -2472,8 +2500,10 @@ function csHTML(P, r){
 
       <h2>나이별 연간 수령액</h2>
       <div class="card">
-        <div class="lg"><span><i class="nt"></i>세후 수령액</span><span><i class="tx"></i>세금</span><em>연 최대 ${xMw(maxPay)}만원 (막대 아래 숫자는 나이)</em></div>
-        <div class="chart"><div class="bars">${bars}</div><div class="lbls">${lbls}</div></div>
+        <div class="lg"><span><i class="nt"></i>세후 수령액</span><span><i class="tx"></i>세금 (지방소득세 포함)</span></div>
+        <div class="lgn">막대 전체는 세전 연 수령액이고, 막대 위 숫자는 세후 금액(만원)입니다.</div>
+        <div class="chart"><div class="yax">${yax}</div><div class="plot"><div class="gls">${ticks.map(v => `<div class="gl" style="bottom:${(v * 1e4 / maxPay * 100).toFixed(2)}%"></div>`).join("")}</div>${callout}<div class="bars">${bars}</div></div><div class="lbls">${lbls}</div></div>
+        <div class="lgn" style="margin:10px 0 0;text-align:right">막대 아래 숫자는 나이입니다.</div>
       </div>
 
       <h2>원금 대비</h2>
@@ -2485,7 +2515,7 @@ function csHTML(P, r){
 
       <h2>세금은 이렇게 계산됩니다</h2>
       <div class="tcs">${taxCards}</div>
-      <div class="mini">모든 세금은 지방소득세를 포함한 금액입니다. 퇴직소득세율은 약 ${retRate.toFixed(1).replace(/\.0$/, "")}%입니다.${note}</div>
+      <div class="mini"><div>모든 세금은 지방소득세를 포함한 금액입니다.</div><div>퇴직소득세율은 약 ${retRate.toFixed(1).replace(/\.0$/, "")}%입니다.</div>${note ? `<div>${note.replace(/^ \(|\)$/g, "")}</div>` : ""}</div>
 
       <h2>연차·연령별 상세 <small>(단위: 만원)</small></h2>
       <div class="card tb">
@@ -2495,9 +2525,9 @@ function csHTML(P, r){
 
       <div class="as">
         <b>산출 가정</b>
-        <div>연금전환부담금 ${xKoWords(P.conv)} · 이연퇴직소득 ${xKoWords(P.defer)} · 이연퇴직소득세 ${xKoWords(P.deferTax)}</div>
-        <div>적용이율 ${(P.rate * 100).toFixed(2)}% (이율보증형 예상값) · 수수료율 ${(P.fee * 100).toFixed(2)}% · 세금은 지방소득세 포함</div>
-        <p>이 자료는 위 가정으로 계산한 예상액입니다. 실제 투입 금액, 이율, 수수료, 세법 변경에 따라 달라질 수 있으며 법률·세무 자문이 아닙니다.</p>
+        <div>${seg([`연금전환부담금 ${xKoWords(P.conv)}`, `이연퇴직소득 ${xKoWords(P.defer)}`, `이연퇴직소득세 ${xKoWords(P.deferTax)}`])}</div>
+        <div>${seg([`적용이율 ${(P.rate * 100).toFixed(2)}% (이율보증형 예상값)`, `수수료율 ${(P.fee * 100).toFixed(2)}%`, "세금은 지방소득세 포함"])}</div>
+        <p><span class="sg">이 자료는 위 가정으로 계산한 예상액입니다.</span><br><span class="sg">실제 투입 금액, 이율, 수수료, 세법 변경에 따라 달라질 수 있습니다.</span><br><span class="sg">법률·세무 자문이 아닙니다.</span></p>
       </div>
     </div>
   </div>`;
