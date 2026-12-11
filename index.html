@@ -553,70 +553,6 @@
   .hint.warnTx{color:var(--red)}
   @media(max-width:899px){.xrow{grid-template-columns:98px minmax(0,1fr) 44px;gap:6px}.xf{gap:4px}.xf .in{width:44px;padding:12px 2px;font-size:15px}.xf b{font-size:13px}.xrow .field .in{font-size:15px;padding-left:8px;padding-right:30px;min-width:0}.xrow .btn{padding:6px 2px;font-size:12px}.xopts.c4 button{font-size:12.5px}}
 
-  /* 고객 안내 PDF (인쇄 전용) : 안내 PPT 4쪽 구성 */
-  .splitDoc{display:none}
-  @media print{
-    @page{size:A4 landscape;margin:0}
-    body.printSplit>*:not(#X_doc){display:none!important}
-    body.printSplit #X_doc{display:block!important}
-    body.printSplit{background:#fff!important;padding:0!important}
-    .splitDoc{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  }
-  .splitDoc{font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#222;--or:#f37321}
-  .splitDoc .pg{width:297mm;height:209mm;box-sizing:border-box;page-break-after:always;break-after:page;position:relative;overflow:hidden;background:#fff}
-  .splitDoc .pg:last-child{page-break-after:auto;break-after:auto}
-  .splitDoc .or{color:var(--or)}
-  .splitDoc .strip{position:absolute;left:0;top:0;bottom:0;width:40mm;background:#f3f3f3}
-  .splitDoc .strip span{position:absolute;left:7mm;top:19mm;color:var(--or);font-size:15pt;font-weight:500;border-bottom:.6mm solid var(--or);padding-bottom:1.2mm}
-  .splitDoc .logo{position:absolute;right:14mm;top:9mm;font-weight:800;font-size:13pt;color:#333;letter-spacing:-.02em}
-  .splitDoc .logo i{color:var(--or);font-style:normal;font-size:12pt}
-  .splitDoc .pgno{position:absolute;right:12mm;bottom:7mm;font-size:8pt;color:#888}
-  .splitDoc .body{position:absolute;left:50mm;right:16mm;top:24mm;bottom:15mm}
-  .splitDoc h3.sec{font-size:12.5pt;font-weight:600;margin:0 0 2.5mm;padding-left:3mm;border-left:1.4mm solid var(--or);line-height:1.2}
-  .splitDoc h3.sec small.r{float:right;font-size:7.5pt;font-weight:400;color:#777;margin-top:1.2mm}
-  .splitDoc .dt{border-collapse:collapse;width:100%;font-size:10.5pt}
-  .splitDoc .dt th{background:#454545;color:#fff;font-weight:500;padding:2mm 3mm;border:1px solid #fff;text-align:center}
-  .splitDoc .dt th small{font-size:7.5pt;opacity:.85;font-weight:400}
-  .splitDoc .dt td{padding:2mm 3mm;border:1px solid #d6d6d6;text-align:center}
-  .splitDoc .dt.kv{margin-bottom:6mm}
-  .splitDoc .dt.kv th{width:62mm}
-  .splitDoc .dt.kv tr.hl td{background:#f6d6bc;font-weight:700}
-  .splitDoc .foot{font-size:8.5pt;margin:2mm 0 0;line-height:1.55;color:#666}
-  .splitDoc .foot.or{color:var(--or)}
-  .splitDoc .unit{text-align:right;font-size:8.5pt;color:#777;margin-bottom:1mm}
-  .splitDoc .qt{position:relative;font-size:19pt;font-weight:500;color:var(--or);margin:0 0 5mm;display:flex;align-items:center;gap:3mm}
-  .splitDoc .qt .q1,.splitDoc .qt .q2{font-size:40pt;color:#f8c9a6;line-height:.6;font-family:Georgia,serif}
-  .splitDoc .qt .dots{flex:1;border-bottom:.4mm dotted var(--or);height:0;margin-top:3mm}
-  .splitDoc p.intro{font-size:10pt;line-height:1.65;margin:0 0 6mm;color:#333}
-  .splitDoc .dt.tx td{padding:3mm}
-  .splitDoc .dt.tx td.lb{background:#fdf2e9;text-align:left;font-weight:500}
-  .splitDoc .dt.tx td.lb i{color:var(--or);font-style:normal;font-size:9pt;margin-right:2mm}
-  .splitDoc .dt.tx td.al{text-align:center}
-  .splitDoc .dt.tx ul{margin:1.5mm 0 0;padding:0;list-style:none;font-size:9.5pt;line-height:1.6}
-  .splitDoc .dt.tx ul li:before{content:"• "}
-  .splitDoc .dt.yr{font-size:7.8pt;line-height:1.2}
-  .splitDoc .dt.yr th{padding:.9mm 1.2mm;font-size:7.8pt;line-height:1.2}
-  .splitDoc .dt.yr td{padding:.45mm 1.2mm}
-  .splitDoc .dt.yr tr.tt td{background:#fdf2e9}
-  .splitDoc .dt.yr.sm{font-size:7pt}
-  .splitDoc .dt.yr.sm th{font-size:7pt;padding:.8mm .6mm}
-  .splitDoc .dt.yr.sm td{padding:.4mm .6mm}
-  .splitDoc .cols2{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
-  /* 표지 */
-  .splitDoc .cover .logo{right:16mm;top:11mm}
-  .splitDoc .cover .circ{position:absolute;right:-48mm;top:22mm;width:215mm;height:215mm;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f1f1f1 0,#f8f8f8 55%,#fff 75%)}
-  .splitDoc .cover .wm{position:absolute;left:216mm;top:74mm;width:114mm;height:26mm;line-height:26mm;text-align:center;white-space:nowrap;transform:rotate(90deg);font-size:58pt;font-weight:300;letter-spacing:.06em;color:#e6e6e6}
-  .splitDoc .cover .ct{position:absolute;left:30mm;top:60mm}
-  .splitDoc .cover .who{font-size:26pt;color:var(--or);font-weight:400;margin-bottom:5mm}
-  .splitDoc .cover .ttl{font-size:36pt;font-weight:400;color:#111;letter-spacing:-.02em;margin-bottom:22mm}
-  .splitDoc .cover .mg{border-collapse:collapse;margin-bottom:8mm;font-size:11pt}
-  .splitDoc .cover .mg th{text-align:left;color:var(--or);font-weight:500;padding:1.2mm 8mm 1.2mm 0}
-  .splitDoc .cover .mg td{padding:1.2mm 0;color:#333}
-  .splitDoc .cover .dt0{display:inline-block;font-size:11pt;border-bottom:1px solid #555;padding-bottom:1mm}
-  .splitDoc .dt.yr td:first-child{white-space:nowrap}
-  .splitDoc .dt.yr.sm th small{display:none}
-  .splitDoc.shot{display:block;position:fixed;left:-10000px;top:0;z-index:-1;pointer-events:none}
-
   /* 고객 안내 이미지(JPG) 세로형 */
   .csHost{position:fixed;left:-10000px;top:0;width:1080px;z-index:-1;pointer-events:none}
   .cs,.cs *{box-sizing:border-box;margin:0;padding:0;letter-spacing:-.01em;-webkit-text-size-adjust:none}
@@ -697,6 +633,18 @@
   .cs .as{margin:44px 8px 0;font-size:21px;color:#6b7280;line-height:1.65}
   .cs .as b{display:block;font-size:23px;color:#374151;margin-bottom:6px}
   .cs .as p{margin-top:10px;color:#9ca3af}
+
+  /* ② 연도별 표 */
+  #L_tbl{width:100%;table-layout:auto}
+  #L_tbl th,#L_tbl td{text-align:right;white-space:nowrap;padding:10px 8px;font-variant-numeric:tabular-nums}
+  #L_tbl th{font-size:12.5px;line-height:1.35;vertical-align:bottom}
+  #L_tbl th:first-child,#L_tbl td.l{text-align:left;white-space:normal;min-width:96px}
+  #L_tbl td{font-size:14px}
+  #L_tbl tr.tot td{font-weight:800;border-top:2px solid var(--line)}
+  #L_tbl tr.overRow td{background:#fff7ed}
+  @media(max-width:899px){#L_tbl th,#L_tbl td{padding:9px 3px}#L_tbl td{font-size:12.5px}#L_tbl th{font-size:11px;white-space:normal}#L_tbl th:first-child,#L_tbl td.l{min-width:74px}#L_byN th,#L_byN td{padding-left:4px;padding-right:4px}}
+  #L_byN th,#L_byN td{text-align:right;white-space:nowrap}
+  #L_byN th:first-child,#L_byN td:first-child{text-align:left}
 </style>
 </head>
 <body>
@@ -1037,7 +985,6 @@
               <p class="hint">다른 종합소득(근로·사업·임대 등)의 과세표준을 입력합니다. 다른 소득이 없으면 0을 입력합니다.</p>
               <p class="hint warnTx hide" id="X_preciseNeed">입력하면 정밀 계산이 적용됩니다. 비워 두면 16.5% 분리과세 기준으로 계산합니다.</p>
             </div>
-            <label class="chk"><input type="checkbox" id="X_compat"> 기존 PDF 안내서 방식으로 계산 (숫자 대조용)</label>
             <div class="err" id="X_err"></div>
           </div>
         </section>
@@ -1082,16 +1029,11 @@
             <h3>연차·연령별 예상 수령금액 <small style="font-weight:500;color:var(--sub)">(단위 만원)</small></h3>
             <div style="overflow-x:auto"><table class="cmpT" id="X_tbl"></table></div>
 
-            <div id="X_strWrap" class="hide">
-              <h3>세금 전략: 소액으로 연차를 먼저 쌓으면</h3>
-              <p class="hint" style="margin-top:-4px">같은 최대 금액으로 시작을 늦춘 경우의 비교입니다. (소액 시작은 1회 1만원)</p>
-              <div style="overflow-x:auto"><table class="cmpT" id="X_str"></table></div>
-            </div>
             <div id="X_warns"></div>
             <div class="nextBox noprint">
               <span>고객 안내</span>
-              <button class="btn dark" type="button" id="X_img">고객 안내 이미지 저장 (JPG 1장)</button>
-              <button class="btn" type="button" id="X_pdf">고객 안내 PDF (4쪽)</button>
+              <button class="btn dark" type="button" id="X_img">고객 안내 이미지 저장 (JPG)</button>
+              <button class="btn" type="button" id="X_pdf">고객 안내 PDF 저장</button>
               <a class="btn" href="#/lump">← ② 일시금 vs 연금수령</a>
             </div>
           </div>
@@ -1193,9 +1135,9 @@
             </div>
             <div id="L_invest" class="hide"></div>
 
-            <h3>연도별 수령 내역</h3>
-            <div id="L_tblWrap" style="overflow-x:auto"><table class="cmpT" id="L_tbl"></table></div>
-            <p class="hint">한도 적용 연차는 연금수령한도를 계산하는 연차입니다. 11 이상은 한도가 없습니다.</p>
+            <h3 style="display:flex;justify-content:space-between;align-items:center">연도별 수령 내역 <button class="btn noprint" type="button" id="L_tblToggle" style="min-height:34px;padding:4px 10px;font-size:12px;display:none">연도별 전체 보기</button></h3>
+            <div id="L_tblWrap"><table class="cmpT lT" id="L_tbl"></table></div>
+            <p class="hint" id="L_tblNote"></p>
 
             <h3>수령 기간별 절세 효과</h3>
             <div style="overflow-x:auto"><table class="cmpT" id="L_byN"></table></div>
@@ -2164,7 +2106,7 @@ function lumpInvested({ P, T, retAge, startAge, N, r }){   // 일시금을 일�
 }
 
 /* ---------- ② 화면 ---------- */
-let L_N = 10, L_last = null, L_summary = "";
+let L_N = 10, L_last = null, L_summary = "", L_showAll = false;
 function L_inputs(){
   const P = num("L_pay"), Y = num("L_years"), Tin = num("L_tax");
   const retAge = num("L_retAge"), startAge = num("L_startAge"), N = Math.round(num("L_N") || 0);
@@ -2218,19 +2160,27 @@ function lumpRender(){
   const Ns = [5, 10, 15, 20, 25, 30];
   $("L_byN").innerHTML = `<tr><th>수령 기간</th><th>연 수령액</th><th>퇴직소득세 (연금)</th><th>절세액</th></tr>` +
     Ns.map(n => { const x = simulatePension({ P: I.P, T, retAge: I.retAge, startAge: I.startAge, N: n, r: I.r, oldAcct: I.oldAcct });
-      return `<tr class="${n === I.N ? "curRow" : ""}"><td>${n}년${x.tot.overYears ? ` <span class="ng" style="font-size:11px">한도초과</span>` : ""}</td><td>${won(x.W)}</td><td>${won(x.penRetTotal)}</td><td class="${x.save > 0 ? "ok" : "ng"}">${won(x.save)}</td></tr>`; }).join("");
+      return `<tr class="${n === I.N ? "curRow" : ""}"><td>${n}년${x.tot.overYears ? ` <span class="ng" style="font-size:11px">한도초과</span>` : ""}</td><td>${ko(x.W)}</td><td>${ko(x.penRetTotal)}</td><td class="${x.save > 0 ? "ok" : "ng"}">${ko(x.save)}</td></tr>`; }).join("");
 
   // 연도별 표
-  $("L_tbl").innerHTML = `<tr><th>수령연차 (나이)</th><th>월 수령액 (세후)</th><th>인출액</th><th>세금(지방세 포함)</th><th>세후 수령</th><th>감면 적용</th><th>한도 적용 연차</th><th>연금수령한도</th></tr>` +
-    s.rows.map(x => `<tr class="${x.over ? "overRow" : ""}"><td>${x.k}년차 (${x.age}세)</td><td><b>${won(x.net / 12)}</b></td><td>${won(x.w)}</td><td>${won(x.tax)}</td><td>${won(x.net)}</td><td>${Math.round(x.ratio*100)}%${x.over ? " / 초과분 100%" : ""}</td><td>${x.L >= 11 ? "11+" : x.L + "년차"}</td><td>${isFinite(x.limit) ? won(x.limit) : "한도 없음"}</td></tr>`).join("") +
-    `<tr class="tot"><td>합계</td><td></td><td>${won(s.tot.W)}</td><td>${won(s.penTotalTax)}</td><td>${won(s.tot.net)}</td><td></td><td></td><td></td></tr>`;
+  // 같은 값이 이어지면 한 줄로 묶고, 버튼으로 연도별 전체를 펼칩니다
+  const gk = x => [Math.round(x.net), Math.round(x.w), Math.round(x.tax), x.ratio, x.over ? 1 : 0].join("|");
+  const grp = []; s.rows.forEach(x => { const g = grp[grp.length - 1]; if (g && g.key === gk(x)) { g.to = x; } else grp.push({ key: gk(x), from: x, to: x }); });
+  const canGroup = grp.length < s.rows.length, lines = (L_showAll || !canGroup) ? s.rows.map(x => ({ from: x, to: x })) : grp;
+  $("L_tblToggle").style.display = canGroup ? "" : "none"; $("L_tblToggle").textContent = L_showAll ? "묶어서 보기" : "연도별 전체 보기";
+  $("L_tbl").innerHTML = `<tr><th>수령연차 (나이)</th><th>월 수령액 (세후)</th><th>연 인출액</th><th>연 세금</th><th>연 세후</th></tr>` +
+    lines.map(g => { const a = g.from, b = g.to, one = a.k === b.k;
+      return `<tr class="${a.over ? "overRow" : ""}"><td class="l">${one ? `${a.k}년차 (${a.age}세)` : `${a.k}~${b.k}년차 (${a.age}~${b.age}세)`}</td><td><b>${ko(a.net / 12)}</b></td><td>${ko(a.w)}</td><td>${ko(a.tax)}</td><td>${ko(a.net)}</td></tr>`; }).join("") +
+    `<tr class="tot"><td class="l">전체 합계</td><td></td><td>${ko(s.tot.W)}</td><td>${ko(s.penTotalTax)}</td><td>${ko(s.tot.net)}</td></tr>`;
+  { const rr = []; s.rows.forEach(x => { const r = Math.round((1 - x.ratio) * 100), l = rr[rr.length - 1]; if (l && l.r === r) l.to = x.k; else rr.push({ r, from: x.k, to: x.k }); });
+    $("L_tblNote").innerHTML = `연 금액 기준이며 세금은 지방소득세를 포함합니다.<br>퇴직소득세 감면: ${rr.map(g => `${g.from === g.to ? g.from : g.from + "~" + g.to}년차 ${g.r}%`).join(" · ")}<br>${s.tot.overYears ? `연금수령한도를 넘는 해는 표의 주황색 줄입니다.` : "매년 인출액이 연금수령한도 이내입니다."}`; }
 
   // 안내
   if (s.tot.overYears) warns.push(`<b>${s.tot.overYears}개 연도</b>에 연금수령한도를 넘게 인출해 초과분(${won(s.tot.exRet + s.tot.exOther)})은 연금외수령(퇴직소득세 100%)으로 과세됩니다. 수령 기간을 늘리거나 개시를 늦추면 한도가 커집니다.`);
-  if (I.N <= 10) warns.push(`실제 수령연차 11년차부터 60%, 21년차부터 50%로 더 줄어듭니다. 매년 소액만 받아도 수령연차가 쌓이므로, 급하지 않다면 기간을 길게 가져가는 것이 유리합니다.`);
+  if (I.N <= 10) warns.push(`연금수령 11년차부터는 퇴직소득세 감면율이 40%, 21년차부터는 50%로 높아집니다. 당장 필요하지 않은 자금이라면 길게 나눠 받을수록 절세에 유리합니다.`);
   if (s.L1 > 1) warns.push(`연금수령연차가 ${s.L1}년차부터 시작합니다. (${I.oldAcct ? "2013.3.1 전 가입 특례" : `55세 이후 개시를 ${s.L1 - 1}년 늦춘 효과`}) 연금수령한도가 그만큼 늘어납니다.`);
   if (I.retAge < 55) warns.push(`55세 전 퇴직: 퇴직금은 IRP에 보관하다 ${I.startAge}세에 연금을 개시하는 것으로 가정했습니다.`);
-  if (s.tot.sepOver) warns.push(`운용수익 재원 연금이 연 1,500만원을 넘는 해가 있어 종합과세 또는 16.5% 분리과세 선택 대상입니다. (④ 계산기에서 판단)`);
+  if (s.tot.sepOver) warns.push(`연 1,500만원을 넘는 해는 ④ 계산기에서 분리과세 여부를 판단하세요.`);
   if (I.Tin == null) warns.push("퇴직소득세는 입력한 퇴직급여·근속연수로 자동 계산했습니다. 중간정산·임원 등은 ① 계산기 결과를 가져오세요.");
   warns.push("IRP 운용 손실, 수수료, 중도인출, 연금 개시 전 추가 납입은 반영하지 않았습니다.");
   $("L_warns").innerHTML = warns.map(w => `<div class="warn">${w}</div>`).join("");
@@ -2350,15 +2300,6 @@ function splitSimulate(P){
            hitCap: P.mode === "amount" && n >= capN && bal > 1 };
 }
 
-function splitStrategy(P){
-  if (P.mode !== "amount" || !P.plan.length) return [];
-  const A = Math.max(...P.plan.map(p => p.amt)), small = Math.min(X_MIN_PAY, A);
-  return [0, 1, 3, 5, 10].map(s => {
-    const plan = s === 0 ? [{ from: 1, amt: A }] : [{ from: 1, amt: small }, { from: s + 1, amt: A }];
-    const r = splitSimulate({ ...P, plan });
-    return { s, tax: r.tax, net: r.net, n: r.n };
-  });
-}
 
 /* ---------- 화면 ---------- */
 const xMw = n => Math.round(n / 10000).toLocaleString("ko-KR");
@@ -2384,7 +2325,7 @@ function xInputs(){
     startAge: num("X_startAge"), retAge: num("X_retAge"), oldAcct: $("X_old").checked,
     rate: (num("X_rate") ?? NaN) / 100, feeSel: sel, fee: splitFeeRate(sel, disc, (num("X_fee") || 0) / 100),
     mode: X_mode, m: +$("X_m").value, years: num("X_years"), plan,
-    otherPrivate: num("X_other") || 0, preciseOn: $("X_precise").checked, precise: $("X_precise").checked && $("X_otherInc").value.trim() !== "", otherInc: num("X_otherInc") || 0, compat: $("X_compat").checked,
+    otherPrivate: num("X_other") || 0, preciseOn: $("X_precise").checked, precise: $("X_precise").checked && $("X_otherInc").value.trim() !== "", otherInc: num("X_otherInc") || 0, compat: false,
     mgr: $("X_mgr").value.trim(), tel: $("X_tel").value.trim(), mail: $("X_mail").value.trim() };
 }
 function xSyncOpts(){ document.querySelectorAll(".xopts[data-for]").forEach(g => { const v = $(g.dataset.for).value; g.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === v)); }); }
@@ -2445,15 +2386,6 @@ function xRender(){
   $("X_tbl").innerHTML = `<tr><th rowspan="2">수령연차 (연령)</th><th colspan="3">퇴직소득 (이연퇴직소득)</th><th colspan="3">기타소득 (운용수익 등)</th></tr><tr><th>세전</th><th>세율<br><small>(지방세 포함)</small></th><th>세후</th><th>세전</th><th>세율<br><small>(지방세 포함)</small></th><th>세후</th></tr>` +
     res.years.map(y => { sRet += y.retPay; tRet += y.retTax; sOth += y.othPay; tOth += y.othTax; return `<tr class="${y.over ? "over" : ""}"><td>${y.o}년차 (${y.age}세)</td>${cell(y.retPay, y.retTax)}${cell(y.othPay, y.othTax)}</tr>`; }).join("") +
     `<tr class="tot"><td>합계</td>${cell(sRet, tRet)}${cell(sOth, tOth)}</tr>`;
-  // 세금 전략
-  const str = splitStrategy(P);
-  $("X_strWrap").classList.toggle("hide", !str.length);
-  if (str.length){
-    const A = Math.max(...I.plan.map(p => p.amt));
-    $("X_str").innerHTML = `<tr><th>소액 시작 기간</th><th>총 세금</th><th>세후 총 수령</th><th>수령 회차</th></tr>` +
-      str.map(r => `<tr><td>${r.s ? r.s + "년 후 " + won(A) : "처음부터 " + won(A)}</td><td>${won(r.tax)}</td><td>${won(r.net)}</td><td>${r.n}회차</td></tr>`).join("") +
-      `<tr class="curRow"><td>내 계획</td><td>${won(res.tax)}</td><td>${won(res.net)}</td><td>${res.n}회차</td></tr>`;
-  }
   // 안내
   if (I.mode === "amount"){
     const cap = I.conv / (5 * I.m), mx = Math.max(...I.plan.map(p => p.amt));
@@ -2467,8 +2399,7 @@ function xRender(){
     if (!I.precise) warns.push(`운용수익 연금이 연 1,500만원을 넘는 구간은 ${txt}입니다. (총 ${res.sepYears.length}년) 이 구간은 16.5% 분리과세로 계산했습니다. 다른 종합소득이 적으면 종합과세가 더 낮을 수 있으니, 정밀 모드에 다른 종합소득을 입력해 비교하세요.`);
     else warns.push(`운용수익 연금이 연 1,500만원을 넘는 구간은 ${txt}입니다. (총 ${res.sepYears.length}년) 이 구간은 다른 종합소득 과세표준 ${won(I.otherInc)} 기준으로 종합과세와 16.5% 분리과세 중 낮은 쪽을 적용했습니다.`);
   }
-  if (I.compat) warns.push("기존 PDF 안내서 방식입니다. 이연퇴직소득이 끝나는 달 전체를 기타소득으로 분류하고, 1,500만원 판단을 최대 월 수령액 × 12로 하며, 퇴직소득세에 지방소득세를 더하지 않습니다.");
-  else warns.push("모든 세금은 지방소득세를 포함한 금액입니다. 퇴직소득세에는 지방소득세 10%를 더했고, 연금소득세율(5.5%·4.4%·3.3%)과 기타소득세 16.5%에는 지방소득세가 이미 들어 있습니다. (기존 PDF 안내서는 퇴직소득세의 지방소득세를 빼고 계산해 숫자가 다를 수 있습니다)");
+  warns.push("모든 세금은 지방소득세를 포함한 금액입니다.");
   if (res.L1 > 1 && !I.compat){
     const base = Math.max(55, I.retAge), why = I.retAge >= 55 ? `퇴직금이 IRP에 입금된 ${I.retAge}세` : "만 55세";
     warns.push(`연금수령한도를 계산하는 연금수령연차는 ${why}부터 세기 시작합니다.${I.oldAcct ? " (2013.3.1 이전 가입 특례로 6년차부터 기산)" : ""} 연금을 받지 않아도 연차는 흘러갑니다. 그래서 ${I.startAge}세에 개시하는 첫 수령 해가 연금수령연차 ${res.L1}년차입니다. ${res.L1 >= 10 ? "10년차 이상이면 한도가 적립금 이상이라 전액이 연금수령으로 인정됩니다." : "연금수령한도가 그만큼 늘어납니다."} (퇴직소득세 감면율 70·60·50%는 실제 첫 수령 해부터 따로 세므로 위 연차와 다릅니다.)`);
@@ -2477,7 +2408,7 @@ function xRender(){
   $("X_warns").innerHTML = warns.map(w => `<div class="warn">${w}</div>`).join("");
 }
 
-/* ---------- 고객 안내 PDF (인쇄) : 안내 PPT와 같은 4쪽 구성 ---------- */
+/* ---------- 고객 안내 금액 표기 ---------- */
 const xKoMan = n => { n = Math.round(n); const t = Math.round(n / 1e4), e = Math.floor(t / 1e4), m = t % 1e4; if (!t) return n.toLocaleString("ko-KR") + "원"; return (e ? e + "억" + (m ? " " : "") : "") + (m ? m.toLocaleString("ko-KR") + "만" : "") + "원"; };
 const xKoWords = n => {
   const t = Math.round(Math.round(n) / 1e4), e = Math.floor(t / 1e4), m = t % 1e4;
@@ -2486,56 +2417,6 @@ const xKoWords = n => {
   if (m) s += (s ? " " : "") + (w(m) ?? m.toLocaleString("ko-KR")) + "만";
   return (s || "0") + "원";
 };
-function splitDocHTML(P, r){
-  const d = new Date(), pad = n => String(n).padStart(2, "0"), today = `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}`;
-  const esc = s => String(s || "").replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-  const who = P.name ? `${esc(P.name)} 고객님을 위한` : "고객님을 위한";
-  const retRate = P.defer > 0 ? P.deferTax / P.defer * 100 : 0;
-  const per = P.m === 12 ? "월" : P.m === 4 ? "3개월마다" : P.m === 2 ? "6개월마다" : "연";
-  const mgr = [["담당자", P.mgr], ["연락처", P.tel], ["이메일", P.mail]].filter(x => x[1]).map(x => `<tr><th>${x[0]}</th><td>${esc(x[1])}</td></tr>`).join("");
-  const pg = (body, no, strip = true) => `<div class="pg">${strip ? `<div class="strip"><span>연금수령</span></div>` : ""}<div class="logo"><i>●</i> 한화생명</div>${body}<div class="pgno">| ${no}</div></div>`;
-  const noteTail = P.compat ? " (기존 안내서 방식: 퇴직소득세의 지방소득세 제외)" : (P.precise ? " (운용수익 1,500만원 초과 구간은 종합과세와 분리과세 중 유리한 쪽 적용)" : "");
-  // 3쪽
-  const planRows = P.mode === "amount"
-    ? P.plan.map((p, i) => { const nx = P.plan[i + 1]; return `<tr><th>${p.from}${nx ? `~${nx.from - 1}년차` : "년차 이후"}</th><td>${per} ${xKoMan(p.amt)}</td></tr>`; }).join("")
-    : `<tr><th>전 기간</th><td>${P.years}년 기간확정형, ${per} 수령 (회차마다 잔여 적립금 ÷ 잔여 회차)</td></tr>`;
-  const p3 = `<div class="body">
-    <h3 class="sec">산출가정</h3>
-    <table class="dt kv"><tr><th>연금전환부담금</th><td>${xKoWords(P.conv)}</td></tr><tr><th>적용이율 <small>(이율보증형 예상값)</small></th><td>${(P.rate * 100).toFixed(2)}%</td></tr><tr><th>운용 / 자산수수료율</th><td>${(P.fee * 100).toFixed(2)}%</td></tr><tr><th>이연퇴직소득</th><td>${xKoWords(P.defer)}</td></tr><tr><th>이연퇴직소득세</th><td>${xKoWords(P.deferTax)} <b class="or">(퇴직소득세율 약 ${retRate.toFixed(1).replace(/\.0$/, "")}%)</b></td></tr></table>
-    <h3 class="sec">수령계획</h3>
-    <table class="dt kv">${planRows}</table>
-    <h3 class="sec">예상 총 연금수령금액</h3>
-    <table class="dt kv"><tr><th>총 연금수령금액 (세전)</th><td>${xKoMan(r.pay)} <b class="or">부담금 대비 ${(r.pay / P.conv * 100).toFixed(0)}%</b></td></tr><tr><th>총 연금수령금액 (세후)</th><td>${xKoMan(r.net)} <b class="or">부담금 대비 ${(r.net / P.conv * 100).toFixed(0)}%</b></td></tr><tr class="hl"><th>총 세금 계 <small>(지방소득세 포함)</small></th><td>${xKoMan(r.tax)}</td></tr><tr><th>총 수령회차</th><td>${r.n}회차 (${xSpan(r.n, r.m).replace(" ", "+")})</td></tr></table>
-    <p class="foot or">※ 해당 가정으로 산출한 예상액이며, 실제 투입 금액 및 가정에 따라 해당 금액은 변동될 수 있습니다. 세금은 지방소득세를 포함한 금액입니다.${noteTail}</p>
-  </div>`;
-  // 4쪽
-  const ys = r.years;
-  const cl = (pay, tax) => pay > 0.5 ? `<td>${xMw(pay)}</td><td>${(tax / pay * 100).toFixed(2)}%</td><td>${xMw(pay - tax)}</td>` : `<td></td><td></td><td></td>`;
-  let sR = 0, tR = 0, sO = 0, tO = 0; ys.forEach(y => { sR += y.retPay; tR += y.retTax; sO += y.othPay; tO += y.othTax; });
-  const tcell = (pay, tax) => pay > 0.5 ? `<td><b>${xMw(pay)}</b></td><td></td><td><b>${xMw(pay - tax)}</b></td>` : `<td></td><td></td><td></td>`;
-  const hdr = (two) => `<tr><th rowspan="2">${two ? "연차<br>(연령)" : "연차"}</th>${two ? "" : `<th rowspan="2">연령</th>`}<th colspan="3">퇴직소득</th><th colspan="3">기타소득 (운용수익 등)</th></tr><tr><th>세전연금액<br><small>(연간금액합계)</small></th><th>적용세율<br><small>(평균, 지방세 포함)</small></th><th>세후연금액</th><th>세전연금액<br><small>(연간금액합계)</small></th><th>적용세율<br><small>(평균, 지방세 포함)</small></th><th>세후연금액</th></tr>`;
-  const row = (y, two) => `<tr><td>${two ? `${y.o} (${y.age}세)` : y.o}</td>${two ? "" : `<td>${y.age}</td>`}${cl(y.retPay, y.retTax)}${cl(y.othPay, y.othTax)}</tr>`;
-  const totRow = two => `<tr class="tt"><td${two ? "" : ' colspan="2"'}>합계</td>${tcell(sR, tR)}${tcell(sO, tO)}</tr>`;
-  const two = ys.length > 28, half = Math.ceil(ys.length / 2);
-  const tbl = !two ? `<table class="dt yr">${hdr(false)}${ys.map(y => row(y, false)).join("")}${totRow(false)}</table>`
-    : `<div class="cols2"><table class="dt yr sm">${hdr(true)}${ys.slice(0, half).map(y => row(y, true)).join("")}</table><table class="dt yr sm">${hdr(true)}${ys.slice(half).map(y => row(y, true)).join("")}${totRow(true)}</table></div>`;
-  const p4 = `<div class="body"><div class="unit">(단위: 만원)</div><h3 class="sec">연령별 예상 연금수령금액 상세</h3>${tbl}<p class="foot">※ 세금은 지방소득세를 포함한 금액입니다.</p></div>`;
-  return [
-    `<div class="pg cover"><div class="logo"><i>●</i> 한화생명</div><div class="circ"></div><div class="wm">HANWHALIFE</div>
-      <div class="ct"><div class="who">${who}</div><div class="ttl">연금수령 예상금액 안내</div>
-      ${mgr ? `<table class="mg">${mgr}</table>` : ""}<div class="dt0">${today}</div></div></div>`,
-    pg(`<div class="body"><div class="qt"><span class="q1">“</span>노후 자산의 진짜 차이는 세후 실수령액<span class="dots"></span><span class="q2">”</span></div>
-      <p class="intro">은퇴 이후 연금자산 준비의 핵심은 ‘얼마를 모았는가’보다 <b class="or">‘어떻게 준비하고, 어떻게 인출하는가’</b>에 있습니다.<br>연금계좌는 납입 단계에서 세액공제 혜택으로 자산 형성을 돕고, 수령 단계에서는 세금부담을 최소화하는 전략적 관리가 가능합니다. 같은 자산이라도 인출 방식과 세금 전략에 따라 실제 손에 쥐는 노후 생활자금이 크게 달라질 수 있습니다.</p>
-      <h3 class="sec">연금소득 원천별 적용 세제 <small class="r">※ 퇴직소득세는 퇴직시점에 확정되며, 근속년수와 퇴직금 규모에 따라 상이</small></h3>
-      <table class="dt tx"><tr><th>소득원천별 인출순서</th><th>연 수령액</th><th>연금수령</th><th>연금 외 수령</th></tr>
-      <tr><td class="lb"><i>①</i> 공제받지 않은 납입금</td><td>무관</td><td colspan="2">비과세</td></tr>
-      <tr><td class="lb"><i>②</i> 이연퇴직소득</td><td>무관</td><td class="al">퇴직소득세 × 감면율<ul><li>수령 10년 이하 : 30%</li><li>11 ~ 20년 이하 : 40%</li><li>수령 21년 이상 : 50%</li></ul></td><td>퇴직소득세</td></tr>
-      <tr><td class="lb" rowspan="2"><i>③</i> 세액공제 받은 납입액<br>&amp; 운용소득</td><td>1,500만원 이하</td><td class="al">저율 분리과세<ul><li>55~70세 미만 : 5.5%</li><li>70~80세 미만 : 4.4%</li><li>80세 이상, 종신형 : 3.3%</li></ul></td><td class="or" rowspan="2">기타소득세<br>(16.5%)</td></tr>
-      <tr><td class="or">1,500만원 초과</td><td class="or">종합과세 (6.6% ~ 49.5%)<br>또는 분리과세 (16.5%)</td></tr></table></div>`, 2),
-    pg(p3, 3), pg(p4, 4)
-  ].join("");
-}
-
 /* ---------- 고객 안내 이미지(JPG 1장) : 폰에서 보기 좋은 세로형 디자인 ---------- */
 function csHTML(P, r){
   const esc = s => String(s || "").replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
@@ -2629,32 +2510,39 @@ async function xDocImageBlob(){
     const scale = Math.max(1, Math.min(2, Math.sqrt(14e6 / (W * H))));   // 아이폰 캔버스 한도(약 1,670만 픽셀) 안쪽으로
     const c = await html2canvas(el, { backgroundColor: "#ffffff", scale, logging: false, useCORS: false,
       onclone: doc => { const st = doc.createElement("style"); st.textContent = "*{animation:none!important;transition:none!important}"; doc.head.appendChild(st); } });
-    return await new Promise(r => c.toBlob(r, "image/jpeg", 0.92));
+    const blob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.92)); blob.cw = c.width; blob.ch = c.height; return blob;
   } finally { host.remove(); }
 }
-async function xSaveDocImage(){
-  if (!XP.res){ toast("입력값을 모두 채우면 이미지를 만들 수 있습니다"); return; }
-  if (typeof html2canvas !== "function"){ toast("이미지 저장을 지원하지 않는 환경입니다"); return; }
-  const btn = $("X_img"), old = btn.textContent; btn.disabled = true; btn.textContent = "이미지 만드는 중…";
+/* JPEG 한 장을 그대로 담은 PDF(세로로 긴 1쪽, 폭 A4)를 라이브러리 없이 만듭니다 */
+function xPdfFromJpeg(jpg, w, h){
+  const enc = s => new TextEncoder().encode(s), W = 595.28, H = +(W * h / w).toFixed(2), parts = [], offs = []; let pos = 0;
+  const push = b => { parts.push(b); pos += b.length; }, obj = (n, body) => { offs[n] = pos; push(enc(`${n} 0 obj\n${body}\nendobj\n`)); };
+  push(enc("%PDF-1.4\n"));
+  obj(1, "<< /Type /Catalog /Pages 2 0 R >>"); obj(2, "<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+  obj(3, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`);
+  offs[4] = pos; push(enc(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`)); push(jpg); push(enc("\nendstream\nendobj\n"));
+  const cs = `q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`; obj(5, `<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`);
+  const xr = pos; let x = "xref\n0 6\n0000000000 65535 f \n"; for (let i = 1; i <= 5; i++) x += String(offs[i]).padStart(10, "0") + " 00000 n \n";
+  push(enc(x + `trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`));
+  const out = new Uint8Array(pos); let o = 0; parts.forEach(p => { out.set(p, o); o += p.length; });
+  return new Blob([out], { type: "application/pdf" });
+}
+async function xSaveDocFile(kind){
+  if (!XP.res){ toast("입력값을 모두 채우면 만들 수 있습니다"); return; }
+  if (typeof html2canvas !== "function"){ toast("저장을 지원하지 않는 환경입니다"); return; }
+  const btn = $(kind === "pdf" ? "X_pdf" : "X_img"), old = btn.textContent; btn.disabled = true; btn.textContent = "만드는 중…";
   try {
-    const blob = await xDocImageBlob(), d = new Date(), p = n => String(n).padStart(2, "0");
-    const name = `분할연금_고객안내${XP.P.name ? "_" + XP.P.name.replace(/[\\/:*?"<>|\s]/g, "") : ""}_${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}.jpg`;
-    const file = new File([blob], name, { type: "image/jpeg" });
+    const jpg = await xDocImageBlob(), d = new Date(), p = n => String(n).padStart(2, "0");
+    const blob = kind === "pdf" ? xPdfFromJpeg(new Uint8Array(await jpg.arrayBuffer()), jpg.cw, jpg.ch) : jpg, mime = kind === "pdf" ? "application/pdf" : "image/jpeg";
+    const name = `분할연금_고객안내${XP.P.name ? "_" + XP.P.name.replace(/[\\/:*?"<>|\s]/g, "") : ""}_${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}.${kind === "pdf" ? "pdf" : "jpg"}`;
+    const file = new File([blob], name, { type: mime });
     if (window.matchMedia("(pointer:coarse)").matches && navigator.canShare && navigator.canShare({ files: [file] })){
       try { await navigator.share({ files: [file], title: name }); return; } catch (e) { if (e && e.name === "AbortError") return; }
     }
     const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 4000); toast("고객 안내 이미지를 저장했습니다");
-  } catch (e) { toast("이미지 저장에 실패했습니다"); }
+    setTimeout(() => URL.revokeObjectURL(url), 4000); toast(kind === "pdf" ? "고객 안내 PDF를 저장했습니다" : "고객 안내 이미지를 저장했습니다");
+  } catch (e) { toast("저장에 실패했습니다"); }
   finally { btn.disabled = false; btn.textContent = old; }
-}
-function xPrintDoc(){
-  if (!XP.res){ toast("입력값을 모두 채우면 PDF를 만들 수 있습니다"); return; }
-  const el = document.createElement("div"); el.id = "X_doc"; el.className = "splitDoc"; el.innerHTML = splitDocHTML(XP.P, XP.res);
-  document.body.appendChild(el); document.body.classList.add("printSplit");
-  const done = () => { el.remove(); document.body.classList.remove("printSplit"); window.removeEventListener("afterprint", done); };
-  window.addEventListener("afterprint", done);
-  setTimeout(() => window.print(), 60);
 }
 
 /* ---------- 이벤트 ---------- */
@@ -2675,10 +2563,10 @@ function xFromLump(){
 ["X_name","X_startAge","X_retAge","X_rate","X_years","X_fee","X_otherInc","X_other"].forEach(id => $(id).addEventListener("input", xRender));
 ["X_conv","X_defer","X_dtax","X_other","X_otherInc"].forEach(id => $(id).addEventListener("input", commaFmt));
 ["X_conv","X_defer","X_dtax"].forEach(id => $(id).addEventListener("input", xRender));
-["X_old","X_precise","X_compat"].forEach(id => $(id).addEventListener("change", xRender));
+["X_old","X_precise"].forEach(id => $(id).addEventListener("change", xRender));
 $("X_segMode").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; X_mode = b.dataset.v; document.querySelectorAll("#X_segMode button").forEach(x => x.classList.toggle("on", x === b)); xRender(); });
 $("X_addRow").onclick = () => { const rows = document.querySelectorAll("#X_plan .xrow"); if (rows.length >= 10){ toast("최대 10단계까지 입력할 수 있습니다"); return; } xAddRow(rows.length ? "" : 1, ""); };
-$("X_sample").onclick = xSample; $("X_fromLump").onclick = xFromLump; $("X_pdf").onclick = xPrintDoc; $("X_img").onclick = xSaveDocImage;
+$("X_sample").onclick = xSample; $("X_fromLump").onclick = xFromLump; $("X_pdf").onclick = () => xSaveDocFile("pdf"); $("X_img").onclick = () => xSaveDocFile("jpg");
 xAddRow(1, "");
 
 /* ---------- 자체 검증 (분할연금: 기존 엑셀·PDF 대조) ---------- */
@@ -2704,6 +2592,7 @@ window.addEventListener("hashchange", route);
 ["L_pay","L_tax"].forEach(id => $(id).addEventListener("input", e => { commaFmt(e); HANDOFF = null; $("L_hand").classList.add("hide"); lumpRender(); }));
 ["L_years","L_retAge","L_startAge","L_N","L_rate"].forEach(id => $(id).addEventListener("input", lumpRender));
 $("L_old").addEventListener("change", lumpRender);
+$("L_tblToggle").onclick = () => { L_showAll = !L_showAll; lumpRender(); };
 const lumpChipSync = () => { const v = +$("L_N").value; document.querySelectorAll("#L_chips button").forEach(b => b.classList.toggle("on", +b.dataset.n === v)); };
 $("L_chips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; $("L_N").value = b.dataset.n; lumpChipSync(); lumpRender(); });
 $("L_N").addEventListener("input", lumpChipSync); lumpChipSync();
