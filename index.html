@@ -508,6 +508,17 @@
     .cmp>div{display:flex;align-items:baseline;gap:8px;padding:13px 16px;font-size:13px}
     .cmp>div b{margin:0 0 0 auto;font-size:17px;white-space:nowrap}
   }
+
+  /* 괄호 설명은 앞 문장과 한 줄로, 가져온 값 배너·제외 항목 목록 */
+  .nw{white-space:nowrap}
+  .handoff .hh{display:flex;gap:6px;align-items:baseline;margin-bottom:3px}
+  .handoff .hh a{margin-left:0}
+  .handoff .hv{font-size:12.5px;line-height:1.55;font-variant-numeric:tabular-nums}
+  .exBox{margin-top:-1px}
+  #P4_AKo:empty{display:none}
+  #P4_AKo:not(:empty){display:block;margin-bottom:6px}
+  .exTt{display:block;font-weight:700;color:var(--ink);margin-bottom:2px}
+  .exIt{display:block}
 </style>
 </head>
 <body>
@@ -519,7 +530,7 @@
 <nav id="tabbar" class="tabbar noprint"><a href="#/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></svg>홈</a><a href="#/retire"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18"/><circle cx="16.5" cy="14.8" r="1.1"/></svg>퇴직금</a><a href="#/lump"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-3-3.2"/><path d="M18 16H6l3 3.2"/></svg>연금비교</a><a href="#/sim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7"/><path d="M12 20V5"/><path d="M19 20v-10"/></svg>시뮬</a><a href="#/pentax"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.5 5.5 5.5 18.5"/><circle cx="7.5" cy="7.5" r="2.3"/><circle cx="16.5" cy="16.5" r="2.3"/></svg>연금세금</a><a href="#/irp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 19.5 6v6c0 4.6-3.2 7.6-7.5 8.8C7.7 19.6 4.5 16.6 4.5 12V6L12 3.2z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg>IRP</a></nav>
 <section class="view" data-view="retire"><div class="wrap">
   <h1>퇴직금·퇴직소득세 계산기</h1>
-  <p class="lead"><span class="ph">퇴직금을 산출하고</span> <span class="ph">퇴직소득세(환산급여 방식)를 계산해</span> <span class="ph">세후 실수령액을 보여줍니다.</span> <span class="ph">중간정산 합산정산과</span> <span class="ph">임원 퇴직소득 한도까지 반영합니다.</span></p>
+  <p class="lead"><span class="ph">퇴직금을 산출하고</span> <span class="ph">퇴직소득세(환산급여 방식)를 계산해</span> <span class="ph">세후 실수령액을 산출합니다.</span> <span class="ph">중간정산 합산정산과</span> <span class="ph">임원 퇴직소득 한도까지 반영합니다.</span></p>
 
   <div class="grid">
     <div>
@@ -764,7 +775,7 @@
 <section class="view" data-view="lump">
   <div class="wrap">
     <h1>일시금 vs 연금수령 비교</h1>
-    <p class="lead"><span class="ph">퇴직금을 IRP로 받아</span> <span class="ph">연금으로 나눠 받으면</span> <span class="ph">퇴직소득세가 얼마나 줄어드는지</span> <span class="ph">계산합니다.</span> <span class="ph">실제 수령연차 10년까지 70%,</span> <span class="ph">20년까지 60%,</span> <span class="ph">그 이후 50%만 냅니다.</span></p>
+    <p class="lead"><span class="ph">IRP로 받아 연금으로 수령 시,</span> <span class="ph">일시금 대비 퇴직소득세 절감 효과를</span> <span class="ph">계산합니다.</span></p>
     <div class="grid">
       <div>
         <section class="card">
@@ -773,7 +784,7 @@
             <div class="handoff hide" id="L_hand"></div>
             <label class="l" for="L_pay">퇴직급여 (IRP 이전 금액)</label>
             <div class="field"><input class="in" id="L_pay" inputmode="numeric" value="" placeholder="예: 200,000,000"><span>원</span></div>
-            <p class="hint"><b id="L_payKo"></b> 과세대상 퇴직급여를 입력합니다. (비과세 제외)</p>
+            <p class="hint"><b id="L_payKo"></b> 과세대상 퇴직급여를 <span class="nw">입력합니다. (비과세 제외)</span></p>
 
             <label class="l" for="L_years">근속연수 (세법상)</label>
             <div class="field"><input class="in" id="L_years" inputmode="numeric" value="" placeholder="예: 20"><span>년</span></div>
@@ -799,7 +810,7 @@
             <p class="hint">기본 0%는 세금 효과만 비교합니다. 수익률은 가정치이며 보장되지 않습니다.</p>
 
             <label class="chk"><input type="checkbox" id="L_old"> 2013.3.1 전에 DB형 가입 (퇴직금 전액을 새 IRP로 이전)</label>
-            <p class="hint">해당하면 연금수령연차가 6년차부터 시작해 연금수령한도가 커집니다.</p>
+            <p class="hint">해당하면 연금수령연차가 6년차부터 시작해 연금수령한도가 늘어납니다.</p>
             <div class="err" id="L_err"></div>
           </div>
         </section>
@@ -881,7 +892,7 @@
             <div class="handoff hide" id="P4_hand"></div>
             <label class="l" for="P4_A">사적연금 수령액 (세액공제분 + 운용수익)</label>
             <div class="field"><input class="in" id="P4_A" inputmode="numeric" value="" placeholder="예: 18,000,000"><span>원</span></div>
-            <p class="hint"><b id="P4_AKo"></b><br><span class="ph">제외 항목: 퇴직금 재원 연금(이연퇴직소득),</span><br><span class="ph">세액공제 안 받은 원금, 부득이한 사유 인출</span></p>
+            <p class="hint exBox"><b id="P4_AKo"></b><span class="exTt">제외 항목</span><span class="exIt">1) 퇴직금 재원 연금(이연퇴직소득)</span><span class="exIt">2) 세액공제 안 받은 원금</span><span class="exIt">3) 부득이한 사유 인출</span></p>
 
             <div class="two">
               <div><label class="l" for="P4_age">수령 시 나이</label><div class="field"><input class="in" id="P4_age" inputmode="numeric" value="" placeholder="예: 65"><span>세</span></div></div>
@@ -1059,7 +1070,7 @@
             <input type="text" data-dt="1" inputmode="numeric" placeholder="YYYY-MM-DD" maxlength="10" autocomplete="off" class="in date" id="S_npsJoin" value="" >
             <label class="l" for="S_npsInit" style="margin-top:12px">첫 직장 세전소득 (월)</label>
             <div class="field"><input class="in" id="S_npsInit" inputmode="numeric" value="" placeholder="비우면 현재 소득"><span>원</span></div>
-            <p class="hint"><span class="ph">가입 당시 월소득부터 현재 월소득까지</span> <span class="ph">해마다 같은 금액씩 올랐다고 보고</span> <span class="ph">가입기간 소득을 추정합니다.</span> <span class="ph">(기준소득월액 상·하한 적용)</span></p>
+            <p class="hint"><span class="ph">가입 당시 월소득부터 현재 월소득까지</span> <span class="ph">해마다 같은 금액씩 올랐다고 보고</span> <span class="ph">가입기간 소득을</span> <span class="ph nw">추정합니다. (기준소득월액 상·하한 적용)</span></p>
             <div class="two">
               <div><label class="l" for="S_npsAge">수령 개시 나이</label><div class="field"><input class="in" id="S_npsAge" inputmode="numeric" value="65"><span>세</span></div></div>
               <div><label class="l" for="S_dep">부양가족 수</label><div class="field"><input class="in" id="S_dep" inputmode="numeric" value="0"><span>명</span></div></div>
@@ -1126,10 +1137,10 @@
               <div><label class="l" for="S_iAfter">연금개시 후 수익률</label><div class="field"><input class="in" id="S_iAfter" inputmode="decimal" value="5"><span>%</span></div></div>
               <div><label class="l" for="S_infl">물가상승률</label><div class="field"><input class="in" id="S_infl" inputmode="decimal" value="2.8"><span>%</span></div></div>
             </div>
-            <p class="hint"><span class="ph">금리연동형 기본값은 2.49%이며</span> <span class="ph">수익률은 바꿔 볼 수 있습니다.</span> <span class="ph">국민연금은 수령 시작 후</span> <span class="ph">물가상승률만큼 증가합니다.</span></p>
+            <p class="hint"><span class="ph">물가상승률 기본값은 가정치입니다.</span> <span class="ph">국민연금은 수령 시작 후</span> <span class="ph">물가상승률만큼 증가합니다.</span></p>
             <label class="l" for="S_today">계산 기준일</label>
             <input type="text" data-dt="1" inputmode="numeric" placeholder="YYYY-MM-DD" maxlength="10" autocomplete="off" class="in date" id="S_today">
-            <p class="hint">기본은 오늘 날짜입니다. 다른 기준일로 계산하려면 바꾸세요.</p>
+            <p class="hint">기본은 오늘 날짜입니다.</p>
             <div class="err" id="S_err"></div>
           </div>
         </section>
@@ -1825,8 +1836,8 @@ function lumpRender(){
   if (T == null){
     if (!(I.Y > 0)) return fail("근속연수 또는 퇴직소득세를 입력하세요.");
     autoT = calcTax(I.P, Math.max(1, Math.ceil(I.Y))); T = autoT.tax;
-    $("L_taxHint").innerHTML = `자동 계산: 근속 ${autoT.years}년 기준 퇴직소득세 <b>${won(T)}</b> (지방세 제외)`;
-  } else $("L_taxHint").textContent = "입력한 퇴직소득세를 사용합니다. (지방세 제외 금액)";
+    $("L_taxHint").innerHTML = `자동 계산: 근속 ${autoT.years}년 기준 퇴직소득세 <span class="nw"><b>${won(T)}</b> (지방세 제외)</span>`;
+  } else $("L_taxHint").innerHTML = `입력한 퇴직소득세를 <span class="nw">사용합니다. (지방세 제외 금액)</span>`;
   if (T > I.P) return fail("퇴직소득세가 퇴직급여보다 클 수 없습니다. 금액을 확인하세요.");
   if (!(I.retAge > 0) || !(I.startAge > 0)) return fail("퇴직 나이와 연금 개시 나이를 입력하세요.");
   if (I.startAge < 55) return fail("연금은 55세 이후에 개시할 수 있습니다.");
@@ -1872,7 +1883,7 @@ function lumpRender(){
   // 안내
   if (s.tot.overYears) warns.push(`<b>${s.tot.overYears}개 연도</b>에 연금수령한도를 넘게 인출해 초과분(${won(s.tot.exRet + s.tot.exOther)})은 연금외수령(퇴직소득세 100%)으로 과세됩니다. 수령 기간을 늘리거나 개시를 늦추면 한도가 커집니다.`);
   if (I.N <= 10) warns.push(`실제 수령연차 11년차부터 60%, 21년차부터 50%로 더 줄어듭니다. 매년 소액만 받아도 수령연차가 쌓이므로, 급하지 않다면 기간을 길게 가져가는 것이 유리합니다.`);
-  if (s.L1 > 1) warns.push(`연금수령연차가 ${s.L1}년차부터 시작합니다. (${I.oldAcct ? "2013.3.1 전 가입 특례" : `55세 이후 개시를 ${s.L1 - 1}년 늦춘 효과`}) 연금수령한도가 그만큼 큽니다.`);
+  if (s.L1 > 1) warns.push(`연금수령연차가 ${s.L1}년차부터 시작합니다. (${I.oldAcct ? "2013.3.1 전 가입 특례" : `55세 이후 개시를 ${s.L1 - 1}년 늦춘 효과`}) 연금수령한도가 그만큼 늘어납니다.`);
   if (I.retAge < 55) warns.push(`55세 전 퇴직: 퇴직금은 IRP에 보관하다 ${I.startAge}세에 연금을 개시하는 것으로 가정했습니다.`);
   if (s.tot.sepOver) warns.push(`운용수익 재원 연금이 연 1,500만원을 넘는 해가 있어 종합과세 또는 16.5% 분리과세 선택 대상입니다. (④ 계산기에서 판단)`);
   if (I.Tin == null) warns.push("퇴직소득세는 입력한 퇴직급여·근속연수로 자동 계산했습니다. 중간정산·임원 등은 ① 계산기 결과를 가져오세요.");
@@ -1885,7 +1896,7 @@ function lumpRender(){
 function applyHandoff(){
   if (!HANDOFF) { $("L_hand").classList.add("hide"); return; }
   $("L_hand").classList.remove("hide");
-  $("L_hand").innerHTML = `<b>가져온 값</b> ${HANDOFF.src} · 퇴직급여 ${won(HANDOFF.pay)} · 퇴직소득세 ${won(HANDOFF.tax)} <a href="#/retire">수정하러 가기</a>`;
+  $("L_hand").innerHTML = `<div class="hh"><b>가져온 값</b> <a href="#/retire">(수정하러 가기)</a></div><div class="hv"><span class="nw">${String(HANDOFF.src).replace(/^① 퇴직금 \((.*)\)$/, "$1")} /</span> <span class="nw">퇴직급여 ${won(HANDOFF.pay)} /</span> <span class="nw">퇴직소득세 ${won(HANDOFF.tax)}</span></div>`;
   $("L_pay").value = Math.round(HANDOFF.pay).toLocaleString("ko-KR");
   $("L_tax").value = Math.round(HANDOFF.tax).toLocaleString("ko-KR");
   $("L_years").value = HANDOFF.years;
@@ -2554,7 +2565,7 @@ if (location.hash === "#test") runTests();   // 모든 검증 항목 등록 후 
                          (plain.length <= 1 && !/[.,;:!?]$/.test(prev)) || MOD.test(prev) ||
                          (/^[₩\d,.~%+\-]+[만억천원세년개월일명%]*$/.test(prev) && t.length <= 2));
         var lim = depth > 0 ? MAXLEN + 4 : MAXLEN, over = len + 1 + t.length > lim;
-        var want = (/[.!?]$/.test(prev) && len >= 6) || (/[,;·]$/.test(prev) && depth <= 0 && len >= MINLEN) || (over && len >= MINLEN);
+        var want = (/[.!?]$/.test(prev) && len >= 6 && !/^[(\[「『]/.test(t)) || (/[,;·]$/.test(prev) && depth <= 0 && len >= MINLEN) || (over && len >= MINLEN);
         if (want && (canBreak || len + 1 + t.length > MAXLEN + 8)) flush();
       }
       cur.push(t); len += (len ? 1 : 0) + t.length;
@@ -2588,7 +2599,7 @@ if (location.hash === "#test") runTests();   // 모든 검증 항목 등록 후 
     var phs = el.querySelectorAll(".ph");
     for (var i = 0; i < phs.length - 1; i++){
       var a = phs[i], b = phs[i + 1];
-      if (a.dataset.br || !/[.!?](\)|」)?$/.test(a.textContent.trim())) continue;
+      if (a.dataset.br || !/[.!?](\)|」)?$/.test(a.textContent.trim()) || /^[(\[「『]/.test(b.textContent.trim())) continue;
       var nx = a.nextSibling, ok = false;
       while (nx){ if (nx === b){ ok = true; break; } if (nx.nodeType === 1 || (nx.nodeType === 3 && nx.nodeValue.trim())) break; nx = nx.nextSibling; }
       if (ok){ a.dataset.br = "1"; a.parentNode.insertBefore(document.createElement("br"), a.nextSibling); }
