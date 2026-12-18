@@ -714,6 +714,8 @@
   .tcard .ic svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .card>h2 .rstBtn{margin-left:auto;min-height:34px;padding:4px 12px;font-size:12px;background:#f3f4f6!important;color:#4b5563!important}
   .card>h2 .rstBtn+.btn{margin-left:0}
+  small.sm{display:block;font-size:12px;color:var(--sub);margin:0 0 4px;font-weight:600}
+  .acc select.a_type{width:100%;margin-bottom:10px;font-weight:700}
 </style>
 </head>
 <body>
@@ -947,7 +949,7 @@
     <div class="cards">
       <a class="tcard" href="#/sim"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7"/><path d="M12 20V5"/><path d="M19 20v-10"/></svg></span><div><b><span class="ph">연금 시뮬레이션</span></b><p><span class="ph">국민연금·퇴직연금(DB/DC)·개인연금을 합산해</span> <span class="ph">개시 시점 월 연금액,</span> <span class="ph">연령별 수령액,</span> <span class="ph">목표 대비 부족액,</span> <span class="ph">세후 금액까지 보여줍니다.</span></p></div></a>
       <a class="tcard" href="#/split"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v7"/><path d="M12 10 6 15"/><path d="M12 10l6 5"/><path d="M6 15v5"/><path d="M18 15v5"/></svg></span><div><b><span class="ph">라이프핏 분할연금 설계</span></b><p><span class="ph">상품을 팔지 않고 필요한 만큼 나눠 받는</span> <span class="ph">분할연금의 세후 수령액과 세금을 계산하고,</span> <span class="ph">고객 안내 이미지·PDF로 저장합니다.</span></p></div></a>
-      <a class="tcard" href="#/acct"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="7" height="7" rx="1.6"/><rect x="13.5" y="4" width="7" height="7" rx="1.6"/><path d="M7 14v6"/><path d="M17 14v6"/></svg></span><div><b><span class="ph">연금계좌 인출 설계</span></b><p><span class="ph">퇴직금 IRP·IRP·연금저축이 흩어져 있을 때</span> <span class="ph">월 수령액을 정하면 계좌별로 얼마씩</span> <span class="ph">인출 신청해야 세금이 적은지 설계합니다.</span></p></div></a>
+      <a class="tcard" href="#/acct"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="7" height="7" rx="1.6"/><rect x="13.5" y="4" width="7" height="7" rx="1.6"/><path d="M7 14v6"/><path d="M17 14v6"/></svg></span><div><b><span class="ph">연금계좌 인출 설계</span></b><p><span class="ph">퇴직금 IRP·세액공제용 IRP·연금저축이 흩어져 있을 때</span> <span class="ph">월 수령액을 정하면 계좌별로 얼마씩</span> <span class="ph">인출 신청해야 세금이 적은지 설계합니다.</span></p></div></a>
     </div>
 
     <h2 class="catTitle">세금·절세</h2>
@@ -1131,7 +1133,7 @@
 <section class="view" data-view="acct">
   <div class="wrap">
     <h1>연금계좌 인출 설계</h1>
-    <p class="lead"><span class="ph">퇴직금 IRP, IRP, 연금저축처럼 흩어진 계좌에서</span> <span class="ph">월 얼마를 받고 싶은지 입력하면</span> <span class="ph">계좌별로 얼마씩 인출 신청해야 세금이 가장 적은지 설계합니다.</span></p>
+    <p class="lead"><span class="ph">퇴직금 IRP, 세액공제용 IRP, 연금저축처럼 흩어진 계좌에서</span> <span class="ph">월 얼마를 받고 싶은지 입력하면</span> <span class="ph">계좌별로 얼마씩 인출 신청해야 세금이 가장 적은지 설계합니다.</span></p>
     <div class="grid">
       <div>
         <section class="card">
@@ -1146,27 +1148,35 @@
             <p class="l">보유 계좌</p>
             <div id="A_accts"></div>
             <button class="btn full noprint" id="A_add" type="button">+ 계좌 추가</button>
-            <p class="hint">퇴직금이 들어 있는 계좌는 이연퇴직소득과 근속연수를 입력합니다.<br>IRP·연금저축은 세액공제 받은 납입액과 운용수익을 합쳐 입력합니다.</p>
+            <p class="hint">퇴직금 IRP에는 이연퇴직소득과 근속연수를 입력합니다.<br><span class="ph">세액공제용 IRP와 연금저축(펀드·보험)에는</span> <span class="ph">세액공제 받은 납입액과 운용수익을 합쳐 입력합니다.</span></p>
 
             <label class="l" for="A_rate">운용수익률 (연, 가정)</label>
             <div class="field"><input class="in" id="A_rate" inputmode="decimal" value="0"><span>%</span></div>
             <p class="hint">기본 0%는 세금 효과만 비교합니다.</p>
 
-            <label class="l" for="A_other">다른 사적연금 연 수령액 (선택)</label>
+            <label class="l" for="A_ext">계좌 밖 다른 연금 · 연금보험 등 (선택)</label>
+            <div class="two">
+              <div><small class="sm">월 수령액</small><div class="field"><input class="in" id="A_ext" inputmode="numeric" placeholder="없으면 비워두세요"><span>원</span></div></div>
+              <div><small class="sm">수령 시작 나이</small><div class="field"><input class="in" id="A_extAge" inputmode="numeric" placeholder="비우면 개시 나이"><span>세</span></div></div>
+            </div>
+            <p class="hint">세액공제를 받지 않는 연금보험 등입니다.<br><span class="ph">목표 월 수령액에서 이 금액을 뺀 만큼만</span> <span class="ph">계좌에서 인출합니다.</span><br><span class="ph">세금은 상품과 가입 조건에 따라 달라</span> <span class="ph">이 계산에 포함하지 않습니다.</span></p>
+
+            <label class="l" for="A_other">다른 연금계좌 연 수령액 (선택)</label>
             <div class="field"><input class="in" id="A_other" inputmode="numeric" placeholder="없으면 비워두세요"><span>원</span></div>
-            <p class="hint">위 계좌 밖의 연금이며 연 1,500만원 판정에 합산합니다.</p>
+            <p class="hint">위에 입력하지 않은 다른 연금계좌에서 받는 금액이며 연 1,500만원 판정에 합산합니다.</p>
 
             <label class="l" for="A_otherInc">다른 종합소득 과세표준 (선택)</label>
             <div class="field"><input class="in" id="A_otherInc" inputmode="numeric" placeholder="입력하면 종합과세와 16.5% 중 유리한 쪽"><span>원</span></div>
             <p class="hint">비우면 연 1,500만원 초과 시 16.5% 분리과세로 계산합니다.</p>
 
-            <label class="chk"><input type="checkbox" id="A_build" checked><span>퇴직금 계좌에서 매년 1만원 수령 (연차 쌓기)<span class="chkSub">퇴직소득세 감면 연차(70·60·50%)는 계좌별로, 실제 연금을 받은 해만 셉니다.</span></span></label>
+            <p class="hint"><span class="ph">퇴직금 계좌는</span> <span class="ph">매년 1만원 이상 받는 것으로 계산합니다.</span><br><span class="ph">퇴직소득세 감면 연차(70·60·50%)가</span> <span class="ph">계좌별로 쌓이도록 하기 위한 가정입니다.</span><br>한화생명의 1회 최소 수령액은 1만원입니다.<br>다른 금융사는 최소 수령액 확인이 필요합니다.</p>
             <div class="err" id="A_err"></div>
           </div>
         </section>
         <section class="card fold noprint">
           <h2>적용 기준 <small>2026년 수령분 기준</small></h2>
           <div class="body"><ul class="assume">
+            <li><b>연금저축</b>은 펀드·보험·신탁 모두 같은 규칙입니다. 세액공제를 받지 않는 일반 연금보험(세제 비적격)은 연금계좌가 아니므로 위 「계좌 밖 다른 연금」에만 입력하고 세금은 계산하지 않습니다.</li>
             <li><b>인출 순서</b>는 계좌별로 적용: 과세제외금액(세액공제 안 받은 원금) → 이연퇴직소득 → 세액공제분·운용수익 (소득세법 시행령 제40조의3, 국세청 서면-2023-원천-4016)</li>
             <li><b>연금수령한도·연금수령연차</b>는 계좌 단위: 평가액 ÷ (11 − 연금수령연차) × 120%, 11년차부터 한도 없음 (시행령 제40조의2, 국세청 서면-2024-원천-1182)</li>
             <li><b>퇴직소득세 감면</b>: 연금 실제 수령연차 10년 이하 70%, 11~20년 60%, 21년 이상 50%. 실제 연금을 받은 해만 세고 계좌가 여럿이면 계좌별로 계산 (시행령 제187조의3)</li>
@@ -3446,7 +3456,7 @@ if ("IntersectionObserver" in window){
 const ACCT_MAX = 4;
 const acctAgeRate = age => (age >= 80 ? 0.033 : age >= 70 ? 0.044 : 0.055);   // 연금소득세 (지방세 포함)
 function acctSim(P){
-  const { startAge, r, other = 0, otherInc = null, strategy = "greedy", build = true, lam = 1, Wfix = null } = P;
+  const { startAge, r, other = 0, otherInc = null, strategy = "greedy", build = true, lam = 1, Wfix = null, ext = null } = P;   // ext: 계좌 밖 연금(연금보험 등) { annual, fromAge } — 세금 계산 없이 목표 수령액에서만 뺀다
   const N = Wfix ? 70 : P.N;   // 목표 수령액(Wfix)이 있으면 잔액이 바닥날 때까지
   const A = P.accts.map(a => ({ name: a.name, Nn: a.N0 || 0, D: a.D0 || 0, G: a.G0 || 0, rate: a.D0 > 0 ? (a.T || 0) / a.D0 : 0, L1: a.L1 || 1, sy: 0 }));
   const B0 = A.reduce((s, a) => s + a.Nn + a.D + a.G, 0);
@@ -3457,10 +3467,11 @@ function acctSim(P){
     const age = startAge + k - 1;
     const bal = A.map(a => a.Nn + a.D + a.G), total = bal.reduce((s, v) => s + v, 0);
     if (total < 1) break;
+    const extK = (ext && age >= ext.fromAge) ? ext.annual : 0, Wk = Wfix ? Math.max(0, Wfix - extK) : W;   // 이 해에 계좌에서 꺼낼 목표액
     const lim = A.map((a, i) => { const L = a.L1 + k - 1; return L <= 10 ? bal[i] / (11 - L) * 1.2 : Infinity; });
-    let need = (k === N && !Wfix) ? total : Math.min(W, total);
+    let need = (k === N && !Wfix) ? total : Math.min(Wk, total);
     const alloc = A.map(() => 0);
-    if (build) A.forEach((a, i) => { if (a.D > 0.5) { const x = Math.min(10_000, bal[i], lim[i], need); alloc[i] += x; need -= x; } });
+    if (build) A.forEach((a, i) => { if (a.D > 0.5) { const x = Math.min(10_000, bal[i], lim[i]); alloc[i] += x; need = Math.max(0, need - x); } });   // 퇴직금 계좌는 매년 1만원 이상 수령
     if (strategy === "order" || strategy === "prop"){
       const spareIn = i => Math.max(0, Math.min(lim[i], bal[i]) - alloc[i]);
       if (strategy === "order"){
@@ -3468,11 +3479,11 @@ function acctSim(P){
       } else {
         const tb = bal.reduce((s, v) => s + v, 0);
         A.forEach((a, i) => { const x = Math.min(need * bal[i] / tb, spareIn(i)); alloc[i] += x; });
-        need = Math.max(0, ((k === N && !Wfix) ? total : Math.min(W, total)) - alloc.reduce((s, v) => s + v, 0));
+        need = Math.max(0, ((k === N && !Wfix) ? total : Math.min(Wk, total)) - alloc.reduce((s, v) => s + v, 0));
         for (let it = 0; it < 4 && need > 1; it++){
           const sp = A.map((a, i) => spareIn(i)), ts = sp.reduce((s, v) => s + v, 0); if (ts < 1) break;
           A.forEach((a, i) => { const x = Math.min(need * sp[i] / ts, sp[i]); alloc[i] += x; });
-          need = Math.max(0, ((k === N && !Wfix) ? total : Math.min(W, total)) - alloc.reduce((s, v) => s + v, 0));
+          need = Math.max(0, ((k === N && !Wfix) ? total : Math.min(Wk, total)) - alloc.reduce((s, v) => s + v, 0));
         }
       }
       if (need > 1){   // 한도가 모자라면 연금외수령으로 채움
@@ -3480,8 +3491,8 @@ function acctSim(P){
         A.forEach((a, i) => { const room = Math.max(0, bal[i] - alloc[i]); const x = strategy === "order" ? Math.min(need, room) : Math.min(need * room / (tb || 1), room); alloc[i] += x; if (strategy === "order") need -= x; });
       }
     } else {   // greedy: 다음 1단위가 가장 싼 계좌부터
-      const chunk = Math.max(10_000, ((k === N && !Wfix) ? total : Math.min(W, total)) / 300);
-      const lvl = lam === "lvl", yrsLeft = Math.max(1, Math.ceil(total / W)), gRem = A.reduce((s, a) => s + a.G, 0), budget = Math.min(cap, gRem / yrsLeft);
+      const chunk = Math.max(10_000, ((k === N && !Wfix) ? total : Math.min(Wk, total)) / 300);
+      const lvl = lam === "lvl", yrsLeft = Math.max(1, Math.ceil(total / (Wk > 0 ? Wk : W))), gRem = A.reduce((s, a) => s + a.G, 0), budget = Math.min(cap, gRem / yrsLeft);
       let guard = 0;
       const nEnd = A.map(a => a.Nn), dEnd = A.map(a => a.Nn + a.D), tEnd = A.map((a, i) => bal[i]);
       const gUsed = () => A.reduce((s, a, i) => s + Math.max(0, Math.min(alloc[i], lim[i], tEnd[i]) - dEnd[i]), 0);
@@ -3524,7 +3535,7 @@ function acctSim(P){
       yTax += p.dTax + p.gxTax; if (p.exD + p.exG > 0.5) over = true;   // 비과세 원금만 한도를 넘겨 꺼내는 것은 세금이 없어 제외
     });
     const pay = alloc.reduce((s, v) => s + v, 0);
-    years.push({ k, age, per, pay, tax: yTax, net: pay - yTax, gIn, sepOver, over, test });
+    years.push({ k, age, per, pay, tax: yTax, net: pay - yTax, gIn, sepOver, over, test, ext: extK });
     tot.pay += pay; tot.tax += yTax; tot.net += pay - yTax; if (sepOver) tot.sepOver++; if (over) tot.exYears++;
     per.forEach((p, i) => { const a = A[i]; a.Nn -= p.inN + p.exN; a.D -= p.inD + p.exD; a.G -= p.inG + p.exG; if (p.within > 0.5) a.sy++; });
     A.forEach(a => { a.G += (a.Nn + a.D + a.G) * r; });
@@ -3541,21 +3552,32 @@ function acctBest(P){
 function acctRuleText(l){ return l === "order" ? "계좌를 하나씩 차례로 소진" : l === "prop" ? "모든 계좌에서 잔액 비율대로 나눠 인출" : l === "lvl" ? "세액공제분·운용수익을 매년 고르게 나눠 받아 연 1,500만원 이하로 유지하고, 나머지는 퇴직금 재원에서 인출" : l <= 0.3 ? "세액공제분·운용수익을 연 1,500만원 한도까지 먼저 인출" : l <= 0.6 ? "세액공제분·운용수익과 퇴직금 재원을 균형 있게 인출" : "세금이 낮은 퇴직금 재원부터 인출"; }
 /* ---------- 화면 ---------- */
 let A_last = null, A_showAll = false;
-const A_TYPES = ["퇴직금 IRP", "IRP", "연금저축", "연금저축(2)"];
+const A_TYPES = { ret: "퇴직금 IRP", tax: "세액공제용 IRP", pen: "연금저축 (펀드·보험)" };
+function acctTypeShow(el){
+  const ty = el.querySelector(".a_type").value, ret = ty === "ret";
+  el.querySelectorAll(".f_ret").forEach(e => e.style.display = ret ? "" : "none");
+  el.querySelectorAll(".f_oth").forEach(e => e.style.display = ret ? "none" : "");
+  el.querySelector(".g0lab").textContent = ret ? "운용수익 (선택)" : "세액공제 받은 납입액 + 운용수익";
+  if (!ret) el.querySelectorAll(".a_d0,.a_y,.a_t").forEach(i => i.value = "");
+  else el.querySelector(".a_n0").value = "";
+}
 function acctAddRow(v = {}){
   const n = document.querySelectorAll("#A_accts .acc").length + 1, el = document.createElement("div"); el.className = "acc";
+  const ty = v.type || ["ret", "tax", "pen", "pen"][n - 1] || "pen";
   el.innerHTML = `<div class="top"><b class="an">계좌 ${n}</b>${n > 1 ? `<button type="button" class="btn del">삭제</button>` : ""}</div>
-    <input class="in a_name" placeholder="계좌 이름 (예: 퇴직금 IRP, 연금저축)" autocomplete="off" value="${v.name || ""}">
-    <div class="r2"><div><small>이연퇴직소득 (퇴직금 재원)</small><div class="field"><input class="in a_d0" inputmode="numeric" placeholder="없으면 비움" value="${v.d0 || ""}"><span>원</span></div></div>
+    <select class="in a_type">${Object.entries(A_TYPES).map(([k, l]) => `<option value="${k}"${k === ty ? " selected" : ""}>${l}</option>`).join("")}</select>
+    <div class="r2 f_ret"><div><small>이연퇴직소득 (퇴직금)</small><div class="field"><input class="in a_d0" inputmode="numeric" placeholder="퇴직금 금액" value="${v.d0 || ""}"><span>원</span></div></div>
     <div><small>근속연수 (퇴직소득세 계산용)</small><div class="field"><input class="in a_y" inputmode="numeric" placeholder="예: 25" value="${v.y || ""}"><span>년</span></div></div></div>
-    <div class="r2"><div><small>세액공제 받은 납입액 + 운용수익</small><div class="field"><input class="in a_g0" inputmode="numeric" placeholder="없으면 비움" value="${v.g0 || ""}"><span>원</span></div></div>
-    <div><small>세액공제 안 받은 원금 (비과세)</small><div class="field"><input class="in a_n0" inputmode="numeric" placeholder="없으면 비움" value="${v.n0 || ""}"><span>원</span></div></div></div>
-    <details class="accMore"><summary>세금을 직접 아는 경우 · 연금수령연차</summary>
-      <div class="r2"><div><small>이연퇴직소득세 (지방세 제외)</small><div class="field"><input class="in a_t" inputmode="numeric" placeholder="비우면 근속연수로 계산" value="${v.t || ""}"><span>원</span></div></div>
+    <div class="r2"><div><small class="g0lab">세액공제 받은 납입액 + 운용수익</small><div class="field"><input class="in a_g0" inputmode="numeric" placeholder="없으면 비움" value="${v.g0 || ""}"><span>원</span></div></div>
+    <div class="f_oth"><small>세액공제 안 받은 원금 (비과세)</small><div class="field"><input class="in a_n0" inputmode="numeric" placeholder="없으면 비움" value="${v.n0 || ""}"><span>원</span></div></div></div>
+    <details class="accMore"><summary><span class="f_ret">세금을 직접 아는 경우 · </span>연금수령연차</summary>
+      <div class="r2"><div class="f_ret"><small>이연퇴직소득세 (지방세 제외)</small><div class="field"><input class="in a_t" inputmode="numeric" placeholder="비우면 근속연수로 계산" value="${v.t || ""}"><span>원</span></div></div>
       <div><small>연금수령연차 (개시 첫해)</small><div class="field"><input class="in a_l1" inputmode="numeric" value="${v.l1 || 1}"><span>년차</span></div></div></div></details>`;
   const del = el.querySelector(".del"); if (del) del.onclick = () => { el.remove(); acctRenum(); acctRender(); };
   el.querySelectorAll(".a_n0,.a_d0,.a_t,.a_g0").forEach(i => i.addEventListener("input", commaFmt));
   el.querySelectorAll("input").forEach(i => i.addEventListener("input", acctRender));
+  el.querySelector(".a_type").addEventListener("change", () => { acctTypeShow(el); acctRender(); });
+  acctTypeShow(el);
   $("A_accts").appendChild(el); acctRenum();
 }
 function acctRenum(){ document.querySelectorAll("#A_accts .acc .an").forEach((e, i) => e.textContent = `계좌 ${i + 1}`); $("A_add").style.display = document.querySelectorAll("#A_accts .acc").length >= ACCT_MAX ? "none" : ""; }
@@ -3563,13 +3585,15 @@ function acctInputs(){
   const accts = [...document.querySelectorAll("#A_accts .acc")].map((el, i) => {
     const g = c => numEl(el.querySelector(c)), D0 = g(".a_d0") || 0, y = g(".a_y");
     let T = g(".a_t"); if (T == null && D0 > 0 && y > 0) T = calcTax(D0, Math.max(1, Math.ceil(y))).tax;
-    return { name: el.querySelector(".a_name").value.trim() || `계좌 ${i + 1}`, N0: g(".a_n0") || 0, D0, T: T || 0, hasT: T != null, G0: g(".a_g0") || 0, L1: Math.max(1, Math.round(g(".a_l1") || 1)) };
+    return { type: el.querySelector(".a_type").value, name: A_TYPES[el.querySelector(".a_type").value], N0: g(".a_n0") || 0, D0, T: T || 0, hasT: T != null, G0: g(".a_g0") || 0, L1: Math.max(1, Math.round(g(".a_l1") || 1)) };
   });
-  const oi = $("A_otherInc").value.trim();
-  return { accts, startAge: num("A_startAge"), monthly: (num("A_monthly") || 0), r: (num("A_rate") || 0) / 100, other: num("A_other") || 0, otherInc: oi !== "" ? (num("A_otherInc") || 0) : null, build: $("A_build").checked };
+  const cnt = {}; accts.forEach(a => cnt[a.type] = (cnt[a.type] || 0) + 1); const seen = {};
+  accts.forEach(a => { if (cnt[a.type] > 1){ seen[a.type] = (seen[a.type] || 0) + 1; a.name += " " + seen[a.type]; } });   // 같은 유형이 둘 이상이면 번호를 붙인다
+  const oi = $("A_otherInc").value.trim(), extM = num("A_ext") || 0, extA = num("A_extAge");
+  return { ext: extM > 0 ? { annual: extM * 12, fromAge: extA >= 40 ? extA : num("A_startAge"), monthly: extM } : null, accts, startAge: num("A_startAge"), monthly: (num("A_monthly") || 0), r: (num("A_rate") || 0) / 100, other: num("A_other") || 0, otherInc: oi !== "" ? (num("A_otherInc") || 0) : null, build: true };
 }
 const acctMonthTxt = v => (v >= 10_000 ? ko(Math.round(v / 10_000) * 10_000) : won(v));
-function acctRun(I, monthly){ const P = { ...I, Wfix: monthly * 12 }; return { P, best: acctBest(P), order: acctSim({ ...P, strategy: "order" }), prop: acctSim({ ...P, strategy: "prop" }) }; }
+function acctRun(I, monthly){ const P = { ...I, Wfix: monthly * 12, ext: I.ext ? { annual: I.ext.annual, fromAge: I.ext.fromAge } : null }; return { P, best: acctBest(P), order: acctSim({ ...P, strategy: "order" }), prop: acctSim({ ...P, strategy: "prop" }) }; }
 function acctRender(){
   const I = acctInputs(); $("A_err").textContent = "";
   const fail = m => { $("A_resultTop").classList.add("isEmpty"); $("A_err").textContent = m; $("A_tax").textContent = "—"; $("A_taxLine").textContent = "결과가 여기에 표시됩니다"; setSticky("추천 인출 총 세금", "—"); A_last = null; };
@@ -3579,14 +3603,15 @@ function acctRender(){
   if (!(I.startAge >= 55)) return fail("연금은 만 55세 이후에 개시할 수 있습니다.");
   if (!(I.monthly >= 100_000)) return fail("희망 월 수령액을 입력하세요.");
   if (I.r < 0 || I.r > 0.2) return fail("운용수익률은 0~20% 범위로 입력하세요.");
+  if (I.ext && I.ext.annual >= I.monthly * 12 && I.ext.fromAge <= I.startAge) return fail("계좌 밖 연금만으로 목표 월 수령액이 채워져 계좌 인출이 필요 없습니다.");
   const total0 = I.accts.reduce((s, a) => s + a.N0 + a.D0 + a.G0, 0);
   if (I.r === 0 && total0 / (I.monthly * 12) > 60) return fail("희망 월 수령액이 너무 적어 60년을 넘습니다. 금액을 올려 주세요.");
   const R = acctRun(I, I.monthly), S = R.best.sim, O = R.order;
   A_last = { I, R }; $("A_resultTop").classList.remove("isEmpty");
-  const yrs = S.years.length, last = S.years[yrs - 1], lastFull = last.pay < I.monthly * 12 * 0.97;
+  const yrs = S.years.length, last = S.years[yrs - 1], lastFull = last.pay < (I.monthly * 12 - (last.ext || 0)) * 0.97;
   const save = O.tot.tax - S.tot.tax, saveP = R.prop.tot.tax - S.tot.tax;
   $("A_tax").textContent = won(S.tot.tax);
-  $("A_taxLine").textContent = `월 ${acctMonthTxt(I.monthly)}씩 ${yrs}년 수령${lastFull ? " (마지막 해는 남은 잔액)" : ""} · 세후 ${ko(S.tot.net)} · 지방소득세 포함`;
+  $("A_taxLine").textContent = `월 ${acctMonthTxt(I.monthly)}씩 ${yrs}년 수령${(I.ext || lastFull) ? ` (${[I.ext ? `계좌 밖 연금 월 ${acctMonthTxt(I.ext.monthly)} 포함` : "", lastFull ? "마지막 해는 남은 잔액" : ""].filter(Boolean).join(", ")})` : ""} · 세후 ${ko(S.tot.net)} · 지방소득세 포함`;
   $("A_note").textContent = save > 1 ? `계좌를 하나씩 차례로 소진할 때보다 세금이 ${ko(save)} 적습니다.` : "이 조건에서는 계좌 배분에 따른 세금 차이가 크지 않습니다.";
   $("A_how").textContent = `추천 방식: ${acctRuleText(R.best.lam)}.`;
   $("A_tTax").textContent = ko(S.tot.tax); $("A_tTaxW").textContent = `연평균 ${ko(S.tot.tax / yrs)}`;
@@ -3603,9 +3628,9 @@ function acctRender(){
   const canGroup = grp.length < S.years.length, lines = (A_showAll || !canGroup) ? S.years.map(y => ({ ys: [y] })) : grp;
   $("A_planToggle").style.display = canGroup ? "" : "none"; $("A_planToggle").textContent = A_showAll ? "묶어서 보기" : "연도별 전체 보기";
   const avg = (g, f) => g.ys.reduce((s, y) => s + f(y), 0) / g.ys.length;
-  $("A_plan").innerHTML = `<tr><th class="l">수령연차 (나이)</th>${names.map(n => `<th>${n}</th>`).join("")}<th>월 합계</th><th>연 세금</th></tr>` + lines.map(g => {
+  $("A_plan").innerHTML = `<tr><th class="l">수령연차 (나이)</th>${names.map(n => `<th>${n}</th>`).join("")}${I.ext ? "<th>계좌 밖 연금</th>" : ""}<th>월 합계</th><th>연 세금</th></tr>` + lines.map(g => {
     const a = g.ys[0], b = g.ys[g.ys.length - 1], one = a.k === b.k, flag = g.ys.some(y => y.over || y.sepOver), approx = g.ys.length > 1 ? "약 " : "";
-    return `<tr class="${flag ? "overRow" : ""}"><td class="l">${one ? `${a.k}년차 (${a.age}세)` : `${a.k}~${b.k}년차 (${a.age}~${b.age}세)`}</td>${names.map((n, i) => { const w = avg(g, y => y.per[i].w) / 12; return `<td>${w > 0.5 ? approx + acctMonthTxt(w) : "-"}</td>`; }).join("")}<td><b>${approx}${acctMonthTxt(avg(g, y => y.pay) / 12)}</b></td><td>${ko(avg(g, y => y.tax))}</td></tr>`; }).join("");
+    return `<tr class="${flag ? "overRow" : ""}"><td class="l">${one ? `${a.k}년차 (${a.age}세)` : `${a.k}~${b.k}년차 (${a.age}~${b.age}세)`}</td>${names.map((n, i) => { const w = avg(g, y => y.per[i].w) / 12; return `<td>${w > 0.5 ? approx + acctMonthTxt(w) : "-"}</td>`; }).join("")}${I.ext ? `<td>${avg(g, y => y.ext) > 0.5 ? approx + acctMonthTxt(avg(g, y => y.ext) / 12) : "-"}</td>` : ""}<td><b>${approx}${acctMonthTxt(avg(g, y => y.pay + y.ext) / 12)}</b></td><td>${ko(avg(g, y => y.tax))}</td></tr>`; }).join("");
   // 월 수령액별 비교
   const levels = [...new Set([0.6, 0.8, 1, 1.25, 1.5].map(f => Math.max(100_000, Math.round(I.monthly * f / 100_000) * 100_000)))];
   $("A_lv").innerHTML = `<tr><th class="l">월 수령액</th><th>수령 기간</th><th>총 세금</th><th>1,500만원 초과</th></tr>` + levels.map(m => { const x = m === I.monthly ? R.best : acctRun(I, m).best; const y = x.sim;
@@ -3613,22 +3638,21 @@ function acctRender(){
   const warns = [];
   if (S.tot.sepOver) warns.push(`연 1,500만원을 넘는 해가 ${S.tot.sepOver}년 있어 ${I.otherInc != null ? "종합과세와 16.5% 분리과세 중 낮은 쪽" : "16.5% 분리과세"}로 계산했습니다. 월 수령액을 조금 낮추면 줄어듭니다.`);
   if (S.tot.exYears) warns.push(`연금수령한도를 넘어 연금외수령이 되는 해가 ${S.tot.exYears}년 있습니다. 월 수령액을 낮추거나 개시를 늦춰 보세요.`);
-  if (I.build) warns.push("퇴직금 계좌에서 매년 1만원을 받아 연금 실제 수령연차를 쌓는다고 가정했습니다.");
+  if (I.ext) warns.push(`계좌 밖 연금(연금보험 등)은 월 ${acctMonthTxt(I.ext.monthly)}을 ${I.ext.fromAge}세부터 계속 받는다고 가정했고, 세금은 계산에 넣지 않았습니다.`);
   warns.push("연금수령한도·인출 순서·감면 연차는 모두 계좌 단위 기준입니다. 계좌를 나눠도 연 1,500만원 기준은 합산됩니다.");
   $("A_warns").innerHTML = warns.map(w => `<div class="warn">${w}</div>`).join("");
 }
-const A_SAMPLE = { startAge: 60, monthly: "3,000,000", accts: [{ name: "퇴직금 IRP", d0: "300,000,000", y: 25 }, { name: "IRP", g0: "100,000,000" }, { name: "연금저축", g0: "100,000,000" }] };
+const A_SAMPLE = { startAge: 60, monthly: "3,000,000", accts: [{ type: "ret", d0: "300,000,000", y: 25 }, { type: "tax", g0: "100,000,000" }, { type: "pen", g0: "100,000,000" }] };
 function acctSample(){
-  $("A_startAge").value = A_SAMPLE.startAge; $("A_monthly").value = A_SAMPLE.monthly; $("A_rate").value = "0"; $("A_other").value = ""; $("A_otherInc").value = ""; $("A_build").checked = true;
+  $("A_startAge").value = A_SAMPLE.startAge; $("A_monthly").value = A_SAMPLE.monthly; $("A_rate").value = "0"; $("A_other").value = ""; $("A_otherInc").value = ""; $("A_ext").value = ""; $("A_extAge").value = "";
   $("A_accts").innerHTML = ""; A_SAMPLE.accts.forEach(a => acctAddRow(a)); acctRender();
 }
-["A_startAge","A_monthly","A_rate","A_other","A_otherInc"].forEach(id => $(id).addEventListener("input", acctRender));
-["A_monthly","A_other","A_otherInc"].forEach(id => $(id).addEventListener("input", commaFmt));
-$("A_build").addEventListener("change", acctRender);
+["A_startAge","A_monthly","A_rate","A_other","A_otherInc","A_ext","A_extAge"].forEach(id => $(id).addEventListener("input", acctRender));
+["A_monthly","A_other","A_otherInc","A_ext"].forEach(id => $(id).addEventListener("input", commaFmt));
 $("A_add").onclick = () => { if (document.querySelectorAll("#A_accts .acc").length < ACCT_MAX) { acctAddRow(); acctRender(); } };
 $("A_sample").onclick = acctSample;
 $("A_planToggle").onclick = () => { A_showAll = !A_showAll; acctRender(); };
-acctAddRow({ name: "퇴직금 IRP" }); acctAddRow({ name: "IRP" }); acctAddRow({ name: "연금저축" });
+acctAddRow({ type: "ret" }); acctAddRow({ type: "tax" }); acctAddRow({ type: "pen" });
 
 /* ---------- 자체 검증 (⑦ 계좌별 인출 설계) ---------- */
 {
@@ -3640,6 +3664,9 @@ acctAddRow({ name: "퇴직금 IRP" }); acctAddRow({ name: "IRP" }); acctAddRow({
     { name: "계좌별 인출 설계(⑦): 계좌 1개일 때 퇴직소득세가 ② 엔진과 일치 (10년, 오차 200원 이내)", src: "②와 같은 산식 (끝수 절사 차이만)", run: () => { const s = simulatePension({ P: 300_000_000, T: T25a, retAge: 60, startAge: 60, N: 10, r: 0, oldAcct: false }); return Math.abs(one().tot.tax - s.penRetTotal) <= 200 ? 1 : 0; }, expect: 1 },
     { name: "계좌별 인출 설계(⑦): 1년차 한도 — 6,000만원 계좌는 6,000만 × 1.2 ÷ 10 = 720만원까지만 연금수령", src: "소득세법 시행령 §40의2③3", run: () => Math.round(gg("order").years[0].per[0].w), expect: 7_200_000 },
     { name: "계좌별 인출 설계(⑦): 연 1,500만원 초과 시 공제분·운용수익 전부 16.5% (3,600만원 × 16.5%)", src: "소득세법 제14조③9, 시행령 §40의3", run: () => Math.round(gg("order").years[0].tax), expect: 5_940_000 },
+    { name: "계좌별 인출 설계(⑦): 계좌 밖 연금 월 50만원이면 계좌 인출은 월 250만원 (연 3,000만원)", src: "내부 산식 검산", run: () => { const s = acctSim({ ...ex(), ext: { annual: 6_000_000, fromAge: 60 }, strategy: "order" }); return Math.round(s.years[0].pay) === 30_000_000 && s.years[0].ext === 6_000_000 ? 1 : 0; }, expect: 1 },
+    { name: "계좌별 인출 설계(⑦): 계좌 밖 연금이 65세부터면 60~64세는 목표 전액(연 3,600만원), 65세부터는 3,000만원", src: "내부 산식 검산", run: () => { const s = acctSim({ ...ex(), ext: { annual: 6_000_000, fromAge: 65 }, strategy: "order" }); return Math.round(s.years[4].pay) === 36_000_000 && Math.round(s.years[5].pay) === 30_000_000 ? 1 : 0; }, expect: 1 },
+    { name: "계좌별 인출 설계(⑦): 계좌 밖 연금은 세금 계산에 들어가지 않는다 (ext 있어도 연 세금은 인출액 기준)", src: "내부 산식 검산", run: () => { const a = acctSim({ ...ex(), ext: { annual: 6_000_000, fromAge: 60 }, strategy: "order" }).years[0], b = acctSim({ ...ex(), Wfix: 30_000_000, strategy: "order" }).years[0]; return Math.abs(a.tax - b.tax) < 1 ? 1 : 0; }, expect: 1 },
     { name: "계좌별 인출 설계(⑦): 비과세 원금 계좌는 1년차 세금이 0원 (1,000만원 계좌)", src: "소득세법 시행령 §40의3① 인출 순서", run: () => Math.round(acctSim({ accts: [{ name: "B", N0: 10_000_000, D0: 0, T: 0, G0: 0, L1: 1 }], startAge: 60, N: 10, r: 0, strategy: "order", build: false }).years[0].tax), expect: 0 },
     { name: "계좌별 인출 설계(⑦): 목표 월 300만원이면 매년 3,600만원씩 받고 총 5억원이 모두 인출된다", src: "내부 산식 검산", run: () => { const s = acctBest(ex()).sim; return Math.round(s.tot.pay) === 500_000_000 && Math.round(s.years[0].pay) === 36_000_000 ? 1 : 0; }, expect: 1 },
     { name: "계좌별 인출 설계(⑦): 추천 방식 세금은 계좌 순서대로·잔액 비례보다 크지 않다 (예: 3억+1억+1억, 월 300만원)", src: "내부 산식 검산", run: () => { const P = ex(), b = acctBest(P).sim.tot.tax; return b <= acctSim({ ...P, strategy: "order" }).tot.tax + 1 && b <= acctSim({ ...P, strategy: "prop" }).tot.tax + 1 ? 1 : 0; }, expect: 1 },
@@ -3688,7 +3715,7 @@ route();
     const s = snap[v];
     if (v === "retire") $("mids").innerHTML = "";
     if (v === "split"){ $("X_plan").innerHTML = ""; xAddRow(1, ""); X_mode = "amount"; }
-    if (v === "acct"){ $("A_accts").innerHTML = ""; ["퇴직금 IRP", "IRP", "연금저축"].forEach(n => acctAddRow({ name: n })); A_showAll = false; }
+    if (v === "acct"){ $("A_accts").innerHTML = ""; ["ret", "tax", "pen"].forEach(ty => acctAddRow({ type: ty })); A_showAll = false; }
     if (v === "lump"){ HANDOFF = null; L_showAll = false; $("L_hand").classList.add("hide"); }
     s.sec.querySelectorAll(".negNote").forEach(n => n.remove());
     s.nodes.forEach(n => { if (!n.el.isConnected) return; if (n.el.innerHTML !== n.html) n.el.innerHTML = n.html; n.el.className = n.cls; if (n.style == null) n.el.removeAttribute("style"); else n.el.setAttribute("style", n.style); });
